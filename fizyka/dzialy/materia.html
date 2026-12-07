@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Właściwości materii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 13-year-olds: bright, playful, clear working parts
+   IDEA a materials bench: particle boxes, a measuring cylinder and scales, bricks and snow to press into
+   PICTURE each section opens with a large live experiment (states of matter, diffusion, density, pressure of solids)
+   COLOUR white ground, deep plum header, violet controls, water blue, sun yellow accent
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT laptop: experiment left, controls and live numbers right, tasks grid below; phone: title, experiment, controls, tasks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071827);--ink:light-dark(#0c2a43,#e4f1fb);--soft:light-dark(#4b6479,#a3bccf);--deep:light-dark(#0a5a8c,#0b3350);--card:light-dark(#eaf5fc,#0f2639);--line:light-dark(#c4def0,#24465f);--water:light-dark(#58b6ea,#2f8fcf);--waterd:light-dark(#1f7fc0,#4fb0ef);--sun:#ffbf1f;--red:light-dark(#e2412d,#ff6a55);--ok:light-dark(#168652,#46d08f);--metal:light-dark(#8696a4,#9fb0bd);--metald:light-dark(#4d5b67,#c9d5de)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,46px)}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:22px}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.bar{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px max(5vw,16px)}
+.bar a{color:#fff;text-decoration:none;font-weight:800}
+.brand{font-family:"Baloo 2",sans-serif;font-size:22px}
+.links{display:flex;gap:16px;flex-wrap:wrap}
+.links a{opacity:.85}
+.links a:hover{opacity:1;text-decoration:underline}
+.score{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}
+.meter{width:110px;height:10px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--sun);transition:width .4s}
+.hero{background:var(--deep);color:#fff;padding-top:4px;padding-bottom:clamp(20px,3vw,36px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero p{margin:12px 0 0;font-size:17px;max-width:62ch;opacity:.95}
+.cast b{color:var(--sun)}
+.crew{background:linear-gradient(#bfe4f7,#e9f6fd 72%,#cfe7f4 72%);border-radius:22px;overflow:hidden}
+.crew svg{display:block;width:100%;height:auto;max-height:300px}
+.mascot{display:inline-block;width:54px;height:60px;flex:none;vertical-align:middle}
+.fb{display:flex;align-items:center;gap:8px}
+.hintbox{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center}
+.hintbox .mascot{width:64px;height:64px}
+.head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px 32px;align-items:start;margin-bottom:18px}
+.law{margin:0;font-size:19px}
+.law b{color:var(--waterd)}
+.alt .law b{color:light-dark(#b07800,var(--sun))}
+.chips{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:800;white-space:nowrap}
+.alt .chips li{background:var(--bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tab{font:inherit;font-weight:800;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--waterd);border-color:var(--waterd);color:#fff}
+.tab:focus-visible,.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.sim{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;background:var(--card);border-radius:24px;padding:16px}
+.alt .sim{background:var(--bg)}
+.sim[hidden]{display:none}
+.stage{background:var(--bg);border-radius:16px;border:1px solid var(--line);overflow:hidden;align-self:start}
+.alt .stage{background:var(--card)}
+.stage svg{display:block;width:100%;height:auto}
+.ctl{display:flex;flex-direction:column;gap:12px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-weight:800}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--waterd)}
+input[type=range]{width:100%;height:32px;accent-color:var(--waterd);margin:0}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.read{background:var(--bg);border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
+.alt .read{background:var(--card)}
+.read .big{font-family:"Baloo 2",sans-serif;font-size:clamp(28px,3.4vw,38px);line-height:1.1;font-weight:800;white-space:nowrap}
+.read p{margin:4px 0 0;font-size:15px;color:var(--soft)}
+.read p b{color:var(--ink)}
+.rows{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:16px}
+.rows dt{color:var(--soft)}
+.rows dd{margin:0;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:15px;margin:0;padding:10px 14px;border-radius:14px;background:light-dark(#fff4cf,#3a3010);color:var(--ink)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:800;min-height:44px;padding:8px 18px;border-radius:14px;border:0;background:var(--waterd);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--waterd);border:2px solid var(--line)}
+.btn.on{background:var(--sun);color:#0c2a43}
+.btn:disabled{opacity:.45;cursor:default}
+.th{margin:36px 0 6px;font-size:30px}
+.sub{margin:0 0 16px;color:var(--soft)}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.task{background:var(--card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;border:2px solid transparent}
+.alt .task{background:var(--bg);border-color:var(--line)}
+.task.done{border-color:var(--ok)}
+.task header{display:flex;align-items:center;gap:10px}
+.tag{background:var(--deep);color:#fff;font-weight:800;border-radius:10px;padding:2px 9px;font-size:15px}
+.task h3{flex:1;font-size:20px}
+.stars{color:var(--sun);font-size:20px;letter-spacing:2px;white-space:nowrap}
+.stars s{color:var(--line);text-decoration:none}
+.mini{width:100%;height:auto;max-height:170px;background:var(--bg);border-radius:12px}
+.alt .mini{background:var(--card)}
+.q{margin:0}
+.ans{display:flex;align-items:center;gap:8px}
+.ans input{font:inherit;font-size:18px;font-weight:800;width:9em;min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.unit{font-weight:800;white-space:nowrap}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--waterd)}
+.opt.bad{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg));font-weight:800}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.fb{margin:0;font-weight:800;min-height:1.5em}
+.fb.ok{color:var(--ok)}
+.fb.no{color:var(--red)}
+.hintbox,.sol{border-radius:12px;padding:10px 14px;font-size:16px}
+.hintbox{background:light-dark(#fff4cf,#3a3010)}
+.sol{background:color-mix(in srgb,var(--ok) 12%,var(--bg));border-left:4px solid var(--ok)}
+.sol b:first-child,.hintbox b:first-child{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.alt{background:var(--card)}
+footer{background:var(--deep);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+footer p{margin:0;max-width:70ch;font-size:15px;opacity:.9}
+svg text{font-family:Nunito,sans-serif;font-weight:800;fill:var(--ink);font-size:15px}
+svg text.s{font-size:12px}
+svg text.tw{fill:#fff}
+svg text.tk{fill:#0c2a43}
+.w{fill:var(--water)}
+.ws{stroke:var(--ink);stroke-width:3}
+.wall{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pi{fill:var(--metal);stroke:var(--metald);stroke-width:1.5}
+.hole{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.ar line{stroke:var(--red)}.ar path{fill:var(--red)}
+.ay line{stroke:var(--sun)}.ay path{fill:var(--sun)}
+.ag line{stroke:var(--soft)}.ag path{fill:var(--soft)}
+.ab line{stroke:#fff}.ab path{fill:#fff}
+.jet{stroke:var(--waterd);stroke-linecap:round;stroke-dasharray:3 9;animation:flow .5s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+@media (prefers-reduced-motion:reduce){.jet{animation:none}.meter i{transition:none}}
+@media(max-width:820px){.sim{grid-template-columns:minmax(0,1fr)}.head,.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.sim{padding:10px;border-radius:18px}.score{margin-left:0}.links{gap:12px;font-size:15px}.th{font-size:26px}}
+:root{--deep:light-dark(#43306e,#1c1433);--waterd:light-dark(#6a4bc4,#a58cff);--violet:light-dark(#6a4bc4,#a58cff)}
+.crew{background:linear-gradient(#e6defa,#f5f1ff 72%,#ddd3f3 72%)}
+.law b,.alt .law b{color:var(--waterd)}
+.ctl .seg .btn{flex:1 1 auto}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pick .btn{font-size:15px;padding:6px 10px}
+.props{width:100%;border-collapse:collapse;font-size:15px}
+.props td{padding:4px 0;border-bottom:1px solid var(--line)}
+.props td:first-child{color:var(--soft);padding-right:10px}
+.props td:last-child{font-weight:800;text-align:right}
+
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Nawigacja">
+  <a class="brand" href="#top">Świat fizyki</a>
+  <div class="links"><a href="#budowa">Budowa materii</a><a href="#gestosc">Gęstość</a><a href="#cisnienie">Ciśnienie ciał stałych</a></div>
+  <div class="score" title="Zdobyte gwiazdki"><span id="sc">★ 0</span><div class="meter"><i id="scb"></i></div></div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div><h1>Właściwości materii: laboratorium klasy 7</h1>
+    <p>Z czego zbudowany jest lód, woda i para? Czemu kilogram styropianu zajmuje tyle miejsca, a kilogram żelaza tak mało? I dlaczego Niua zapada się w śniegu głębiej niż koty? Pobaw się doświadczeniami i rozwiąż 19 zadań. Za każde dostaniesz do 3 gwiazdek: najwięcej za dobrą odpowiedź od razu i bez podpowiedzi.</p>
+    <p class="cast">Pomagają: <b>Wojtuś</b>, który wrzuca wszystko do menzurki, jego mama <b>Tusia</b>, która wszystko waży, i <b>Niua</b>, która zostawia najgłębsze ślady.</p></div>
+    <div class="crew" id="crew"></div>
+  </div>
+</header>
+
+<section class="band" id="budowa" style="padding-top:clamp(20px,3vw,36px)">
+ <div class="wrap">
+  <div class="head">
+    <div><h2>Budowa materii i stany skupienia</h2></div>
+    <div>
+      <p class="law">Wszystkie ciała są zbudowane z <b>cząsteczek</b>, które ciągle się poruszają. Między cząsteczkami są przerwy i działają <b>siły przyciągania</b>: między cząsteczkami tej samej substancji to siły <b>spójności</b>, a różnych substancji to siły <b>przylegania</b>.</p>
+      <ul class="chips"><li>ciało stałe</li><li>ciecz</li><li>gaz</li><li>dyfuzja</li><li>napięcie powierzchniowe</li></ul>
+    </div>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Doświadczenia z budową materii">
+    <button class="tab" role="tab" data-t="states" aria-selected="true">Stany skupienia</button>
+    <button class="tab" role="tab" data-t="diff" aria-selected="false">Dyfuzja</button>
+    <button class="tab" role="tab" data-t="cap" aria-selected="false">Spójność i przyleganie</button>
+  </div>
+
+  <div class="sim" data-p="states">
+    <div class="stage"><svg id="svSt" viewBox="0 0 600 350" role="img" aria-label="Model cząsteczkowy ciała stałego, cieczy i gazu"></svg></div>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Stan skupienia"><button class="btn on" data-st="s">Ciało stałe</button><button class="btn ghost" data-st="l">Ciecz</button><button class="btn ghost" data-st="g">Gaz</button></div>
+      <div class="read"><div class="big" id="rSt"></div><table class="props" id="rStT"></table></div>
+      <p class="note" id="rStN"></p>
+    </div>
+  </div>
+
+  <div class="sim" data-p="diff" hidden>
+    <div class="stage"><svg id="svDf" viewBox="0 0 600 350" role="img" aria-label="Kropla atramentu rozchodzi się w wodzie"></svg></div>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Temperatura wody"><button class="btn on" id="dfC">Zimna woda</button><button class="btn ghost" id="dfH">Gorąca woda</button></div>
+      <button class="btn" id="dfGo">Wpuść kroplę atramentu</button>
+      <div class="read"><div class="big" id="rDf"></div><p id="rDff"></p></div>
+      <p class="note">Nikt nie miesza wody łyżeczką. Cząsteczki same się przemieszczają i wchodzą w przerwy między innymi cząsteczkami. To jest <b>dyfuzja</b>. Fioletowe kropki to cząsteczki atramentu.</p>
+    </div>
+  </div>
+
+  <div class="sim" data-p="cap" hidden>
+    <div class="stage"><svg id="svCap" viewBox="0 0 600 350" role="img" aria-label="Rurki włoskowate i menisk w naczyniu"></svg></div>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Ciecz"><button class="btn on" id="cpW">Woda</button><button class="btn ghost" id="cpH">Rtęć</button></div>
+      <div class="read"><div class="big" id="rCap" style="white-space:normal"></div><p id="rCapf"></p></div>
+      <p class="note">Napięcie powierzchniowe: cząsteczki na powierzchni są przyciągane przez sąsiadów tylko z boku i od dołu, więc powierzchnia działa jak cienka sprężysta błonka. Dlatego nartnik chodzi po wodzie, a krople są okrągłe.</p>
+    </div>
+  </div>
+
+  <h3 class="th">Zadania: budowa materii</h3>
+  <p class="sub">W tych zadaniach wystarczy wybrać dobrą odpowiedź. Sprawdzisz je w doświadczeniach powyżej.</p>
+  <div class="tasks" data-sec="b"></div>
+ </div>
+</section>
+
+<section class="band alt" id="gestosc">
+ <div class="wrap">
+  <div class="head">
+    <div><h2>Gęstość</h2></div>
+    <div>
+      <p class="law">Gęstość mówi, <b>jaka masa mieści się w jednostce objętości</b>. Ciała z tej samej substancji mają tę samą gęstość, bez względu na to, czy są duże, czy małe.</p>
+      <ul class="chips"><li>ρ = m / V</li><li>m = ρ · V</li><li>1 g/cm³ = 1000 kg/m³</li><li>1 l = 1 dm³ = 1000 cm³</li></ul>
+    </div>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Doświadczenia z gęstością">
+    <button class="tab" role="tab" data-t="cyl" aria-selected="true">Wyznacz gęstość</button>
+    <button class="tab" role="tab" data-t="cubes" aria-selected="false">Kilogram czego?</button>
+  </div>
+
+  <div class="sim" data-p="cyl">
+    <div class="stage"><svg id="svCyl" viewBox="0 0 600 360" role="img" aria-label="Waga i menzurka z wodą do wyznaczania gęstości"></svg></div>
+    <div class="ctl">
+      <div><label for="obj">Co bada Wojtuś</label><select id="obj"></select></div>
+      <div class="seg"><button class="btn" id="cylGo">Wrzuć do menzurki</button></div>
+      <div class="read"><dl class="rows" id="rCyl"></dl><p id="rCylf"></p></div>
+    </div>
+  </div>
+
+  <div class="sim" data-p="cubes" hidden>
+    <div class="stage"><svg id="svCub" viewBox="0 0 600 340" role="img" aria-label="Sześciany różnych substancji o tej samej masie"></svg></div>
+    <div class="ctl">
+      <div><label for="cm">Masa każdego sześcianu <output id="ocm"></output></label><input type="range" id="cm" min="0.5" max="3" step="0.5" value="1"></div>
+      <div class="read"><dl class="rows" id="rCub"></dl></div>
+      <p class="note">Przy każdej substancji: długość boku sześcianu i jego objętość. Wszystkie sześciany ważą tyle samo. Im mniejsza gęstość, tym większą objętość zajmuje ta sama masa.</p>
+    </div>
+  </div>
+
+  <h3 class="th">Zadania z gęstości</h3>
+  <p class="sub">Gęstości z tabelki na dole strony. Liczby dziesiętne możesz wpisywać z przecinkiem.</p>
+  <div class="tasks" data-sec="g"></div>
+ </div>
+</section>
+
+<section class="band" id="cisnienie">
+ <div class="wrap">
+  <div class="head">
+    <div><h2>Ciśnienie ciał stałych</h2></div>
+    <div>
+      <p class="law">Ciśnienie to <b>siła nacisku przypadająca na jednostkę powierzchni</b>. Ten sam ciężar rozłożony na większej powierzchni daje mniejsze ciśnienie, a skupiony na małej powierzchni daje duże.</p>
+      <ul class="chips"><li>p = F / S</li><li>1 Pa = 1 N/m²</li><li>1 kPa = 1000 Pa</li><li>1 m² = 10 000 cm²</li><li>g = 10 N/kg</li></ul>
+    </div>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Doświadczenia z ciśnieniem">
+    <button class="tab" role="tab" data-t="snow" aria-selected="true">Ślady na śniegu</button>
+    <button class="tab" role="tab" data-t="brick" aria-selected="false">Cegła na piasku</button>
+  </div>
+
+  <div class="sim" data-p="snow">
+    <div class="stage"><svg id="svSnow" viewBox="0 0 600 350" role="img" aria-label="Zwierzę stoi na śniegu i zapada się tym głębiej, im większe ciśnienie"></svg></div>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Kto stoi na śniegu"><button class="btn on" data-who="0">Niua</button><button class="btn ghost" data-who="1">Tusia</button><button class="btn ghost" data-who="2">Wojtuś</button></div>
+      <div class="seg" role="group" aria-label="Rakiety śnieżne"><button class="btn ghost" id="shoe">Załóż rakiety śnieżne</button></div>
+      <div class="read"><div class="big" id="rSn"></div><p id="rSnf"></p></div>
+    </div>
+  </div>
+
+  <div class="sim" data-p="brick" hidden>
+    <div class="stage"><svg id="svBr" viewBox="0 0 600 350" role="img" aria-label="Cegły położone na piasku różnymi ścianami"></svg></div>
+    <div class="ctl">
+      <div class="pick" id="faces" style="grid-template-columns:minmax(0,1fr)"></div>
+      <div><label for="bn">Liczba cegieł w stosie <output id="obn"></output></label><input type="range" id="bn" min="1" max="3" step="1" value="1"></div>
+      <div class="read"><div class="big" id="rBr"></div><p id="rBrf"></p></div>
+    </div>
+  </div>
+
+  <h3 class="th">Zadania z ciśnienia</h3>
+  <p class="sub">Przyjmij g = 10 N/kg. Pamiętaj o zamianie cm² na m².</p>
+  <div class="tasks" data-sec="c"></div>
+ </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Gęstości w kg/m³: styropian 30, korek 240, drewno 500, oliwa 920, lód 920, woda 1000, szkło 2500, aluminium 2700, żelazo i stal 7800, miedź 8900, ołów 11 300, rtęć 13 600, złoto 19 300. Postęp zapisuje się w tej przeglądarce.</p>
+    <button class="btn" id="reset" style="background:var(--sun);color:#0c2a43">Zacznij zadania od nowa</button>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmt=(x,d=0)=>x.toLocaleString('pl-PL',{maximumFractionDigits:d,minimumFractionDigits:0});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const arr=(x1,y1,x2,y2,c,w=4)=>{const L=Math.hypot(x2-x1,y2-y1),h=w*2.6+6;if(L<h+2)return '';const a=Math.atan2(y2-y1,x2-x1),bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),px=-Math.sin(a)*h*.55,py=Math.cos(a)*h*.55;return `<g class="${c}"><line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke-width="${w}"/><path d="M${x2} ${y2}L${bx+px} ${by+py}L${bx-px} ${by-py}Z"/></g>`};
+
+let uid=0;
+const TUSIA={w:132,base:'#8b7457',dark:'#3a2f25',light:'#e8dcc3',ear:'#d99a8e',eye:'#b8bf3f',nose:'#c47f72',wh:'#efe6d6'};
+const WOJ={w:94,base:'#b6b9ba',dark:'#2e3033',light:'#f1f2f2',ear:'#e3a7a3',eye:'#9fc04a',nose:'#8e6c69',wh:'#ffffff'};
+const D={black:'#211d1f',white:'#f6f2ea',rust:'#b8622a',tongue:'#ef7a8a'};
+
+function catEye(P,x,e){
+  if(e==='happy')return `<path d="M${x-11} 4Q${x} -8 ${x+11} 4" stroke="${P.dark}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  if(e==='proud')return `<path d="M${x-11} 0Q${x} 8 ${x+11} 0" stroke="${P.dark}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M${x+(x<0?-11:11)} 0l${x<0?-5:5} -4" stroke="${P.dark}" stroke-width="3" stroke-linecap="round"/>`;
+  const big=e==='wide'||e==='scared',rx=big?14:12,ry=e==='scared'?16:big?14:13;
+  let s=`<ellipse cx="${x}" cy="2" rx="${rx}" ry="${ry}" fill="${P.eye}" stroke="${P.dark}" stroke-width="2.5"/>`;
+  if(e==='wide')s+=`<circle cx="${x}" cy="3" r="8" fill="#15130f"/><circle cx="${x+4}" cy="-2" r="3.5" fill="#fff"/><circle cx="${x-3}" cy="7" r="1.6" fill="#fff"/>`;
+  else if(e==='scared')s+=`<circle cx="${x}" cy="3" r="3.5" fill="#15130f"/><circle cx="${x+5}" cy="-6" r="2.5" fill="#fff"/>`;
+  else s+=`<ellipse cx="${x}" cy="3" rx="${e==='sly'?3:4}" ry="9" fill="#15130f"/><circle cx="${x+4}" cy="-4" r="3" fill="#fff"/>`;
+  if(e==='sly')s+=`<path d="M${x-15} 1L${x+15} -1L${x+15} -17L${x-15} -17Z" fill="${P.base}"/><path d="M${x-14} 1L${x+14} -1" stroke="${P.dark}" stroke-width="3.5" stroke-linecap="round"/>`;
+  return s;
+}
+function catMouth(P,m){
+  const k=P.dark;
+  if(m==='open')return `<path d="M-10 24Q0 40 10 24Z" fill="#7a2833"/><path d="M-5 31Q0 37 5 31" fill="#ef8a95"/>`;
+  if(m==='o')return `<ellipse cx="0" cy="29" rx="5" ry="6.5" fill="#7a2833"/>`;
+  if(m==='smirk')return `<path d="M-7 25Q3 29 11 20" stroke="${k}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  if(m==='smile')return `<path d="M-12 22Q-6 31 0 23Q6 31 12 22" stroke="${k}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  return `<path d="M-9 23Q-4.5 28 0 23Q4.5 28 9 23" stroke="${k}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+}
+function cat(P,o={}){
+  const id='k'+(uid++),w=P.w,e=o.eyes||'open';
+  const tl=`M${w*.32} -18C${w*.95} -8 ${w*1.02} -95 ${w*.66} -128`;
+  const bodyD=`M0 -112C${w*.55} -112 ${w*.62} -12 ${w*.46} 0L${-w*.46} 0C${-w*.62} -12 ${-w*.55} -112 0 -112Z`;
+  let st='';for(let i=0;i<5;i++){const y=-96+i*19;st+=`M${-w*.64} ${y}q${w*.16} 7 ${w*.29} 1M${w*.64} ${y}q${-w*.16} 7 ${-w*.29} 1`}
+  const leg=x=>`<rect x="${x-10}" y="-66" width="20" height="62" rx="10" fill="${P.base}"/><path d="M${x-10} -48h20M${x-10} -32h20" stroke="${P.dark}" stroke-width="4.5"/><ellipse cx="${x}" cy="-6" rx="13" ry="8" fill="${P.light}"/>`;
+  const up=`<path d="M14 -72Q32 -100 41 -128" stroke="${P.base}" stroke-width="20" stroke-linecap="round" fill="none"/><path d="M22 -96l16 6M29 -110l14 4" stroke="${P.dark}" stroke-width="4"/><circle cx="42" cy="-131" r="11.5" fill="${P.light}"/>`;
+  const ear=`<path d="M-52 -14L-46 -72L-10 -42Z" fill="${P.base}"/><path d="M-43 -25L-41 -60L-20 -40Z" fill="${P.ear}"/>`;
+  const tuft=`<path d="M-56 6L-68 14L-56 19L-64 28L-48 28Z" fill="${P.base}"/>`;
+  const headD='M-58 0C-60 -42 -30 -50 0 -50C30 -50 60 -42 58 0C56 34 30 46 0 46C-30 46 -56 34 -58 0Z';
+  const hs='M-20 -46L-13 -26L-5 -40L0 -25L5 -40L13 -26L20 -46M-7 -50L-5 -38M7 -50L5 -38M-60 6q15 -3 25 4M-58 19q12 0 21 6M60 6q-15 -3 -25 4M58 19q-12 0 -21 6M-34 -12q-6 -6 -14 -4M34 -12q6 -6 14 -4';
+  let brow='';
+  if(o.brows==='angry')brow=`<path d="M-34 -17L-13 -10M34 -17L13 -10" stroke="${P.dark}" stroke-width="4" stroke-linecap="round"/>`;
+  if(o.brows==='worried')brow=`<path d="M-33 -10L-13 -17M33 -10L13 -17" stroke="${P.dark}" stroke-width="4" stroke-linecap="round"/>`;
+  if(o.brows==='up')brow=`<path d="M-34 -18Q-23 -26 -11 -18" stroke="${P.dark}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  const acc=o.acc==='pearls'?Array.from({length:9},(_,i)=>{const t=i-4;return `<circle cx="${t*9}" cy="${-96-t*t*.55}" r="4.2" fill="#fbf7f0" stroke="#c9bfb0" stroke-width="1"/>`}).join('')
+    :o.acc==='scarf'?`<path d="M-30 -108Q0 -94 30 -108L22 -94Q0 -88 -22 -94Z" fill="#e2412d"/><path d="M8 -94L22 -66L28 -86Z" fill="#c63322"/>`:'';
+  return `<g>
+  <path d="${tl}" fill="none" stroke="${P.base}" stroke-width="17" stroke-linecap="round"/>
+  <path d="${tl}" fill="none" stroke="${P.dark}" stroke-width="17" stroke-dasharray="7 11"/>
+  <circle cx="${w*.66}" cy="-128" r="8.5" fill="${P.dark}"/>
+  <ellipse cx="${-w*.4}" cy="-7" rx="18" ry="9" fill="${P.base}"/><ellipse cx="${w*.4}" cy="-7" rx="18" ry="9" fill="${P.base}"/>
+  <clipPath id="${id}b"><path d="${bodyD}"/></clipPath>
+  <path d="${bodyD}" fill="${P.base}"/>
+  <g clip-path="url(#${id}b)"><path d="${st}" stroke="${P.dark}" stroke-width="6" stroke-linecap="round" fill="none"/><ellipse cx="0" cy="-54" rx="${w*.21}" ry="46" fill="${P.light}"/><path d="M-8 -86q8 4 16 0M-10 -70q10 4 20 0" stroke="${P.dark}" stroke-width="2.5" fill="none" opacity=".45"/></g>
+  ${leg(-16)}${o.paw==='up'?up:leg(16)}
+  ${acc}
+  <g transform="translate(0 -150) rotate(${o.tilt||0})">
+    ${ear}<g transform="scale(-1 1)">${ear}</g>${tuft}<g transform="scale(-1 1)">${tuft}</g>
+    <clipPath id="${id}h"><path d="${headD}"/></clipPath>
+    <path d="${headD}" fill="${P.base}"/>
+    <g clip-path="url(#${id}h)"><path d="${hs}" stroke="${P.dark}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-11" cy="22" rx="15" ry="12" fill="${P.light}"/><ellipse cx="11" cy="22" rx="15" ry="12" fill="${P.light}"/><ellipse cx="0" cy="34" rx="11" ry="8" fill="${P.light}"/></g>
+    <ellipse cx="-36" cy="18" rx="8" ry="5" fill="#f08a8a" opacity=".35"/><ellipse cx="36" cy="18" rx="8" ry="5" fill="#f08a8a" opacity=".35"/>
+    ${catEye(P,-23,e)}${catEye(P,23,e)}${brow}
+    <path d="M-7 12L7 12L0 19.5Z" fill="${P.nose}" stroke-linejoin="round"/>
+    ${catMouth(P,o.mouth)}
+    <path d="M-17 20L-55 13M-17 24L-57 25M-17 28L-52 36M17 20L55 13M17 24L57 25M17 28L52 36" stroke="${P.wh}" stroke-width="1.6" stroke-linecap="round"/>
+  </g></g>`;
+}
+function dog(o={}){
+  const e=o.eyes||'open',B=D.black,W=D.white,R=D.rust;
+  const tuft=()=>'';
+  const eye=x=>e==='happy'?`<path d="M${x-11} -6Q${x} -18 ${x+11} -6" stroke="#e9d9c4" stroke-width="4.5" fill="none" stroke-linecap="round"/>`
+    :`<circle cx="${x}" cy="-9" r="${e==='wide'?11:9}" fill="#6a3d1d"/><circle cx="${x}" cy="-8" r="${e==='wide'?6:5}" fill="#0d0b0b"/><circle cx="${x+3}" cy="-12" r="2.8" fill="#fff"/>`;
+  const earL='M-56 -46C-108 -44 -116 26 -90 46C-72 42 -58 4 -44 -28Z';
+  const mouth=o.mouth==='closed'?`<path d="M-18 44Q-9 52 0 45Q9 52 18 44" stroke="#111" stroke-width="3.5" fill="none" stroke-linecap="round"/>`
+    :`<path d="M-23 42Q0 72 23 42Z" fill="#5e1b26"/><path d="M-11 51Q-13 82 0 82Q13 82 11 51Z" fill="${D.tongue}"/><path d="M0 56V74" stroke="#c9586a" stroke-width="2.5"/>`;
+  const fl=x=>`<rect x="${x-21}" y="-140" width="42" height="134" rx="18" fill="${B}"/><rect x="${x-20}" y="-82" width="40" height="74" rx="15" fill="${R}"/>${tuft(x-24,-96,-10,6)}${tuft(x+24,-96,10,6)}<ellipse cx="${x}" cy="-9" rx="29" ry="13" fill="${W}"/><path d="M${x-8} -14v6M${x+8} -14v6" stroke="#cfc6b6" stroke-width="2.5"/>`;
+  const up=`<path d="M30 -150Q70 -190 86 -236" stroke="${B}" stroke-width="46" stroke-linecap="round" fill="none"/><path d="M66 -196Q80 -216 86 -236" stroke="${R}" stroke-width="42" stroke-linecap="round" fill="none"/><circle cx="88" cy="-244" r="25" fill="${W}"/>`;
+  const ball=o.ball?`<g transform="translate(${o.ball==='mouth'?'0 -186':'-150 -20'})"><circle r="20" fill="#d7e64a" stroke="#a8b72a" stroke-width="2"/><path d="M-18 -9Q0 2 -5 19M18 9Q0 -2 5 -19" stroke="#fff" stroke-width="3" fill="none"/></g>`:'';
+  let side='';[[-90,-166,-10,-12],[-118,-128,-16,-4],[-130,-88,-16,2],[-134,-52,-15,6]].forEach(([x,y,dx,dy])=>{side+=tuft(x,y,dx,dy)+tuft(-x,y,-dx,dy)});
+  let bib='';[-40,-20,0,20,40].forEach(x=>bib+=tuft(x,-62+Math.abs(x)*.5,0,14,W));
+  return `<g>
+  <path d="M86 -34C176 -30 204 -128 162 -196C154 -150 132 -112 98 -96Z" fill="${B}"/><path d="M150 -60q22 -20 26 -60" stroke="#3b3537" stroke-width="4" fill="none" stroke-linecap="round"/>
+  ${tuft(188,-130,13,-6)}${tuft(181,-88,14,2)}${tuft(158,-54,10,10)}
+  <path d="M162 -196C172 -176 174 -160 168 -146C156 -160 152 -178 162 -196Z" fill="${W}"/>
+  <ellipse cx="-96" cy="-40" rx="38" ry="38" fill="${B}"/><ellipse cx="96" cy="-40" rx="38" ry="38" fill="${B}"/>
+  <ellipse cx="-104" cy="-19" rx="22" ry="12" fill="${R}"/><ellipse cx="104" cy="-19" rx="22" ry="12" fill="${R}"/>
+  <ellipse cx="-108" cy="-8" rx="24" ry="11" fill="${W}"/><ellipse cx="108" cy="-8" rx="24" ry="11" fill="${W}"/>
+  <path d="M0 -206C116 -206 134 -30 104 0L-104 0C-134 -30 -116 -206 0 -206Z" fill="${B}"/><path d="M-70 -150q-10 20 -6 40M-84 -96q-8 18 -2 36M70 -150q10 20 6 40M84 -96q8 18 2 36" stroke="#3b3537" stroke-width="4" fill="none" stroke-linecap="round"/>${side}
+  <path d="M-58 -202C-66 -136 -40 -76 0 -54C40 -76 66 -136 58 -202Z" fill="${W}"/>${bib}
+  <path d="M-48 -176q8 10 16 0M-36 -148q8 10 16 0M18 -166q8 10 16 0M26 -136q8 10 16 0M-10 -120q8 10 16 0" stroke="#d9d2c4" stroke-width="3" fill="none"/>
+  ${fl(-40)}${o.paw==='up'?up:fl(40)}
+  <path d="M-66 -184Q0 -162 66 -184" stroke="#2bb673" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="0" cy="-158" r="10" fill="#ffbf1f" stroke="#b07800" stroke-width="2"/>
+  <g transform="translate(0 -244) rotate(${o.tilt||0})">
+    ${tuft(-74,36,-18,10)}${tuft(74,36,18,10)}${tuft(-62,58,-14,16)}${tuft(62,58,14,16)}
+    <path d="M-76 -12C-78 -78 78 -78 76 -12C78 40 52 76 0 78C-52 76 -78 40 -76 -12Z" fill="${B}"/>
+    <path d="${earL}" fill="${B}"/><path d="${earL}" fill="${B}" transform="scale(-1 1)"/>
+    <ellipse cx="-48" cy="28" rx="20" ry="17" fill="${R}"/><ellipse cx="48" cy="28" rx="20" ry="17" fill="${R}"/>
+    <ellipse cx="-31" cy="-32" rx="10" ry="7" fill="${R}"/><ellipse cx="31" cy="-32" rx="10" ry="7" fill="${R}"/>
+    <path d="M-7 -72C-11 -42 -22 -12 -32 20C-35 66 35 66 32 20C22 -12 11 -42 7 -72Z" fill="${W}"/>
+    <ellipse cx="0" cy="36" rx="42" ry="28" fill="${W}"/>
+    ${eye(-31)}${eye(31)}
+    ${o.brows==='worried'?`<path d="M-42 -36L-20 -42M42 -36L20 -42" stroke="${R}" stroke-width="6" stroke-linecap="round"/>`:''}
+    <ellipse cx="0" cy="22" rx="16" ry="11" fill="#111"/><ellipse cx="-4" cy="18" rx="5" ry="2.5" fill="#666"/>
+    <path d="M0 33V40" stroke="#111" stroke-width="3"/>
+    ${o.ball==='mouth'?'':mouth}
+  </g>
+  ${ball}</g>`;
+}
+const put=(s,x,y,k=1,flip)=>`<g transform="translate(${x} ${y}) scale(${flip?-k:k} ${k})">${s}</g>`;
+const MS={ok:`<svg class="mascot" viewBox="-85 -235 205 245" aria-hidden="true">${cat(TUSIA,{eyes:'proud',mouth:'smile',tilt:-8,acc:'pearls'})}</svg>`,
+ no:`<svg class="mascot" viewBox="-70 -235 160 245" aria-hidden="true">${cat(WOJ,{eyes:'scared',mouth:'o',acc:'scarf'})}</svg>`,
+ hint:`<svg class="mascot" viewBox="-185 -335 400 350" aria-hidden="true">${dog({eyes:'happy',ball:'mouth',tilt:6})}</svg>`};
+$('#crew').innerHTML=`<svg viewBox="0 0 720 380" role="img" aria-label="Tusia, Wojtuś i Niua"><ellipse cx="190" cy="356" rx="95" ry="12" fill="#000" opacity=".12"/><ellipse cx="340" cy="356" rx="56" ry="10" fill="#000" opacity=".12"/><ellipse cx="545" cy="356" rx="150" ry="14" fill="#000" opacity=".12"/>`
+ +put(cat(TUSIA,{eyes:'proud',mouth:'smile',tilt:-8,acc:'pearls'}),190,352,1.05)
+ +put(cat(WOJ,{eyes:'sly',mouth:'smirk',brows:'up',paw:'up',acc:'scarf'}),340,352,.9)
+ +put(dog({eyes:'happy',tilt:6,ball:'feet'}),545,352,.88)
+ +`<text x="190" y="30" text-anchor="middle" style="font-family:'Baloo 2';font-size:26px;fill:#0c2a43">Tusia</text><text x="340" y="140" text-anchor="middle" style="font-family:'Baloo 2';font-size:26px;fill:#0c2a43">Wojtuś</text><text x="545" y="30" text-anchor="middle" style="font-family:'Baloo 2';font-size:26px;fill:#0c2a43">Niua</text></svg>`;
+
+/* ---------- wspólne ---------- */
+const K='swiat-fizyki-materia-v1',FIRST='budowa';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const vis=id=>!$(id).closest('.sim').hidden;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+let TABCB=null;
+
+/* ---------- Stany skupienia ---------- */
+const SB={x:40,y:50,w:360,h:260},NS=30;
+let stS='s',tk=0;
+const SP=Array.from({length:NS},(_,i)=>({x:rnd(60,380),y:rnd(200,300),vx:rnd(-1,1),vy:rnd(-1,1),ph:rnd(0,6.3)}));
+const latt=i=>{const c=i%6,r=Math.floor(i/6);return [SB.x+SB.w/2-2.5*26+c*26,SB.y+SB.h-16-r*26]};
+const STD={s:{t:'Ciało stałe: lód',rows:[['Kształt','własny'],['Objętość','własna'],['Ściskanie','prawie niemożliwe'],['Cząsteczki','drgają w miejscu'],['Odległości','bardzo małe, ułożone w porządku']],n:'Cząsteczki są mocno przyciągane i ułożone w regularną siatkę: to <b>kryształ</b>. Mogą tylko drgać wokół swoich miejsc, dlatego lód ma własny kształt.'},
+ l:{t:'Ciecz: woda',rows:[['Kształt','kształt naczynia'],['Objętość','własna'],['Ściskanie','prawie niemożliwe'],['Cząsteczki','przesuwają się względem siebie'],['Odległości','małe, bez porządku']],n:'Cząsteczki są blisko siebie, ale mogą się przesuwać. Dlatego woda płynie i przyjmuje kształt naczynia, ale trudno ją ścisnąć.'},
+ g:{t:'Gaz: para wodna',rows:[['Kształt','kształt naczynia'],['Objętość','zajmuje całe naczynie'],['Ściskanie','łatwe'],['Cząsteczki','pędzą chaotycznie'],['Odległości','duże']],n:'Cząsteczki są daleko od siebie i prawie się nie przyciągają. Gaz rozpręża się na całe naczynie, a dzięki dużym przerwom łatwo go ścisnąć.'}};
+function states(){
+  document.querySelectorAll('[data-st]').forEach(b=>b.className='btn '+(b.dataset.st===stS?'on':'ghost'));
+  const d=STD[stS];$('#rSt').textContent=d.t;$('#rStT').innerHTML=d.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');$('#rStN').innerHTML=d.n;
+  $('#svSt').innerHTML=`<rect x="0" y="330" width="600" height="20" fill="var(--line)"/>
+  <rect x="${SB.x}" y="${SB.y}" width="${SB.w}" height="${SB.h}" fill="var(--card)"/>
+  <g id="sbond"></g><g id="spp">${SP.map(()=>`<circle r="10" fill="var(--water)" stroke="var(--ink)" stroke-width="1.5"/>`).join('')}</g>
+  <path class="wall" d="M${SB.x} ${SB.y-10}V${SB.y+SB.h}H${SB.x+SB.w}V${SB.y-10}"/>
+  ${put(cat(TUSIA,stS==='g'?{eyes:'wide',mouth:'o',acc:'pearls'}:stS==='s'?{eyes:'proud',mouth:'smile',tilt:-8,acc:'pearls'}:{eyes:'happy',mouth:'w',acc:'pearls'}),505,330,.42)}`;
+}
+function statesFrame(){
+  if(!vis('#svSt'))return;tk++;
+  const lt=SB.y+SB.h-5*26-16,sp=reduce?0:1;
+  SP.forEach((p,i)=>{
+    if(stS==='s'){const [lx,ly]=latt(i);p.x+=(lx+Math.sin(tk*.3+p.ph)*2.5*sp-p.x)*.15;p.y+=(ly+Math.cos(tk*.27+p.ph)*2.5*sp-p.y)*.15}
+    else{const lim=stS==='g'?3.2:1;const v=Math.hypot(p.vx,p.vy)||1;if(stS==='g'&&v<2.5){p.vx*=1.1;p.vy*=1.1}
+      if(stS==='l'){p.vy+=.22;p.vx+=rnd(-.3,.3);p.vy+=rnd(-.3,.3);p.vx*=.94;p.vy*=.94}
+      p.x+=p.vx*sp;p.y+=p.vy*sp;
+      if(p.x<SB.x+11){p.x=SB.x+11;p.vx=Math.abs(p.vx)}if(p.x>SB.x+SB.w-11){p.x=SB.x+SB.w-11;p.vx=-Math.abs(p.vx)}
+      const top=SB.y+11;if(p.y<top){p.y=top;p.vy=Math.abs(p.vy)}if(p.y>SB.y+SB.h-11){p.y=SB.y+SB.h-11;p.vy=-Math.abs(p.vy)}
+}
+  });
+  if(stS==='l')for(let i=0;i<NS;i++)for(let j=i+1;j<NS;j++){const a=SP[i],b=SP[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<21&&d>0){const f=(21-d)/2/d;a.x-=dx*f;a.y-=dy*f;b.x+=dx*f;b.y+=dy*f}}
+  const c=$('#spp')?.children;if(!c)return;SP.forEach((p,i)=>{c[i].setAttribute('cx',p.x.toFixed(1));c[i].setAttribute('cy',p.y.toFixed(1))});
+  let bd='';if(stS!=='g')for(let i=0;i<NS;i++)for(let j=i+1;j<NS;j++){const a=SP[i],b=SP[j],d=Math.hypot(b.x-a.x,b.y-a.y);if(d<(stS==='s'?28:27))bd+=`M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}`}
+  $('#sbond').innerHTML=bd?`<path d="${bd}" stroke="var(--soft)" stroke-width="2" opacity=".5"/>`:'';
+}
+document.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{stS=b.dataset.st;SP.forEach(p=>{p.vx=rnd(-1,1)*(stS==='g'?3:1);p.vy=rnd(-1,1)*(stS==='g'?3:1)});states()}));
+
+/* ---------- Dyfuzja ---------- */
+const DB={x:40,y:50,w:360,h:260};
+let dHot=0,dOn=0,dT=0,dDone=0;
+const W=Array.from({length:90},()=>({x:rnd(DB.x+6,DB.x+DB.w-6),y:rnd(DB.y+6,DB.y+DB.h-6)}));
+let INK=[];
+const mixPct=()=>{if(!INK.length)return 0;const n=Array(9).fill(0);INK.forEach(p=>{const i=clamp(Math.floor((p.x-DB.x)/DB.w*3),0,2),j=clamp(Math.floor((p.y-DB.y)/DB.h*3),0,2);n[j*3+i]++});const id=INK.length/9;return Math.round(100*(1-n.reduce((a,v)=>a+Math.abs(v-id),0)/(2*INK.length*8/9)))};
+function diff(){
+  $('#dfC').className='btn '+(dHot?'ghost':'on');$('#dfH').className='btn '+(dHot?'on':'ghost');
+  const m=mixPct();
+  $('#rDf').textContent=INK.length?`wymieszanie: ${m}%`:'czysta woda';
+  $('#rDff').innerHTML=INK.length?`Czas: <b>${fmt(dT,0)} s</b>${dDone?` (wymieszało się po ${fmt(dDone,0)} s)`:''}. ${dHot?'W gorącej wodzie cząsteczki poruszają się szybciej, więc dyfuzja idzie szybciej.':'Spróbuj to samo w gorącej wodzie i porównaj czas.'}`:'Wpuść kroplę atramentu i patrz, jak sam się rozchodzi.';
+  $('#svDf').innerHTML=`<rect x="0" y="330" width="600" height="20" fill="var(--line)"/>
+  <rect x="${DB.x}" y="${DB.y}" width="${DB.w}" height="${DB.h}" fill="${dHot?'#ffe7d6':'#dff1fb'}"/>
+  <g id="dw">${W.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="var(--water)" opacity=".55"/>`).join('')}</g>
+  <g id="di">${INK.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="6.5" fill="#6a2bc4" stroke="#fff" stroke-width="1"/>`).join('')}</g>
+  <path class="wall" d="M${DB.x} ${DB.y-10}V${DB.y+DB.h}H${DB.x+DB.w}V${DB.y-10}"/>
+  <text class="s" x="${DB.x+DB.w/2}" y="${DB.y-14}" text-anchor="middle">${dHot?'gorąca woda, 80 °C':'zimna woda, 10 °C'}</text>
+  ${put(dog(INK.length&&m>80?{eyes:'happy',tilt:-6}:{eyes:'open',mouth:'closed',tilt:8}),505,330,.3)}`;
+}
+function diffFrame(){
+  if(!vis('#svDf')||!dOn)return;const s=dHot?2.6:1;dT+=1/60*4;
+  const mv=p=>{p.x=clamp(p.x+rnd(-s,s)*1.6,DB.x+6,DB.x+DB.w-6);p.y=clamp(p.y+rnd(-s,s)*1.6,DB.y+6,DB.y+DB.h-6)};
+  if(!reduce){W.forEach(mv);INK.forEach(mv)}else{INK.forEach(p=>{p.x+=(p.tx-p.x)*.02;p.y+=(p.ty-p.y)*.02})}
+  const m=mixPct();if(m>=85&&!dDone)dDone=dT;
+  const a=$('#dw')?.children,b=$('#di')?.children;if(a)W.forEach((p,i)=>{a[i].setAttribute('cx',p.x.toFixed(1));a[i].setAttribute('cy',p.y.toFixed(1))});
+  if(b)INK.forEach((p,i)=>{b[i].setAttribute('cx',p.x.toFixed(1));b[i].setAttribute('cy',p.y.toFixed(1))});
+  if(Math.floor(dT*4)%8===0)diff();
+}
+const diffReset=()=>{INK=[];dOn=0;dT=0;dDone=0;$('#dfGo').textContent='Wpuść kroplę atramentu';diff()};
+$('#dfGo').addEventListener('click',()=>{if(dOn){diffReset();return}INK=Array.from({length:24},()=>({x:rnd(70,110),y:rnd(70,110),tx:rnd(DB.x+10,DB.x+DB.w-10),ty:rnd(DB.y+10,DB.y+DB.h-10)}));dOn=1;dT=0;dDone=0;$('#dfGo').textContent='Wylej i zacznij od nowa';diff()});
+$('#dfC').addEventListener('click',()=>{dHot=0;diffReset()});$('#dfH').addEventListener('click',()=>{dHot=1;diffReset()});
+
+/* ---------- Spójność i przyleganie ---------- */
+let capHg=0;
+function cap(){
+  $('#cpW').className='btn '+(capHg?'ghost':'on');$('#cpH').className='btn '+(capHg?'on':'ghost');
+  const col=capHg?'#aab2ba':'#4aa8e0',L=262;
+  $('#rCap').textContent=capHg?'Rtęć opada w cienkich rurkach':'Woda wspina się w cienkich rurkach';
+  $('#rCapf').innerHTML=capHg?'Siły <b>spójności</b> między cząsteczkami rtęci są większe niż jej <b>przyleganie</b> do szkła. Rtęć „unika” ścianek: ma wypukłą powierzchnię (menisk) i w cienkich rurkach stoi niżej.':'Siły <b>przylegania</b> wody do szkła są większe niż siły <b>spójności</b> między cząsteczkami wody. Woda „wspina się” po ściankach: im cieńsza rurka, tym wyżej. To <b>włoskowatość</b>. Tak woda wędruje w roślinach, w ręczniku papierowym i w kostce cukru.';
+  const men=(x1,x2,y)=>{const d=capHg?-5:5;return `M${x1} ${y-d}Q${(x1+x2)/2} ${y+d*1.6} ${x2} ${y-d}`};
+  let tubes='';[[290,6],[365,12],[440,24]].forEach(([x,w])=>{const h=capHg?-180/w:1100/w,top=L-h;
+    tubes+=`<path d="${men(x-w/2,x+w/2,top)}V${330}H${x-w/2}Z" fill="${col}"/><path d="M${x-w/2-3} 60V300M${x+w/2+3} 60V300" stroke="var(--ink)" stroke-width="2.5" opacity=".8"/><text class="s" x="${x}" y="50" text-anchor="middle">${w/6} mm</text>`});
+  $('#svCap').innerHTML=`<rect x="0" y="330" width="600" height="20" fill="var(--line)"/>
+  <path d="${men(48,192,200)}V326H48Z" fill="${col}"/><path class="wall" d="M44 120V328H196V120"/>
+  <text class="s" x="120" y="110" text-anchor="middle">menisk ${capHg?'wypukły':'wklęsły'}</text>
+  <rect x="250" y="${L}" width="230" height="${330-L}" fill="${col}"/>
+  ${tubes}
+  <path class="wall" d="M246 230V330M484 230V330"/>
+  ${put(cat(WOJ,capHg?{eyes:'wide',mouth:'o',acc:'scarf'}:{eyes:'happy',mouth:'open',paw:'up',acc:'scarf'}),545,330,.3)}`;
+}
+$('#cpW').addEventListener('click',()=>{capHg=0;cap()});$('#cpH').addEventListener('click',()=>{capHg=1;cap()});
+
+/* ---------- Wyznacz gęstość ---------- */
+const OBJ=[{n:'kamyk z ogrodu',m:65,V:25,c:'#8c8478',r:1},{n:'aluminiowy klocek',m:54,V:20,c:'#b9c3cc'},{n:'stalowa śruba',m:78,V:10,c:'#6c7178'},{n:'ołowiany ciężarek',m:113,V:10,c:'#4f5660'},{n:'szklana kulka',m:25,V:10,c:'#9fe0d0',r:1},{n:'stosik miedzianych monet',m:89,V:10,c:'#c8794a'}];
+const MATS=[['styropian',.03],['drewno',.5],['lód',.92],['woda',1],['szkło',2.5],['granit',2.6],['aluminium',2.7],['żelazo i stal',7.8],['miedź',8.9],['ołów',11.3],['złoto',19.3]];
+$('#obj').innerHTML=OBJ.map((o,i)=>`<option value="${i}">${o.n}</option>`).join('');
+let yf=0,yOn=0;
+const yV=v=>320-v*1.1;
+function cyl(){
+  const o=OBJ[+$('#obj').value],r=o.m/o.V,a=7*Math.cbrt(o.V)+6;
+  const sub=yf<.55?0:clamp((yf-.55)/.4,0,1),V2=100+o.V*sub,done=yf>=1;
+  const best=MATS.reduce((b,m)=>Math.abs(m[1]-r)<Math.abs(b[1]-r)?m:b);
+  $('#rCyl').innerHTML=`<dt>Masa m (waga)</dt><dd>${fmt(o.m)} g</dd><dt>Woda przed</dt><dd>100 cm³</dd><dt>Woda po</dt><dd>${done?fmt(100+o.V)+' cm³':'?'}</dd><dt>Objętość V</dt><dd>${done?fmt(o.V)+' cm³':'?'}</dd><dt>Gęstość ρ = m / V</dt><dd>${done?fmt(r,2)+' g/cm³':'?'}</dd>`;
+  $('#rCylf').innerHTML=done?`ρ = ${fmt(o.m)} g : ${fmt(o.V)} cm³ = <b>${fmt(r,2)} g/cm³ = ${fmt(r*1000)} kg/m³</b>. Z tabelki pasuje: <b>${best[0]}</b>.`:'Najpierw ważymy, potem mierzymy objętość: o ile podniesie się woda w menzurce, tyle wynosi objętość ciała.';
+  let x,y;if(yf<.5){const k=yf/.5;x=140+(380-140)*k;y=228-a/2-Math.sin(k*Math.PI)*150-k*(40-(228-a/2))*0}else{const k=(yf-.5)/.5;x=380;y=(228-a/2)+(1-(1-k)*(1-k))*((318-a/2)-(228-a/2))}
+  if(yf<.5){const k=yf/.5;y=(228-a/2)*(1-k)+40*k-Math.sin(k*Math.PI)*60}else{const k=(yf-.5)/.5;y=40+(318-a/2-40)*k*k}
+  let sc='';for(let v=0;v<=200;v+=10)sc+=`<line x1="${v%50?414:406}" y1="${yV(v)}" x2="420" y2="${yV(v)}" stroke="var(--ink)" stroke-width="1.5"/>${v%50===0?`<text class="s" x="428" y="${yV(v)+4}">${v}</text>`:''}`;
+  const shape=o.r?`<circle cx="${x}" cy="${y}" r="${a/2}" fill="${o.c}" stroke="var(--metald)" stroke-width="2"/>`:`<rect x="${x-a/2}" y="${y-a/2}" width="${a}" height="${a}" rx="3" fill="${o.c}" stroke="var(--metald)" stroke-width="2"/>`;
+  $('#svCyl').innerHTML=`<rect x="0" y="340" width="600" height="20" fill="var(--line)"/>
+  <rect x="70" y="300" width="140" height="40" rx="6" fill="var(--metald)"/><rect x="88" y="308" width="104" height="26" rx="4" fill="#1c2a24"/>
+  <text x="140" y="327" text-anchor="middle" style="fill:#7dff9a;font-variant-numeric:tabular-nums">${yf<.05?fmt(o.m)+' g':'0 g'}</text>
+  <rect x="80" y="228" width="120" height="8" rx="3" fill="var(--metal)"/><rect x="134" y="236" width="12" height="64" fill="var(--metal)"/>
+  <rect x="342" y="${yV(V2)}" width="76" height="${320-yV(V2)}" fill="var(--water)" opacity=".75"/>
+  ${shape}
+  <path class="wall" d="M340 50V322H420V50"/><path d="M330 50H340" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+  ${sc}<text class="s" x="380" y="40" text-anchor="middle">cm³</text>
+  <rect x="320" y="322" width="120" height="18" rx="4" fill="var(--metald)"/>
+  ${put(cat(WOJ,yf>0&&yf<1?{eyes:'wide',mouth:'open',paw:'up',acc:'scarf'}:done?{eyes:'happy',mouth:'open',acc:'scarf'}:{eyes:'sly',mouth:'smirk',brows:'up',paw:'up',acc:'scarf'}),530,340,.36)}`;
+}
+function cylFrame(){if(!yOn)return;yf=reduce?1:Math.min(1,yf+1/80);cyl();if(yf>=1){yOn=0;$('#cylGo').textContent='Wyjmij i zważ jeszcze raz'}}
+$('#cylGo').addEventListener('click',()=>{if(yf>=1){yf=0;$('#cylGo').textContent='Wrzuć do menzurki';cyl()}else yOn=1});
+$('#obj').addEventListener('change',()=>{yf=0;yOn=0;$('#cylGo').textContent='Wrzuć do menzurki';cyl()});
+
+/* ---------- Kilogram czego? ---------- */
+const CUB=[{n:'styropian',r:30,c:'#f2f2ef'},{n:'drewno',r:500,c:'#dba55c'},{n:'lód',r:920,c:'#d3efff'},{n:'aluminium',r:2700,c:'#b9c3cc'},{n:'żelazo',r:7800,c:'#6c7178'},{n:'złoto',r:19300,c:'#f2c230'}];
+function cubes(){
+  const m=+$('#cm').value;$('#ocm').textContent=fmt(m,1)+' kg';
+  const sides=CUB.map(c=>Math.cbrt(m/c.r)*100),sum=sides.reduce((a,b)=>a+b,0),s=Math.min(5,(540-5*14)/(sum*1.25),210/(Math.max(...sides)*1.25));
+  let x=24,g='';const base=290;
+  CUB.forEach((c,i)=>{const a=sides[i]*s,d=a*.25;
+    g+=`<path d="M${x} ${base-a}L${x+d} ${base-a-d}H${x+a+d}V${base-d}L${x+a} ${base}Z" fill="${c.c}" stroke="var(--metald)" stroke-width="1.5"/><path d="M${x} ${base-a}L${x+d} ${base-a-d}H${x+a+d}L${x+a} ${base-a}Z" fill="#fff" opacity=".35"/><path d="M${x+a} ${base-a}L${x+a+d} ${base-a-d}V${base-d}L${x+a} ${base}Z" fill="#000" opacity=".15"/><rect x="${x}" y="${base-a}" width="${a}" height="${a}" fill="${c.c}" stroke="var(--metald)" stroke-width="1.5"/>`
+     +`<text class="s" x="${x+a/2}" y="${base+18+(i%2)*18}" text-anchor="middle">${c.n}</text>`;
+    if(i===0)g+=put(cat(TUSIA,{eyes:'proud',mouth:'smile',tilt:-8,acc:'pearls'}),x+a/2+d/2,base-a-d/2,Math.min(.32,a/300));
+    x+=a+d+14});
+  $('#rCub').innerHTML=CUB.map((c,i)=>`<dt>${c.n}</dt><dd>${fmt(sides[i],1)} cm · ${(m/c.r*1000)>=1?fmt(m/c.r*1000,2)+' dm³':fmt(m/c.r*1e6,0)+' cm³'}</dd>`).join('');
+  $('#svCub').innerHTML=`<rect x="0" y="${base}" width="600" height="50" fill="var(--line)"/>${g}`;
+}
+$('#cm').addEventListener('input',cubes);
+
+/* ---------- Ślady na śniegu ---------- */
+const WHO=[{n:'Niua',m:40,paw:25},{n:'Tusia',m:4,paw:6},{n:'Wojtuś',m:2,paw:4}];
+let who=0,shoe=0,snD=0;
+function snow(){
+  const w=WHO[who],S=4*w.paw*(shoe?8:1),F=w.m*10,p=F/(S/1e4),goal=Math.min(70,p/1000*1.6);
+  document.querySelectorAll('[data-who]').forEach(b=>b.className='btn '+(+b.dataset.who===who?'on':'ghost'));
+  $('#shoe').className='btn '+(shoe?'on':'ghost');$('#shoe').textContent=shoe?'Zdejmij rakiety śnieżne':'Załóż rakiety śnieżne';
+  $('#rSn').textContent=`p = ${p>=10000?fmt(p/1000,1)+' kPa':fmt(p)+' Pa'}`;
+  $('#rSnf').innerHTML=`F = m · g = ${fmt(w.m)} kg · 10 N/kg = <b>${fmt(F)} N</b>. S = 4 łapy · ${fmt(w.paw*(shoe?8:1))} cm² = ${fmt(S)} cm² = ${fmt(S/1e4,4)} m². <b>p = F / S = ${fmt(p)} Pa</b>. ${shoe?'Rakiety mają 8 razy większe pole, więc ciśnienie jest 8 razy mniejsze.':who===0?'Niua jest dziesięć razy cięższa od Tusi, a łapy ma tylko kilka razy większe, więc zapada się najgłębiej.':''}`;
+  return goal;
+}
+function snowDraw(){
+  const w=WHO[who],y=250+snD;
+  const fig=who===0?put(dog({eyes:shoe?'happy':'open',mouth:shoe?'open':'closed',brows:shoe?'':'worried',tilt:shoe?-6:4}),300,y,.52):put(cat(who===1?TUSIA:WOJ,who===1?{eyes:'proud',mouth:'smile',tilt:-8,acc:'pearls'}:{eyes:'happy',mouth:'open',paw:'up',acc:'scarf'}),300,y,.62);
+  const sw=who===0?150:70;
+  $('#svSnow').innerHTML=`<rect x="0" y="0" width="600" height="250" fill="light-dark(#e8f3fb,#0c2233)"/>
+  ${[[60,40],[140,90],[520,60],[460,140],[90,170],[560,200],[230,30],[400,40]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="4" fill="#fff" stroke="#cfe2ef"/>`).join('')}
+  ${fig}
+  ${shoe?`<ellipse cx="${300-sw/3}" cy="${y-2}" rx="${sw/4}" ry="7" fill="#2a6f9e" stroke="var(--ink)" stroke-width="2"/><ellipse cx="${300+sw/3}" cy="${y-2}" rx="${sw/4}" ry="7" fill="#2a6f9e" stroke="var(--ink)" stroke-width="2"/>`:''}
+  <path d="M0 250H${300-sw/2-14}Q${300-sw/2} ${250+snD*.4} ${300-sw/2+4} ${250+snD}H${300+sw/2-4}Q${300+sw/2} ${250+snD*.4} ${300+sw/2+14} 250H600V350H0Z" fill="#ffffff" stroke="#cfe2ef" stroke-width="2"/>
+  <rect x="0" y="${250+snD+2}" width="600" height="${100-snD}" fill="#f4f9fd"/>
+  <path d="M0 252H${300-sw/2-14}M${300+sw/2+14} 252H600" stroke="#cfe2ef" stroke-width="2"/>
+  ${arr(520,250,520,250+Math.max(snD,0.1),'ag',2)}<text class="s" x="530" y="${262+snD/2}">ślad</text>`;
+}
+let snGoal=0;
+function snowFrame(){if(!vis('#svSnow'))return;if(Math.abs(snGoal-snD)>.2){snD+=reduce?snGoal-snD:(snGoal-snD)*.1;snowDraw()}}
+const snowSet=()=>{snGoal=snow();if(reduce){snD=snGoal}snowDraw()};
+document.querySelectorAll('[data-who]').forEach(b=>b.addEventListener('click',()=>{who=+b.dataset.who;snD=0;snowSet()}));
+$('#shoe').addEventListener('click',()=>{shoe=!shoe;snD=0;snowSet()});
+
+/* ---------- Cegła ---------- */
+const FACES=[{n:'Na największej ścianie (25 × 12 cm)',w:25,h:6.5,S:300},{n:'Na bocznej ścianie (25 × 6,5 cm)',w:25,h:12,S:162.5},{n:'Na najmniejszej ścianie (12 × 6,5 cm)',w:12,h:25,S:78}];
+let face=0;
+$('#faces').innerHTML=FACES.map((f,i)=>`<button class="btn ghost" data-f="${i}">${f.n}</button>`).join('');
+$('#faces').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;face=+b.dataset.f;brick()});
+$('#bn').addEventListener('input',brick);
+function brick(){
+  const f=FACES[face],n=+$('#bn').value,F=n*30,p=F/(f.S/1e4),d=Math.min(48,p/250);
+  $('#faces').querySelectorAll('.btn').forEach((b,i)=>b.className='btn '+(i===face?'on':'ghost'));
+  $('#obn').textContent=fmt(n);
+  $('#rBr').textContent=`p = ${fmt(p)} Pa`;
+  $('#rBrf').innerHTML=`Każda cegła ma masę 3 kg, czyli ciężar 30 N. F = ${fmt(n)} · 30 N = <b>${fmt(F)} N</b>. S = ${fmt(f.S,1)} cm² = ${fmt(f.S/1e4,5)} m². <b>p = F / S = ${fmt(p)} Pa</b>. ${face===2?'Mała powierzchnia: cegła mocno wbija się w piasek.':face===0?'Duża powierzchnia: ciężar się rozkłada, ślad jest płytki.':''}`;
+  const s=Math.min(7,230/(n*f.h)),bw=f.w*s,bh=f.h*s,x=240-bw/2,top=270+d;
+  let g='';for(let i=0;i<n;i++){const y=top-(i+1)*bh;g+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="3" fill="#c0532f" stroke="#7a2e16" stroke-width="2"/><path d="M${x+6} ${y+bh*.3}H${x+bw-6}" stroke="#e08a6a" stroke-width="2" opacity=".6"/>`}
+  $('#svBr').innerHTML=`<rect x="0" y="0" width="600" height="270" fill="var(--bg)"/>
+  ${g}
+  <path d="M0 270H${x-10}Q${x-2} 270 ${x} ${270+d}H${x+bw}Q${x+bw+2} 270 ${x+bw+10} 270H600V350H0Z" fill="#e9c98b"/>
+  <rect x="0" y="${272+d}" width="600" height="${80-d}" fill="#e2bd78"/>
+  ${Array.from({length:40},(_,i)=>`<circle cx="${(i*67)%600}" cy="${290+(i*29)%55}" r="2" fill="#b88d45"/>`).join('')}
+  ${arr(x-24,270,x-24,270+Math.max(d,.1),'ag',2)}<text class="s" x="${x-30}" y="${276+d/2}" text-anchor="end">ślad</text>
+  ${put(cat(WOJ,face===2&&n===3?{eyes:'wide',mouth:'o',acc:'scarf'}:{eyes:'sly',mouth:'smirk',brows:'up',paw:'up',acc:'scarf'}),500,275,.36)}`;
+}
+
+/* ---------- pętla ---------- */
+function loop(){statesFrame();diffFrame();cylFrame();snowFrame();requestAnimationFrame(loop)}
+const BOOT=()=>{states();diff();cap();cyl();cubes();snowSet();brick();requestAnimationFrame(loop)};
+
+/* ---------- Zadania ---------- */
+const box3=(x,y,c)=>`<rect x="${x}" y="${y}" width="40" height="40" rx="3" fill="${c}" stroke="var(--metald)" stroke-width="2"/>`;
+const T=[
+{id:'B1',sec:'b',title:'Perfumy Tusi',type:'mc',ans:1,opts:['Przez parowanie i skraplanie','Przez dyfuzję: cząsteczki zapachu same wędrują między cząsteczkami powietrza','Bo powietrze w pokoju jest nieruchome','Bo cząsteczki perfum są cięższe od powietrza'],
+ fig:`<rect x="30" y="50" width="34" height="50" rx="6" fill="#f3b3c8" stroke="var(--ink)" stroke-width="2"/><rect x="40" y="38" width="14" height="12" fill="var(--metald)"/>${[[90,50],[120,70],[150,40],[180,64],[205,46],[110,96],[170,96]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#c45a90"/>`).join('')}`,
+ q:'Tusia psiknęła się perfumami w przedpokoju. Po chwili czuć je w całym mieszkaniu, chociaż nikt nie włączył wentylatora. Dlaczego?',
+ hint:'Cząsteczki ciągle się poruszają. Jak nazywa się samorzutne mieszanie się substancji?',
+ sol:'To <b>dyfuzja</b>. Cząsteczki perfum ciągle się poruszają, zderzają z cząsteczkami powietrza i powoli rozchodzą po całym mieszkaniu.'},
+{id:'B2',sec:'b',title:'Herbata ekspresowa',type:'mc',ans:0,opts:['W gorącej, bo cząsteczki poruszają się szybciej','W zimnej, bo jest gęstsza','W obu tak samo','W zimnej, bo jest w niej więcej miejsca'],
+ fig:`${box3(50,50,'#dff1fb')}${box3(150,50,'#ffd7c2')}<path d="M70 60v22M170 60v22" stroke="var(--ink)" stroke-width="1.5"/><rect x="62" y="70" width="16" height="16" fill="#8a4b2a"/><rect x="162" y="70" width="16" height="16" fill="#8a4b2a"/><text class="s" x="70" y="112" text-anchor="middle">10 °C</text><text class="s" x="170" y="112" text-anchor="middle">80 °C</text>`,
+ q:'Wojtuś wrzucił torebkę herbaty do zimnej i do gorącej wody. W której szybciej zabarwi się cała woda, jeśli nikt nie miesza?',
+ hint:'Porównaj w doświadczeniu „Dyfuzja” czas wymieszania w zimnej i gorącej wodzie.',
+ sol:'W <b>gorącej</b>. W wyższej temperaturze cząsteczki poruszają się szybciej, więc dyfuzja zachodzi szybciej.'},
+{id:'B3',sec:'b',title:'Własny kształt',type:'mc',ans:0,opts:['Ciało stałe','Ciecz','Gaz','Ciecz i gaz'],
+ fig:`<rect x="30" y="50" width="44" height="44" rx="5" fill="#d3efff" stroke="#7fb6d6" stroke-width="2"/><path d="M100 50H150L146 96H104Z" fill="#4aa8e0" opacity=".7" stroke="var(--ink)" stroke-width="2"/><rect x="170" y="40" width="50" height="56" rx="6" fill="none" stroke="var(--ink)" stroke-width="2"/>${[[182,54],[205,62],[190,82],[212,88]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#9fc6e4"/>`).join('')}<text x="120" y="24" text-anchor="middle">?</text>`,
+ q:'Który stan skupienia ma <b>własny kształt i własną objętość</b>?',
+ hint:'Przełączaj stany w doświadczeniu „Stany skupienia” i patrz na tabelkę.',
+ sol:'<b>Ciało stałe</b>. Jego cząsteczki są związane w miejscach i tylko drgają, więc kształt się nie zmienia. Ciecz ma własną objętość, ale kształt naczynia. Gaz nie ma ani własnego kształtu, ani objętości.'},
+{id:'B4',sec:'b',title:'Pompka i strzykawka',type:'mc',ans:2,opts:['Cząsteczki gazu są mniejsze niż cząsteczki wody','Gaz nie ma masy','Między cząsteczkami gazu są duże odległości','Woda jest gęstsza, więc cięższa'],
+ fig:`<rect x="20" y="30" width="90" height="26" rx="4" fill="#dff1fb" stroke="var(--ink)" stroke-width="2"/><rect x="20" y="74" width="90" height="26" rx="4" fill="#4aa8e0" stroke="var(--ink)" stroke-width="2"/>${arr(170,43,114,43,'ar',3)}${arr(170,87,114,87,'ar',3)}<text class="s" x="176" y="47">łatwo</text><text class="s" x="176" y="91">nie da się</text>`,
+ q:'Zatkaną palcem strzykawkę z powietrzem łatwo ścisnąć, a tę samą strzykawkę z wodą prawie wcale. Dlaczego?',
+ hint:'Porównaj w modelu cząsteczkowym odległości między cząsteczkami gazu i cieczy.',
+ sol:'Między cząsteczkami gazu są <b>duże odległości</b>, więc można je do siebie zbliżyć. W cieczy cząsteczki już prawie się stykają i nie ma ich gdzie „wcisnąć”.'},
+{id:'B5',sec:'b',title:'Nartnik na stawie',type:'mc',ans:3,opts:['Nartnik jest lżejszy od powietrza','Woda w stawie jest bardzo gęsta','Wypór wody wypycha go w górę','Napięcie powierzchniowe: powierzchnia wody działa jak sprężysta błonka'],
+ fig:`<rect x="0" y="70" width="240" height="50" fill="#4aa8e0"/><ellipse cx="120" cy="62" rx="16" ry="5" fill="#3b2a1a"/><path d="M106 62L70 70M134 62L170 70M112 60L90 50L70 70M128 60L150 50L170 70" stroke="#3b2a1a" stroke-width="2" fill="none"/><path d="M60 71q10 4 20 0M160 71q10 4 20 0" stroke="#fff" stroke-width="2" fill="none"/>`,
+ q:'Owad nartnik chodzi po powierzchni wody i się nie zanurza. Dzięki czemu?',
+ hint:'Cząsteczki na powierzchni wody są przyciągane przez sąsiadów tylko z boku i od dołu.',
+ sol:'Dzięki <b>napięciu powierzchniowemu</b>. Siły spójności między cząsteczkami wody na powierzchni tworzą coś w rodzaju sprężystej błonki, która ugina się pod nóżkami nartnika, ale się nie przerywa.'},
+{id:'B6',sec:'b',title:'Trzy rurki',type:'mc',ans:0,opts:['W najcieńszej','W najgrubszej','We wszystkich tak samo wysoko','W żadnej woda się nie podniesie'],
+ fig:`<rect x="20" y="86" width="200" height="34" fill="#4aa8e0"/>${[[70,4,30],[120,8,56],[170,16,74]].map(([x,w,t])=>`<rect x="${x-w/2}" y="${t}" width="${w}" height="${120-t}" fill="#4aa8e0"/><path d="M${x-w/2-2} 14V110M${x+w/2+2} 14V110" stroke="var(--ink)" stroke-width="2"/>`).join('')}<text x="210" y="40">?</text>`,
+ q:'Do wody wstawiono trzy szklane rurki o różnych średnicach. W której woda podniesie się najwyżej?',
+ hint:'Zobacz doświadczenie „Spójność i przyleganie”.',
+ sol:'W <b>najcieńszej</b>. Przyleganie wody do szkła „ciągnie” ją w górę po ściankach. W cienkiej rurce do podniesienia jest mniej wody, więc wznosi się wyżej. To <b>włoskowatość</b>: tak woda wędruje w łodygach roślin.'},
+{id:'B7',sec:'b',title:'Woda i spirytus',type:'mc',ans:2,opts:['Część cieczy wyparowała','Cząsteczki się zmniejszyły','Cząsteczki jednej cieczy weszły w przerwy między cząsteczkami drugiej','To błąd pomiaru, zawsze wychodzi 100 cm³'],
+ fig:`<rect x="20" y="50" width="40" height="50" fill="#4aa8e0" opacity=".8"/><path class="wall" d="M20 30V100H60V30"/><text x="74" y="78">+</text><rect x="92" y="50" width="40" height="50" fill="#f0e7ff"/><path class="wall" d="M92 30V100H132V30"/><text x="144" y="78">=</text><rect x="166" y="34" width="50" height="66" fill="#b9d4f0"/><path class="wall" d="M166 20V100H216V20"/><text class="s" x="40" y="116" text-anchor="middle">50 cm³</text><text class="s" x="112" y="116" text-anchor="middle">50 cm³</text><text class="s" x="191" y="116" text-anchor="middle">96 cm³</text>`,
+ q:'Zmieszano 50 cm³ wody i 50 cm³ spirytusu. Powstało tylko około 96 cm³ mieszaniny. Jak to wyjaśnić?',
+ hint:'Pomyśl o groszku wsypanym do miski z ziemniakami.',
+ sol:'Między cząsteczkami są <b>przerwy</b>. Mniejsze cząsteczki jednej cieczy wchodzą w przerwy między cząsteczkami drugiej, więc razem zajmują mniej miejsca. To dowód, że materia ma budowę cząsteczkową.'},
+{id:'G1',sec:'g',title:'Tajemniczy klocek',type:'num',ans:2700,unit:'kg/m³',
+ fig:`<rect x="60" y="88" width="120" height="24" rx="5" fill="var(--metald)"/><rect x="78" y="94" width="84" height="14" rx="3" fill="#1c2a24"/><text x="120" y="105" text-anchor="middle" class="s" style="fill:#7dff9a">540 g</text><rect x="92" y="44" width="56" height="44" rx="3" fill="#b9c3cc" stroke="var(--metald)" stroke-width="2"/><text class="s" x="190" y="66">V = 200 cm³</text>`,
+ q:'Klocek ma masę 540 g i objętość 200 cm³. Oblicz jego gęstość w kg/m³. Z czego może być zrobiony?',
+ hint:'ρ = m / V da wynik w g/cm³. Potem pomnóż przez 1000, bo 1 g/cm³ = 1000 kg/m³.',
+ sol:'ρ = 540 g : 200 cm³ = 2,7 g/cm³ = <b>2700 kg/m³</b>. To gęstość <b>aluminium</b>.',
+ miss:[[2.7,'To wynik w g/cm³. Zamień na kg/m³: pomnóż przez 1000.'],[0.37,'Odwróciłeś dzielenie. Gęstość to masa podzielona przez objętość.']]},
+{id:'G2',sec:'g',title:'Menzurka Wojtusia',type:'num',ans:7.8,unit:'g/cm³',
+ fig:`<rect x="92" y="40" width="56" height="70" fill="#4aa8e0" opacity=".75"/><path class="wall" d="M90 14V112H150V14"/><rect x="108" y="92" width="20" height="16" rx="2" fill="#6c7178"/><path d="M150 40h10M150 60h10" stroke="var(--ink)" stroke-width="2"/><text class="s" x="164" y="44">70 cm³</text><text class="s" x="164" y="64">60 cm³</text><text class="s" x="20" y="60">m = 78 g</text>`,
+ q:'Wojtuś wrzucił metalową śrubę o masie 78 g do menzurki z 60 cm³ wody. Poziom wody wzrósł do 70 cm³. Jaka jest gęstość śruby w g/cm³?',
+ hint:'Objętość śruby to różnica poziomów wody: 70 − 60. Potem ρ = m / V.',
+ sol:'V = 70 cm³ − 60 cm³ = 10 cm³. ρ = 78 g : 10 cm³ = <b>7,8 g/cm³</b>. Śruba jest stalowa.',
+ miss:[[1.11,'Podziel masę przez objętość samej śruby, czyli przez różnicę poziomów wody.'],[1.3,'Objętość śruby to różnica poziomów wody: 70 − 60 = 10 cm³.']]},
+{id:'G3',sec:'g',title:'Butelka oliwy',type:'num',ans:1.84,unit:'kg',
+ fig:`<path d="M100 30h40v14q20 10 20 30v38H80V74q0 -20 20 -30Z" fill="#d6b62c" stroke="var(--ink)" stroke-width="2"/><rect x="106" y="16" width="28" height="14" rx="3" fill="var(--metald)"/><text class="s" x="172" y="60">2 l</text><text class="s" x="172" y="80">920 kg/m³</text>`,
+ q:'Jaka jest masa 2 litrów oliwy? Gęstość oliwy to 920 kg/m³.',
+ hint:'Zamień litry na m³: 2 l = 2 dm³ = 0,002 m³. Potem m = ρ · V.',
+ sol:'V = 2 l = 0,002 m³. m = ρ · V = 920 kg/m³ · 0,002 m³ = <b>1,84 kg</b>. Mniej niż 2 kg, bo oliwa jest rzadsza od wody.',
+ miss:[[1840,'Zamień litry na m³: 1 l = 0,001 m³.'],[2,'Tyle ważyłyby 2 l wody. Oliwa ma mniejszą gęstość.']]},
+{id:'G4',sec:'g',title:'Kilogram pierza',type:'mc',ans:1,opts:['Kilogram żelaza','Kilogram pierza','Obie tak samo','Nie da się tego stwierdzić'],
+ fig:`<ellipse cx="80" cy="76" rx="56" ry="34" fill="#f6f2ea" stroke="var(--ink)" stroke-width="2"/><path d="M54 66q16 -14 30 0M80 84q16 -14 30 0" stroke="#d9d2c4" stroke-width="3" fill="none"/>${box3(170,70,'#6c7178')}<text class="s" x="80" y="20" text-anchor="middle">1 kg</text><text class="s" x="190" y="60" text-anchor="middle">1 kg</text>`,
+ q:'Co zajmuje większą objętość: kilogram pierza czy kilogram żelaza?',
+ hint:'Masa jest ta sama. Która substancja ma mniejszą gęstość? Zobacz zakładkę „Kilogram czego?”.',
+ sol:'<b>Kilogram pierza</b>. Ważą tyle samo, ale pierze ma bardzo małą gęstość, więc ta sama masa zajmuje dużo większą objętość. V = m / ρ.'},
+{id:'G5',sec:'g',title:'Zamiana jednostek',type:'num',ans:800,unit:'kg/m³',
+ fig:`<text x="120" y="66" text-anchor="middle" style="font-size:22px">0,8 g/cm³ = ? kg/m³</text>`,
+ q:'Gęstość nafty to 0,8 g/cm³. Ile to kg/m³?',
+ hint:'1 g/cm³ = 1000 kg/m³, bo w 1 m³ mieści się milion cm³, a 1000 g to 1 kg.',
+ sol:'0,8 g/cm³ = 0,8 · 1000 kg/m³ = <b>800 kg/m³</b>.',
+ miss:[[0.0008,'W drugą stronę: z g/cm³ na kg/m³ mnożymy przez 1000.'],[80,'Pomnóż przez 1000, nie przez 100.']]},
+{id:'G6',sec:'g',title:'Ołowiany ciężarek',type:'num',ans:200,unit:'cm³',
+ fig:`<path d="M90 50h60l12 50H78Z" fill="#4f5660" stroke="var(--ink)" stroke-width="2"/><circle cx="120" cy="40" r="9" fill="none" stroke="var(--ink)" stroke-width="3"/><text class="s" x="170" y="64">m = 2,26 kg</text><text class="s" x="170" y="84">ρ = 11 300 kg/m³</text>`,
+ q:'Ołowiany ciężarek ma masę 2,26 kg. Gęstość ołowiu to 11 300 kg/m³. Jaka jest objętość ciężarka w cm³?',
+ hint:'V = m / ρ da wynik w m³. 1 m³ = 1 000 000 cm³.',
+ sol:'V = 2,26 kg : 11 300 kg/m³ = 0,0002 m³ = <b>200 cm³</b>. To mniej niż szklanka, choć waży ponad 2 kg.',
+ miss:[[0.0002,'To wynik w m³. Zamień na cm³: pomnóż przez 1 000 000.'],[0.2,'To wynik w dm³. Zamień na cm³: 1 dm³ = 1000 cm³.']]},
+{id:'C1',sec:'c',title:'Skrzynia z zabawkami',type:'num',ans:2000,unit:'Pa',
+ fig:`<rect x="70" y="40" width="100" height="64" rx="4" fill="#dba55c" stroke="#8a5a2a" stroke-width="2"/><path d="M70 62H170" stroke="#8a5a2a" stroke-width="2"/><rect x="0" y="104" width="240" height="16" fill="var(--line)"/>${arr(120,10,120,38,'ar',3)}<text x="130" y="22">600 N</text><text class="s" x="120" y="96" text-anchor="middle">S = 0,3 m²</text>`,
+ q:'Skrzynia ciężaru 600 N stoi na podłodze. Pole jej podstawy wynosi 0,3 m². Jakie ciśnienie wywiera na podłogę?',
+ hint:'p = F / S.',
+ sol:'p = F / S = 600 N : 0,3 m² = <b>2000 Pa</b> = 2 kPa.',
+ miss:[[180,'Ciśnienie to siła podzielona przez pole, a nie pomnożona.']]},
+{id:'C2',sec:'c',title:'Ostry nóż',type:'mc',ans:2,opts:['Żeby nóż był lżejszy','Żeby zwiększyć siłę nacisku','Żeby zmniejszyć pole powierzchni i zwiększyć ciśnienie','Żeby zmniejszyć ciśnienie'],
+ fig:`<path d="M30 60H160L200 70H30Z" fill="var(--metal)" stroke="var(--metald)" stroke-width="2"/><rect x="0" y="54" width="34" height="22" rx="5" fill="#3b2a1a"/><ellipse cx="170" cy="96" rx="40" ry="16" fill="#e2412d"/>${arr(120,20,120,52,'ar',3)}`,
+ q:'Dlaczego noże i nożyczki się ostrzy?',
+ hint:'p = F / S. Jaka jest powierzchnia ostrza, które dotyka chleba?',
+ sol:'Ostrze ma bardzo <b>małe pole powierzchni</b>. Przy tej samej sile nacisku ciśnienie jest wtedy ogromne i nóż łatwo przecina. Tak samo działają igły, gwoździe i zęby Wojtusia.'},
+{id:'C3',sec:'c',title:'Cegła na boku',type:'num',ans:1500,unit:'Pa',
+ fig:`<rect x="60" y="56" width="120" height="44" rx="3" fill="#c0532f" stroke="#7a2e16" stroke-width="2"/><rect x="0" y="100" width="240" height="20" fill="#e9c98b"/><text class="s" x="120" y="48" text-anchor="middle">3 kg</text><text class="s" x="120" y="116" text-anchor="middle">20 cm × 10 cm</text>`,
+ q:'Cegła o masie 3 kg leży na ścianie o wymiarach 20 cm × 10 cm. Jakie ciśnienie wywiera na podłoże?',
+ hint:'F = m · g = 30 N. S = 20 cm · 10 cm = 200 cm² = 0,02 m².',
+ sol:'F = 3 kg · 10 N/kg = 30 N. S = 0,2 m · 0,1 m = 0,02 m². p = 30 N : 0,02 m² = <b>1500 Pa</b>.',
+ miss:[[0.15,'Zamień cm² na m²: 200 cm² = 0,02 m².'],[150,'Masę trzeba zamienić na ciężar: F = m · g = 30 N.']]},
+{id:'C4',sec:'c',title:'Łapy Niui',type:'num',ans:40,unit:'kPa',
+ fig:`<rect x="0" y="96" width="240" height="24" fill="#f4f9fd"/>${put(dog({eyes:'open',mouth:'closed',tilt:4}),120,100,.26)}<text class="s" x="8" y="20">40 kg</text><text class="s" x="232" y="20" text-anchor="end">łapa: 25 cm²</text>`,
+ q:'Niua ma masę 40 kg i stoi na czterech łapach. Każda łapa dotyka śniegu powierzchnią 25 cm². Jakie ciśnienie Niua wywiera na śnieg? Podaj w kPa.',
+ hint:'F = 400 N. Pole czterech łap: 4 · 25 cm² = 100 cm² = 0,01 m².',
+ sol:'F = 40 kg · 10 N/kg = 400 N. S = 4 · 25 cm² = 100 cm² = 0,01 m². p = 400 N : 0,01 m² = 40 000 Pa = <b>40 kPa</b>. Sprawdź w doświadczeniu „Ślady na śniegu”.',
+ miss:[[40000,'To wynik w paskalach. Zamień na kPa: podziel przez 1000.'],[160,'Niua stoi na czterech łapach, więc pole jest 4 razy większe.'],[4,'Masę zamień na ciężar: F = m · g = 400 N.']]},
+{id:'C5',sec:'c',title:'Szerokie gąsienice',type:'mc',ans:1,opts:['Żeby zwiększyć ciśnienie na grunt','Żeby zmniejszyć ciśnienie na grunt i nie zapadać się','Żeby pojazd był lżejszy','Żeby szybciej jechał'],
+ fig:`<rect x="50" y="34" width="120" height="40" rx="6" fill="#e0a020" stroke="var(--ink)" stroke-width="2"/><rect x="70" y="20" width="50" height="18" rx="3" fill="#bfe4f7" stroke="var(--ink)" stroke-width="2"/><rect x="30" y="74" width="170" height="26" rx="13" fill="#3a3a3a"/>${[50,80,110,140,170].map(x=>`<circle cx="${x}" cy="87" r="8" fill="var(--metal)"/>`).join('')}<rect x="0" y="100" width="240" height="20" fill="#8a6a3a"/>`,
+ q:'Dlaczego ciężkie maszyny budowlane i czołgi mają szerokie gąsienice zamiast kół?',
+ hint:'Ciężar maszyny się nie zmienia. Co zmienia się dzięki gąsienicom?',
+ sol:'Gąsienice mają <b>duże pole powierzchni</b>, więc ciężar rozkłada się na dużą powierzchnię i <b>ciśnienie na grunt jest małe</b>. Maszyna nie zapada się w błoto. Na tej samej zasadzie działają narty i rakiety śnieżne.'},
+{id:'C6',sec:'c',title:'Sanki na lodzie',type:'num',ans:50,unit:'kg',
+ fig:`<rect x="0" y="94" width="240" height="26" fill="#d3efff"/><path d="M50 90H190q14 0 14 -10" fill="none" stroke="var(--metald)" stroke-width="4"/><rect x="66" y="64" width="110" height="14" rx="3" fill="#c0532f"/><path d="M76 78V90M166 78V90" stroke="var(--metald)" stroke-width="4"/>${put(cat(WOJ,{eyes:'happy',mouth:'open',paw:'up',acc:'scarf'}),120,66,.2)}<text class="s" x="8" y="20">lód: najwyżej 25 kPa</text><text class="s" x="8" y="38">płozy: 0,02 m²</text>`,
+ q:'Cienki lód na stawie wytrzyma ciśnienie najwyżej 25 kPa. Płozy sanek dotykają lodu powierzchnią 0,02 m². Jaka może być największa masa sanek razem z pasażerem?',
+ hint:'Przekształć wzór: F = p · S. Pamiętaj: 25 kPa = 25 000 Pa. Na koniec m = F / g.',
+ sol:'F = p · S = 25 000 Pa · 0,02 m² = 500 N. m = F / g = 500 N : 10 N/kg = <b>50 kg</b>.',
+ miss:[[500,'To największy ciężar w niutonach. Zamień na masę: m = F / g.'],[0.5,'Zamień kPa na Pa: 25 kPa = 25 000 Pa.']]}
+];
+
+/* ---------- Zakładki (w obrębie sekcji) ---------- */
+document.querySelectorAll('.tabs').forEach(g=>g.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  g.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));
+  g.closest('section').querySelectorAll('.sim[data-p]').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);
+  TABCB&&TABCB(b.dataset.t);
+})));
+
+/* ---------- Zadania ---------- */
+let st={tasks:{}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const S=id=>st.tasks[id]||(st.tasks[id]={wrong:0,hint:false,done:false,stars:0,bad:[],fb:'',fbc:'',sol:false});
+const starStr=s=>s.done?'★'.repeat(s.stars)+`<s>${'★'.repeat(3-s.stars)}</s>`:'<s>★★★</s>';
+function card(t){const s=S(t.id);return `<article class="task${s.done?' done':''}" id="t-${t.id}" data-id="${t.id}">
+<header><span class="tag">${t.id}</span><h3>${t.title}</h3><span class="stars" aria-label="Gwiazdki: ${s.stars}">${starStr(s)}</span></header>
+<svg class="mini" viewBox="0 0 240 120" aria-hidden="true">${t.fig}</svg>
+<p class="q">${t.q}</p>
+${t.type==='num'?`<div class="ans"><label class="sr" for="in-${t.id}">Odpowiedź do ${t.id}</label><input id="in-${t.id}" inputmode="decimal" autocomplete="off" placeholder="?" ${s.done?`disabled value="${fmt(t.ans,3)}"`:''}><span class="unit">${t.unit}</span></div>`
+:`<div class="opts">${t.opts.map((o,i)=>`<button class="opt${s.bad.includes(i)?' bad':''}${s.done&&i===t.ans?' good':''}" data-i="${i}" ${s.done||s.bad.includes(i)?'disabled':''}>${o}</button>`).join('')}</div>`}
+${s.done?'':`<div class="acts">${t.type==='num'?'<button class="btn go">Sprawdź</button>':''}<button class="btn ghost hint" ${s.hint?'disabled':''}>Podpowiedź</button>${s.wrong>=2?'<button class="btn ghost show">Pokaż rozwiązanie</button>':''}</div>`}
+<p class="fb ${s.fbc}" aria-live="polite">${s.fbc==="ok"?MS.ok:s.fbc==="no"&&s.fb!=="Wpisz liczbę."?MS.no:""}<span>${s.fb}</span></p>
+${s.hint&&!s.done?`<div class="hintbox">${MS.hint}<div><b>Niua przynosi podpowiedź</b>${t.hint}</div></div>`:''}
+${s.done?`<div class="sol"><b>Rozwiązanie</b>${t.sol}</div>`:''}
+</article>`}
+const render=()=>{document.querySelectorAll('.tasks[data-sec]').forEach(b=>b.innerHTML=T.filter(t=>t.sec===b.dataset.sec).map(card).join(''));score()};
+const re=id=>{const t=T.find(x=>x.id===id),el=$('#t-'+id);el.outerHTML=card(t);score()};
+function score(){const tot=T.reduce((a,t)=>a+S(t.id).stars,0);$('#sc').textContent=`★ ${tot} / ${T.length*3}`;$('#scb').style.width=(tot/(T.length*3)*100)+'%'}
+const PRAISE=['Brawo! Jestem z ciebie dumna.','Wspaniale, kochanie!','Dokładnie tak!','Świetna robota!'];
+function win(t,s){s.done=true;s.stars=Math.max(1,3-s.wrong-(s.hint?1:0));s.fb=PRAISE[Math.floor(Math.random()*PRAISE.length)]+' +'+s.stars+' ★';s.fbc='ok'}
+function lose(t,s,msg){s.wrong++;s.fbc='no';s.fb=msg||(s.wrong===1?'Ups! Coś popsułem. Spróbuj jeszcze raz.':'Znowu ups! Weź podpowiedź od Niui albo zobacz rozwiązanie.')}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('.task');if(!el)return;const id=el.dataset.id,t=T.find(x=>x.id===id),s=S(id);
+  if(e.target.closest('.hint')){s.hint=true;re(id);save();return}
+  if(e.target.closest('.show')){s.done=true;s.stars=0;s.fb='Przeanalizuj rozwiązanie i spróbuj podobnego zadania.';s.fbc='';re(id);save();return}
+  const o=e.target.closest('.opt');
+  if(o&&!s.done){const i=+o.dataset.i;if(i===t.ans)win(t,s);else{s.bad.push(i);lose(t,s)}re(id);save();const n=$('#t-'+id+' .opt:not(:disabled)')||$('#t-'+id+' .fb');n&&n.focus&&n.focus({preventScroll:true});return}
+  if(e.target.closest('.go'))check(id);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.ans input')){check(e.target.closest('.task').dataset.id)}});
+function check(id){
+  const t=T.find(x=>x.id===id),s=S(id),inp=$('#in-'+id),raw=inp.value.trim().replace(/\s/g,'').replace(',','.');
+  const v=parseFloat(raw);
+  if(raw===''||isNaN(v)){s.fb='Wpisz liczbę.';s.fbc='no';re(id);return}
+  if(Math.abs(v-t.ans)<=Math.abs(t.ans)*.02)win(t,s);
+  else{const m=(t.miss||[]).find(([x])=>Math.abs(v-x)<=Math.abs(x)*.02);lose(t,s,m&&m[1])}
+  re(id);save();
+  if(!s.done){const n=$('#in-'+id);n.value=inp.value;n.focus({preventScroll:true})}
+}
+$('#reset').addEventListener('click',()=>{st={tasks:{}};save();render();location.hash=FIRST});
+window.claude?.hot?.snapshot?.(()=>st);
+const boot=d=>{
+  if(d&&d.tasks)st=d;else{try{const x=JSON.parse(localStorage.getItem(K)||'null');if(x&&x.tasks)st=x}catch(e){}}
+  render();BOOT();
+};
+window.parent!==window?boot(null):window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
+
+}
+</script>
+<style>.dz-next{display:flex;flex-wrap:wrap;gap:10px;width:100%;padding-top:14px;border-top:1px solid rgba(255,255,255,.25)}.dz-next .btn{background:#fff;color:#0c2a43}.dz-next .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}</style>
+<script>
+{
+const ME='materia',NX=["cisnienie", "Ciśnienie i wypór"];
+if(window.parent!==window){
+  const up=m=>{try{parent.postMessage(Object.assign({fizyka:1},m),'*')}catch(e){}};
+  const bar=document.querySelector('.bar'),pad=()=>{bar&&(document.documentElement.style.scrollPaddingTop=bar.offsetHeight+8+'px')};
+  pad();addEventListener('resize',pad);
+  const b=document.querySelector('.bar .brand');
+  if(b){b.textContent='‹ Spis działów';b.setAttribute('href','#spis');b.addEventListener('click',e=>{e.preventDefault();up({go:'spis'})})}
+  const f=document.querySelector('footer .wrap');
+  if(f){const n=document.createElement('nav');n.className='dz-next';n.setAttribute('aria-label','Inne działy');
+    n.innerHTML='<button class="btn ghost" data-go="spis">‹ Spis działów</button>'+(NX?'<button class="btn" data-go="'+NX[0]+'">Następny dział: '+NX[1]+' ›</button>':'');
+    n.addEventListener('click',e=>{const t=e.target.closest('[data-go]');t&&up({go:t.dataset.go})});f.appendChild(n)}
+  const sc=document.getElementById('sc');
+  if(sc){const s=()=>up({score:ME,t:sc.textContent});new MutationObserver(s).observe(sc,{childList:true,characterData:true,subtree:true});s()}
+  addEventListener('message',e=>{
+    if(e.source!==parent||!e.data||!e.data.fizyka)return;const d=e.data,r=document.documentElement;
+    if('theme' in d){d.theme?r.setAttribute('data-theme',d.theme):r.removeAttribute('data-theme')}
+    if(d.sec){const el=document.getElementById(d.sec);pad();el&&el.scrollIntoView()}
+  });
+}
+}
+</script>
+</body>
+</html>

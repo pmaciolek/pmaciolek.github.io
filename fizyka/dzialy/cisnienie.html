@@ -156,8 +156,8 @@ svg text.tk{fill:#0c2a43}
 </head>
 <body>
 <nav class="bar" aria-label="Nawigacja">
-  <a class="brand" href="index.html">Świat fizyki</a>
-  <div class="links"><a href="index.html">← Wszystkie działy</a><a href="#pascal">Prawo Pascala</a><a href="#archimedes">Prawo Archimedesa</a><a href="#pisemne">Zadania pisemne</a></div>
+  <a class="brand" href="#top">Świat fizyki</a>
+  <div class="links"><a href="#pascal">Prawo Pascala</a><a href="#archimedes">Prawo Archimedesa</a><a href="#pisemne">Zadania pisemne</a></div>
   <div class="score" title="Zdobyte gwiazdki"><span id="sc">★ 0 / 36</span><div class="meter"><i id="scb"></i></div></div>
 </nav>
 
@@ -790,7 +790,31 @@ const boot=d=>{
   if(d&&d.tasks)st=d;else{try{const x=JSON.parse(localStorage.getItem(K)||'null');if(x&&x.tasks)st=x}catch(e){}}
   render();press();sphere();depth();setMode('hang');
 };
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
+window.parent!==window?boot(null):window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
+}
+</script>
+<style>.dz-next{display:flex;flex-wrap:wrap;gap:10px;width:100%;padding-top:14px;border-top:1px solid rgba(255,255,255,.25)}.dz-next .btn{background:#fff;color:#0c2a43}.dz-next .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}</style>
+<script>
+{
+const ME='cisnienie',NX=null;
+if(window.parent!==window){
+  const up=m=>{try{parent.postMessage(Object.assign({fizyka:1},m),'*')}catch(e){}};
+  const bar=document.querySelector('.bar'),pad=()=>{bar&&(document.documentElement.style.scrollPaddingTop=bar.offsetHeight+8+'px')};
+  pad();addEventListener('resize',pad);
+  const b=document.querySelector('.bar .brand');
+  if(b){b.textContent='‹ Spis działów';b.setAttribute('href','#spis');b.addEventListener('click',e=>{e.preventDefault();up({go:'spis'})})}
+  const f=document.querySelector('footer .wrap');
+  if(f){const n=document.createElement('nav');n.className='dz-next';n.setAttribute('aria-label','Inne działy');
+    n.innerHTML='<button class="btn ghost" data-go="spis">‹ Spis działów</button>'+(NX?'<button class="btn" data-go="'+NX[0]+'">Następny dział: '+NX[1]+' ›</button>':'');
+    n.addEventListener('click',e=>{const t=e.target.closest('[data-go]');t&&up({go:t.dataset.go})});f.appendChild(n)}
+  const sc=document.getElementById('sc');
+  if(sc){const s=()=>up({score:ME,t:sc.textContent});new MutationObserver(s).observe(sc,{childList:true,characterData:true,subtree:true});s()}
+  addEventListener('message',e=>{
+    if(e.source!==parent||!e.data||!e.data.fizyka)return;const d=e.data,r=document.documentElement;
+    if('theme' in d){d.theme?r.setAttribute('data-theme',d.theme):r.removeAttribute('data-theme')}
+    if(d.sec){const el=document.getElementById(d.sec);pad();el&&el.scrollIntoView()}
+  });
+}
 }
 </script>
 </body>

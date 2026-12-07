@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zjawiska cieplne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 13-year-olds: bright, playful, clear working parts
+   IDEA a kitchen-and-workshop heat lab: hot plates, thermometers, pots and rods you can switch on
+   PICTURE each section opens with a large live experiment (gas particles, heating, ice to steam, three ways heat travels)
+   COLOUR white ground, ember red-brown header, orange for heat, blue for cold, sun yellow accent
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT laptop: experiment left, controls and live numbers right, tasks grid below; phone: title, experiment, controls, tasks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071827);--ink:light-dark(#0c2a43,#e4f1fb);--soft:light-dark(#4b6479,#a3bccf);--deep:light-dark(#0a5a8c,#0b3350);--card:light-dark(#eaf5fc,#0f2639);--line:light-dark(#c4def0,#24465f);--water:light-dark(#58b6ea,#2f8fcf);--waterd:light-dark(#1f7fc0,#4fb0ef);--sun:#ffbf1f;--red:light-dark(#e2412d,#ff6a55);--ok:light-dark(#168652,#46d08f);--metal:light-dark(#8696a4,#9fb0bd);--metald:light-dark(#4d5b67,#c9d5de)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,46px)}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:22px}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.bar{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px max(5vw,16px)}
+.bar a{color:#fff;text-decoration:none;font-weight:800}
+.brand{font-family:"Baloo 2",sans-serif;font-size:22px}
+.links{display:flex;gap:16px;flex-wrap:wrap}
+.links a{opacity:.85}
+.links a:hover{opacity:1;text-decoration:underline}
+.score{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}
+.meter{width:110px;height:10px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--sun);transition:width .4s}
+.hero{background:var(--deep);color:#fff;padding-top:4px;padding-bottom:clamp(20px,3vw,36px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero p{margin:12px 0 0;font-size:17px;max-width:62ch;opacity:.95}
+.cast b{color:var(--sun)}
+.crew{background:linear-gradient(#bfe4f7,#e9f6fd 72%,#cfe7f4 72%);border-radius:22px;overflow:hidden}
+.crew svg{display:block;width:100%;height:auto;max-height:300px}
+.mascot{display:inline-block;width:54px;height:60px;flex:none;vertical-align:middle}
+.fb{display:flex;align-items:center;gap:8px}
+.hintbox{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center}
+.hintbox .mascot{width:64px;height:64px}
+.head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px 32px;align-items:start;margin-bottom:18px}
+.law{margin:0;font-size:19px}
+.law b{color:var(--waterd)}
+.alt .law b{color:light-dark(#b07800,var(--sun))}
+.chips{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:800;white-space:nowrap}
+.alt .chips li{background:var(--bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tab{font:inherit;font-weight:800;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--waterd);border-color:var(--waterd);color:#fff}
+.tab:focus-visible,.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.sim{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;background:var(--card);border-radius:24px;padding:16px}
+.alt .sim{background:var(--bg)}
+.sim[hidden]{display:none}
+.stage{background:var(--bg);border-radius:16px;border:1px solid var(--line);overflow:hidden;align-self:start}
+.alt .stage{background:var(--card)}
+.stage svg{display:block;width:100%;height:auto}
+.ctl{display:flex;flex-direction:column;gap:12px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-weight:800}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--waterd)}
+input[type=range]{width:100%;height:32px;accent-color:var(--waterd);margin:0}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.read{background:var(--bg);border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
+.alt .read{background:var(--card)}
+.read .big{font-family:"Baloo 2",sans-serif;font-size:clamp(28px,3.4vw,38px);line-height:1.1;font-weight:800;white-space:nowrap}
+.read p{margin:4px 0 0;font-size:15px;color:var(--soft)}
+.read p b{color:var(--ink)}
+.rows{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:16px}
+.rows dt{color:var(--soft)}
+.rows dd{margin:0;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:15px;margin:0;padding:10px 14px;border-radius:14px;background:light-dark(#fff4cf,#3a3010);color:var(--ink)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:800;min-height:44px;padding:8px 18px;border-radius:14px;border:0;background:var(--waterd);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--waterd);border:2px solid var(--line)}
+.btn.on{background:var(--sun);color:#0c2a43}
+.btn:disabled{opacity:.45;cursor:default}
+.th{margin:36px 0 6px;font-size:30px}
+.sub{margin:0 0 16px;color:var(--soft)}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.task{background:var(--card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;border:2px solid transparent}
+.alt .task{background:var(--bg);border-color:var(--line)}
+.task.done{border-color:var(--ok)}
+.task header{display:flex;align-items:center;gap:10px}
+.tag{background:var(--deep);color:#fff;font-weight:800;border-radius:10px;padding:2px 9px;font-size:15px}
+.task h3{flex:1;font-size:20px}
+.stars{color:var(--sun);font-size:20px;letter-spacing:2px;white-space:nowrap}
+.stars s{color:var(--line);text-decoration:none}
+.mini{width:100%;height:auto;max-height:170px;background:var(--bg);border-radius:12px}
+.alt .mini{background:var(--card)}
+.q{margin:0}
+.ans{display:flex;align-items:center;gap:8px}
+.ans input{font:inherit;font-size:18px;font-weight:800;width:9em;min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.unit{font-weight:800;white-space:nowrap}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--waterd)}
+.opt.bad{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg));font-weight:800}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.fb{margin:0;font-weight:800;min-height:1.5em}
+.fb.ok{color:var(--ok)}
+.fb.no{color:var(--red)}
+.hintbox,.sol{border-radius:12px;padding:10px 14px;font-size:16px}
+.hintbox{background:light-dark(#fff4cf,#3a3010)}
+.sol{background:color-mix(in srgb,var(--ok) 12%,var(--bg));border-left:4px solid var(--ok)}
+.sol b:first-child,.hintbox b:first-child{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.alt{background:var(--card)}
+footer{background:var(--deep);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+footer p{margin:0;max-width:70ch;font-size:15px;opacity:.9}
+svg text{font-family:Nunito,sans-serif;font-weight:800;fill:var(--ink);font-size:15px}
+svg text.s{font-size:12px}
+svg text.tw{fill:#fff}
+svg text.tk{fill:#0c2a43}
+.w{fill:var(--water)}
+.ws{stroke:var(--ink);stroke-width:3}
+.wall{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pi{fill:var(--metal);stroke:var(--metald);stroke-width:1.5}
+.hole{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.ar line{stroke:var(--red)}.ar path{fill:var(--red)}
+.ay line{stroke:var(--sun)}.ay path{fill:var(--sun)}
+.ag line{stroke:var(--soft)}.ag path{fill:var(--soft)}
+.ab line{stroke:#fff}.ab path{fill:#fff}
+.jet{stroke:var(--waterd);stroke-linecap:round;stroke-dasharray:3 9;animation:flow .5s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+@media (prefers-reduced-motion:reduce){.jet{animation:none}.meter i{transition:none}}
+@media(max-width:820px){.sim{grid-template-columns:minmax(0,1fr)}.head,.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.sim{padding:10px;border-radius:18px}.score{margin-left:0}.links{gap:12px;font-size:15px}.th{font-size:26px}}
+:root{--deep:light-dark(#8a2c10,#3a1307);--waterd:light-dark(#c2410c,#ff8a4c);--hot:light-dark(#e2412d,#ff6a55);--cold:light-dark(#1f7fc0,#4fb0ef)}
+.crew{background:linear-gradient(#ffe2c6,#fff3e6 72%,#f4d9bf 72%)}
+.law b{color:var(--waterd)}
+.alt .law b{color:var(--waterd)}
+.ctl .seg .btn{flex:1 1 auto}
+.bars{display:grid;gap:6px;font-size:15px}
+.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.6em;gap:8px;align-items:center}
+.bars i{display:block;height:14px;border-radius:7px;background:var(--hot);min-width:2px}
+.bars b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars .cur{font-weight:800}
+.bars .cur i{background:var(--sun)}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pick .btn{font-size:15px;padding:6px 10px}
+.flame{animation:flick .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flick{to{transform:scaleY(.82) scaleX(1.06)}}
+.wave{stroke-dasharray:6 8;animation:flow .6s linear infinite}
+@media (prefers-reduced-motion:reduce){.flame,.wave{animation:none}}
+
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Nawigacja">
+  <a class="brand" href="#top">Świat fizyki</a>
+  <div class="links"><a href="#energia">Temperatura i ciepło</a><a href="#przemiany">Zmiany stanu</a><a href="#przeplyw">Jak wędruje ciepło</a></div>
+  <div class="score" title="Zdobyte gwiazdki"><span id="sc">★ 0</span><div class="meter"><i id="scb"></i></div></div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div><h1>Zjawiska cieplne: laboratorium klasy 7</h1>
+    <p>Czemu łyżka w herbacie robi się gorąca? Dlaczego lód topi się tak długo, a woda w czajniku gotuje się jeszcze dłużej? Włącz palniki, popatrz na cząsteczki i rozwiąż 19 zadań. Za każde zadanie dostaniesz do 3 gwiazdek: najwięcej za dobrą odpowiedź od razu i bez podpowiedzi.</p>
+    <p class="cast">Pomagają: <b>Wojtuś</b>, który dotyka wszystkiego, co gorące, jego mama <b>Tusia</b>, która pilnuje kuchenki, i <b>Niua</b>, która zimą w ogóle nie marznie.</p></div>
+    <div class="crew" id="crew"></div>
+  </div>
+</header>
+
+<section class="band" id="energia" style="padding-top:clamp(20px,3vw,36px)">
+ <div class="wrap">
+  <div class="head">
+    <div><h2>Temperatura, energia wewnętrzna i ciepło</h2></div>
+    <div>
+      <p class="law">Cząsteczki ciągle się poruszają. Im <b>wyższa temperatura</b>, tym szybciej. Energię wewnętrzną ciała zwiększamy na dwa sposoby: <b>wykonując pracę</b> albo <b>dostarczając ciepło</b>.</p>
+      <ul class="chips"><li>Q = m · c · ΔT</li><li>T [K] = t [°C] + 273</li><li>t = Q / P</li><li>c<sub>wody</sub> = 4200 J/(kg·°C)</li></ul>
+    </div>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Doświadczenia z temperaturą i ciepłem">
+    <button class="tab" role="tab" data-t="part" aria-selected="true">Cząsteczki i temperatura</button>
+    <button class="tab" role="tab" data-t="heat" aria-selected="false">Ogrzewanie: Q = m·c·ΔT</button>
+    <button class="tab" role="tab" data-t="mix" aria-selected="false">Mieszanie wody</button>
+  </div>
+
+  <div class="sim" data-p="part">
+    <div class="stage"><svg id="svPart" viewBox="0 0 600 350" role="img" aria-label="Pudełko z gazem: cząsteczki poruszają się tym szybciej, im wyższa temperatura"></svg></div>
+    <div class="ctl">
+      <div><label for="tp">Temperatura gazu <output id="otp"></output></label><input type="range" id="tp" min="-100" max="200" step="5" value="20"></div>
+      <div class="pick"><button class="btn" id="bFire">Podgrzej palnikiem</button><button class="btn" id="bWork">Ściśnij tłokiem</button><button class="btn ghost" id="bCool">Ochłódź</button><button class="btn ghost" id="bZero">Do 20 °C</button></div>
+      <div class="read"><div class="big" id="rTK"></div><p id="rV"></p></div>
+      <p class="note" id="rWay">Palnik przekazuje <b>ciepło</b>, a tłok wykonuje <b>pracę</b>. Oba sposoby tak samo zwiększają energię wewnętrzną gazu, więc cząsteczki przyspieszają.</p>
+    </div>
+  </div>
+
+  <div class="sim" data-p="heat" hidden>
+    <div class="stage"><svg id="svHeat" viewBox="0 0 600 350" role="img" aria-label="Ogrzewanie substancji na kuchence z termometrem"></svg></div>
+    <div class="ctl">
+      <div><label for="sub">Co ogrzewamy</label><select id="sub"></select></div>
+      <div><label for="hm">Masa m <output id="ohm"></output></label><input type="range" id="hm" min="0.1" max="3" step="0.1" value="1"></div>
+      <div><label for="hdt">Przyrost temperatury ΔT <output id="ohdt"></output></label><input type="range" id="hdt" min="5" max="80" step="5" value="50"></div>
+      <div><label for="hp">Moc kuchenki</label><select id="hp"><option value="500">500 W</option><option value="1000">1000 W</option><option value="2000" selected>2000 W</option></select></div>
+      <div class="read"><div class="big" id="rQ"></div><p id="rQf"></p></div>
+      <button class="btn" id="heatGo">Włącz kuchenkę</button>
+      <div><p class="sub" style="margin:0 0 6px;font-size:15px" id="barsT"></p><div class="bars" id="bars"></div></div>
+    </div>
+  </div>
+
+  <div class="sim" data-p="mix" hidden>
+    <div class="stage"><svg id="svMix" viewBox="0 0 600 350" role="img" aria-label="Mieszanie zimnej i gorącej wody"></svg></div>
+    <div class="ctl">
+      <div><label for="m1">Zimna woda: masa <output id="om1"></output></label><input type="range" id="m1" min="0.5" max="3" step="0.5" value="2"></div>
+      <div><label for="t1">Zimna woda: temperatura <output id="ot1"></output></label><input type="range" id="t1" min="0" max="40" step="5" value="10"></div>
+      <div><label for="m2">Gorąca woda: masa <output id="om2"></output></label><input type="range" id="m2" min="0.5" max="3" step="0.5" value="1"></div>
+      <div><label for="t2">Gorąca woda: temperatura <output id="ot2"></output></label><input type="range" id="t2" min="50" max="100" step="5" value="70"></div>
+      <button class="btn" id="mixGo">Wlej do miski</button>
+      <div class="read"><div class="big" id="rMix"></div><p id="rMixf"></p></div>
+    </div>
+  </div>
+
+  <h3 class="th">Zadania: temperatura i ciepło</h3>
+  <p class="sub">Przyjmij c<sub>wody</sub> = 4200 J/(kg·°C). Liczby dziesiętne możesz wpisywać z przecinkiem.</p>
+  <div class="tasks" data-sec="e"></div>
+ </div>
+</section>
+
+<section class="band alt" id="przemiany">
+ <div class="wrap">
+  <div class="head">
+    <div><h2>Zmiany stanu skupienia</h2></div>
+    <div>
+      <p class="law">Gdy lód się topi, a woda wrze, <b>temperatura stoi w miejscu</b>, choć ciągle dostarczamy ciepło. Ta energia idzie na rozrywanie wiązań między cząsteczkami.</p>
+      <ul class="chips"><li>Q = m · c<sub>t</sub> (topnienie)</li><li>Q = m · c<sub>p</sub> (parowanie)</li><li>c<sub>t lodu</sub> = 334 000 J/kg</li><li>c<sub>p wody</sub> = 2 260 000 J/kg</li></ul>
+    </div>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Doświadczenia ze zmianami stanu skupienia">
+    <button class="tab" role="tab" data-t="curve" aria-selected="true">Od lodu do pary</button>
+    <button class="tab" role="tab" data-t="names" aria-selected="false">Nazwy przemian</button>
+  </div>
+
+  <div class="sim" data-p="curve">
+    <div class="stage"><svg id="svCurve" viewBox="0 0 600 360" role="img" aria-label="Ogrzewanie 1 kg lodu od −20 °C aż do całkowitego wyparowania, z wykresem temperatury"></svg></div>
+    <div class="ctl">
+      <div><label for="cq">Dostarczone ciepło Q <output id="ocq"></output></label><input type="range" id="cq" min="0" max="3056" step="2" value="0"></div>
+      <div class="seg"><button class="btn" id="curveGo">Grzej</button><button class="btn ghost" id="curve0">Od początku</button></div>
+      <div class="read"><div class="big" id="rCT"></div><p id="rCp"></p></div>
+      <dl class="rows" id="rCs"></dl>
+    </div>
+  </div>
+
+  <div class="sim" data-p="names" hidden>
+    <div class="stage"><svg id="svNames" viewBox="0 0 600 350" role="img" aria-label="Trzy stany skupienia i sześć przemian między nimi"></svg></div>
+    <div class="ctl">
+      <div class="pick" id="nmBtns"></div>
+      <div class="read"><div class="big" id="rNm" style="white-space:normal"></div><p id="rNmf"></p></div>
+    </div>
+  </div>
+
+  <h3 class="th">Zadania: zmiany stanu skupienia</h3>
+  <p class="sub">Ciepło topnienia lodu 334 000 J/kg, ciepło parowania wody 2 260 000 J/kg, ciepło właściwe lodu 2100 J/(kg·°C).</p>
+  <div class="tasks" data-sec="s"></div>
+ </div>
+</section>
+
+<section class="band" id="przeplyw">
+ <div class="wrap">
+  <div class="head">
+    <div><h2>Jak wędruje ciepło</h2></div>
+    <div>
+      <p class="law">Ciepło płynie zawsze <b>od ciała cieplejszego do zimniejszego</b>. W ciałach stałych przez <b>przewodnictwo</b>, w cieczach i gazach głównie przez <b>konwekcję</b>, a przez pustą przestrzeń przez <b>promieniowanie</b>.</p>
+      <ul class="chips"><li>dobre przewodniki: metale</li><li>izolatory: powietrze, drewno, styropian</li><li>ciepłe w górę, zimne w dół</li></ul>
+    </div>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Sposoby przekazywania ciepła">
+    <button class="tab" role="tab" data-t="cond" aria-selected="true">Przewodnictwo</button>
+    <button class="tab" role="tab" data-t="conv" aria-selected="false">Konwekcja</button>
+    <button class="tab" role="tab" data-t="rad" aria-selected="false">Promieniowanie</button>
+  </div>
+
+  <div class="sim" data-p="cond">
+    <div class="stage"><svg id="svCond" viewBox="0 0 600 350" role="img" aria-label="Cztery pręty z różnych materiałów ogrzewane z jednego końca, z przyklejonymi woskiem pinezkami"></svg></div>
+    <div class="ctl">
+      <button class="btn" id="condGo">Zapal palnik</button>
+      <div class="read"><div class="big" id="rCond"></div><p id="rCondf"></p></div>
+      <p class="note">Pinezki są przyklejone woskiem, który mięknie w 45 °C. Gdy ciepło dotrze do pinezki, ta odpada. W metalu drgające cząsteczki i swobodne elektrony szybko przekazują energię dalej.</p>
+    </div>
+  </div>
+
+  <div class="sim" data-p="conv" hidden>
+    <div class="stage"><svg id="svConv" viewBox="0 0 600 350" role="img" aria-label="Garnek z wodą ogrzewany od dołu albo od góry, z krążącymi drobinkami"></svg></div>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Gdzie grzałka"><button class="btn on" id="cvB">Grzałka na dole</button><button class="btn ghost" id="cvT">Grzałka na górze</button></div>
+      <div class="read"><div class="big" id="rConv" style="white-space:normal"></div><p id="rConvf"></p></div>
+    </div>
+  </div>
+
+  <div class="sim" data-p="rad" hidden>
+    <div class="stage"><svg id="svRad" viewBox="0 0 600 350" role="img" aria-label="Lampa grzewcza ogrzewa czarną i błyszczącą puszkę"></svg></div>
+    <div class="ctl">
+      <button class="btn" id="radGo">Włącz lampę</button>
+      <div><label for="rd">Odległość puszek od lampy <output id="ord"></output></label><input type="range" id="rd" min="20" max="60" step="10" value="30"></div>
+      <div class="read"><dl class="rows" id="rRad"></dl><p id="rRadf"></p></div>
+      <p class="note">Między lampą a puszką nie musi być żadnej substancji: tak samo ciepło Słońca leci przez pustą przestrzeń kosmiczną.</p>
+    </div>
+  </div>
+
+  <h3 class="th">Zadania: przekazywanie ciepła</h3>
+  <p class="sub">Tu wystarczy dobrze pomyśleć. Każde zadanie sprawdzisz w doświadczeniach powyżej.</p>
+  <div class="tasks" data-sec="h"></div>
+ </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Ciepło właściwe w J/(kg·°C): woda 4200, lód 2100, olej 2000, aluminium 900, żelazo 450, miedź 380. Ciepło topnienia lodu 334 000 J/kg, ciepło parowania wody 2 260 000 J/kg. Postęp zapisuje się w tej przeglądarce.</p>
+    <button class="btn" id="reset" style="background:var(--sun);color:#0c2a43">Zacznij zadania od nowa</button>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmt=(x,d=0)=>x.toLocaleString('pl-PL',{maximumFractionDigits:d,minimumFractionDigits:0});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const arr=(x1,y1,x2,y2,c,w=4)=>{const L=Math.hypot(x2-x1,y2-y1),h=w*2.6+6;if(L<h+2)return '';const a=Math.atan2(y2-y1,x2-x1),bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),px=-Math.sin(a)*h*.55,py=Math.cos(a)*h*.55;return `<g class="${c}"><line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke-width="${w}"/><path d="M${x2} ${y2}L${bx+px} ${by+py}L${bx-px} ${by-py}Z"/></g>`};
+
+let uid=0;
+const TUSIA={w:132,base:'#8b7457',dark:'#3a2f25',light:'#e8dcc3',ear:'#d99a8e',eye:'#b8bf3f',nose:'#c47f72',wh:'#efe6d6'};
+const WOJ={w:94,base:'#b6b9ba',dark:'#2e3033',light:'#f1f2f2',ear:'#e3a7a3',eye:'#9fc04a',nose:'#8e6c69',wh:'#ffffff'};
+const D={black:'#211d1f',white:'#f6f2ea',rust:'#b8622a',tongue:'#ef7a8a'};
+
+function catEye(P,x,e){
+  if(e==='happy')return `<path d="M${x-11} 4Q${x} -8 ${x+11} 4" stroke="${P.dark}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  if(e==='proud')return `<path d="M${x-11} 0Q${x} 8 ${x+11} 0" stroke="${P.dark}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M${x+(x<0?-11:11)} 0l${x<0?-5:5} -4" stroke="${P.dark}" stroke-width="3" stroke-linecap="round"/>`;
+  const big=e==='wide'||e==='scared',rx=big?14:12,ry=e==='scared'?16:big?14:13;
+  let s=`<ellipse cx="${x}" cy="2" rx="${rx}" ry="${ry}" fill="${P.eye}" stroke="${P.dark}" stroke-width="2.5"/>`;
+  if(e==='wide')s+=`<circle cx="${x}" cy="3" r="8" fill="#15130f"/><circle cx="${x+4}" cy="-2" r="3.5" fill="#fff"/><circle cx="${x-3}" cy="7" r="1.6" fill="#fff"/>`;
+  else if(e==='scared')s+=`<circle cx="${x}" cy="3" r="3.5" fill="#15130f"/><circle cx="${x+5}" cy="-6" r="2.5" fill="#fff"/>`;
+  else s+=`<ellipse cx="${x}" cy="3" rx="${e==='sly'?3:4}" ry="9" fill="#15130f"/><circle cx="${x+4}" cy="-4" r="3" fill="#fff"/>`;
+  if(e==='sly')s+=`<path d="M${x-15} 1L${x+15} -1L${x+15} -17L${x-15} -17Z" fill="${P.base}"/><path d="M${x-14} 1L${x+14} -1" stroke="${P.dark}" stroke-width="3.5" stroke-linecap="round"/>`;
+  return s;
+}
+function catMouth(P,m){
+  const k=P.dark;
+  if(m==='open')return `<path d="M-10 24Q0 40 10 24Z" fill="#7a2833"/><path d="M-5 31Q0 37 5 31" fill="#ef8a95"/>`;
+  if(m==='o')return `<ellipse cx="0" cy="29" rx="5" ry="6.5" fill="#7a2833"/>`;
+  if(m==='smirk')return `<path d="M-7 25Q3 29 11 20" stroke="${k}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  if(m==='smile')return `<path d="M-12 22Q-6 31 0 23Q6 31 12 22" stroke="${k}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  return `<path d="M-9 23Q-4.5 28 0 23Q4.5 28 9 23" stroke="${k}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+}
+function cat(P,o={}){
+  const id='k'+(uid++),w=P.w,e=o.eyes||'open';
+  const tl=`M${w*.32} -18C${w*.95} -8 ${w*1.02} -95 ${w*.66} -128`;
+  const bodyD=`M0 -112C${w*.55} -112 ${w*.62} -12 ${w*.46} 0L${-w*.46} 0C${-w*.62} -12 ${-w*.55} -112 0 -112Z`;
+  let st='';for(let i=0;i<5;i++){const y=-96+i*19;st+=`M${-w*.64} ${y}q${w*.16} 7 ${w*.29} 1M${w*.64} ${y}q${-w*.16} 7 ${-w*.29} 1`}
+  const leg=x=>`<rect x="${x-10}" y="-66" width="20" height="62" rx="10" fill="${P.base}"/><path d="M${x-10} -48h20M${x-10} -32h20" stroke="${P.dark}" stroke-width="4.5"/><ellipse cx="${x}" cy="-6" rx="13" ry="8" fill="${P.light}"/>`;
+  const up=`<path d="M14 -72Q32 -100 41 -128" stroke="${P.base}" stroke-width="20" stroke-linecap="round" fill="none"/><path d="M22 -96l16 6M29 -110l14 4" stroke="${P.dark}" stroke-width="4"/><circle cx="42" cy="-131" r="11.5" fill="${P.light}"/>`;
+  const ear=`<path d="M-52 -14L-46 -72L-10 -42Z" fill="${P.base}"/><path d="M-43 -25L-41 -60L-20 -40Z" fill="${P.ear}"/>`;
+  const tuft=`<path d="M-56 6L-68 14L-56 19L-64 28L-48 28Z" fill="${P.base}"/>`;
+  const headD='M-58 0C-60 -42 -30 -50 0 -50C30 -50 60 -42 58 0C56 34 30 46 0 46C-30 46 -56 34 -58 0Z';
+  const hs='M-20 -46L-13 -26L-5 -40L0 -25L5 -40L13 -26L20 -46M-7 -50L-5 -38M7 -50L5 -38M-60 6q15 -3 25 4M-58 19q12 0 21 6M60 6q-15 -3 -25 4M58 19q-12 0 -21 6M-34 -12q-6 -6 -14 -4M34 -12q6 -6 14 -4';
+  let brow='';
+  if(o.brows==='angry')brow=`<path d="M-34 -17L-13 -10M34 -17L13 -10" stroke="${P.dark}" stroke-width="4" stroke-linecap="round"/>`;
+  if(o.brows==='worried')brow=`<path d="M-33 -10L-13 -17M33 -10L13 -17" stroke="${P.dark}" stroke-width="4" stroke-linecap="round"/>`;
+  if(o.brows==='up')brow=`<path d="M-34 -18Q-23 -26 -11 -18" stroke="${P.dark}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  const acc=o.acc==='pearls'?Array.from({length:9},(_,i)=>{const t=i-4;return `<circle cx="${t*9}" cy="${-96-t*t*.55}" r="4.2" fill="#fbf7f0" stroke="#c9bfb0" stroke-width="1"/>`}).join('')
+    :o.acc==='scarf'?`<path d="M-30 -108Q0 -94 30 -108L22 -94Q0 -88 -22 -94Z" fill="#e2412d"/><path d="M8 -94L22 -66L28 -86Z" fill="#c63322"/>`:'';
+  return `<g>
+  <path d="${tl}" fill="none" stroke="${P.base}" stroke-width="17" stroke-linecap="round"/>
+  <path d="${tl}" fill="none" stroke="${P.dark}" stroke-width="17" stroke-dasharray="7 11"/>
+  <circle cx="${w*.66}" cy="-128" r="8.5" fill="${P.dark}"/>
+  <ellipse cx="${-w*.4}" cy="-7" rx="18" ry="9" fill="${P.base}"/><ellipse cx="${w*.4}" cy="-7" rx="18" ry="9" fill="${P.base}"/>
+  <clipPath id="${id}b"><path d="${bodyD}"/></clipPath>
+  <path d="${bodyD}" fill="${P.base}"/>
+  <g clip-path="url(#${id}b)"><path d="${st}" stroke="${P.dark}" stroke-width="6" stroke-linecap="round" fill="none"/><ellipse cx="0" cy="-54" rx="${w*.21}" ry="46" fill="${P.light}"/><path d="M-8 -86q8 4 16 0M-10 -70q10 4 20 0" stroke="${P.dark}" stroke-width="2.5" fill="none" opacity=".45"/></g>
+  ${leg(-16)}${o.paw==='up'?up:leg(16)}
+  ${acc}
+  <g transform="translate(0 -150) rotate(${o.tilt||0})">
+    ${ear}<g transform="scale(-1 1)">${ear}</g>${tuft}<g transform="scale(-1 1)">${tuft}</g>
+    <clipPath id="${id}h"><path d="${headD}"/></clipPath>
+    <path d="${headD}" fill="${P.base}"/>
+    <g clip-path="url(#${id}h)"><path d="${hs}" stroke="${P.dark}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-11" cy="22" rx="15" ry="12" fill="${P.light}"/><ellipse cx="11" cy="22" rx="15" ry="12" fill="${P.light}"/><ellipse cx="0" cy="34" rx="11" ry="8" fill="${P.light}"/></g>
+    <ellipse cx="-36" cy="18" rx="8" ry="5" fill="#f08a8a" opacity=".35"/><ellipse cx="36" cy="18" rx="8" ry="5" fill="#f08a8a" opacity=".35"/>
+    ${catEye(P,-23,e)}${catEye(P,23,e)}${brow}
+    <path d="M-7 12L7 12L0 19.5Z" fill="${P.nose}" stroke-linejoin="round"/>
+    ${catMouth(P,o.mouth)}
+    <path d="M-17 20L-55 13M-17 24L-57 25M-17 28L-52 36M17 20L55 13M17 24L57 25M17 28L52 36" stroke="${P.wh}" stroke-width="1.6" stroke-linecap="round"/>
+  </g></g>`;
+}
+function dog(o={}){
+  const e=o.eyes||'open',B=D.black,W=D.white,R=D.rust;
+  const tuft=()=>'';
+  const eye=x=>e==='happy'?`<path d="M${x-11} -6Q${x} -18 ${x+11} -6" stroke="#e9d9c4" stroke-width="4.5" fill="none" stroke-linecap="round"/>`
+    :`<circle cx="${x}" cy="-9" r="${e==='wide'?11:9}" fill="#6a3d1d"/><circle cx="${x}" cy="-8" r="${e==='wide'?6:5}" fill="#0d0b0b"/><circle cx="${x+3}" cy="-12" r="2.8" fill="#fff"/>`;
+  const earL='M-56 -46C-108 -44 -116 26 -90 46C-72 42 -58 4 -44 -28Z';
+  const mouth=o.mouth==='closed'?`<path d="M-18 44Q-9 52 0 45Q9 52 18 44" stroke="#111" stroke-width="3.5" fill="none" stroke-linecap="round"/>`
+    :`<path d="M-23 42Q0 72 23 42Z" fill="#5e1b26"/><path d="M-11 51Q-13 82 0 82Q13 82 11 51Z" fill="${D.tongue}"/><path d="M0 56V74" stroke="#c9586a" stroke-width="2.5"/>`;
+  const fl=x=>`<rect x="${x-21}" y="-140" width="42" height="134" rx="18" fill="${B}"/><rect x="${x-20}" y="-82" width="40" height="74" rx="15" fill="${R}"/>${tuft(x-24,-96,-10,6)}${tuft(x+24,-96,10,6)}<ellipse cx="${x}" cy="-9" rx="29" ry="13" fill="${W}"/><path d="M${x-8} -14v6M${x+8} -14v6" stroke="#cfc6b6" stroke-width="2.5"/>`;
+  const up=`<path d="M30 -150Q70 -190 86 -236" stroke="${B}" stroke-width="46" stroke-linecap="round" fill="none"/><path d="M66 -196Q80 -216 86 -236" stroke="${R}" stroke-width="42" stroke-linecap="round" fill="none"/><circle cx="88" cy="-244" r="25" fill="${W}"/>`;
+  const ball=o.ball?`<g transform="translate(${o.ball==='mouth'?'0 -186':'-150 -20'})"><circle r="20" fill="#d7e64a" stroke="#a8b72a" stroke-width="2"/><path d="M-18 -9Q0 2 -5 19M18 9Q0 -2 5 -19" stroke="#fff" stroke-width="3" fill="none"/></g>`:'';
+  let side='';[[-90,-166,-10,-12],[-118,-128,-16,-4],[-130,-88,-16,2],[-134,-52,-15,6]].forEach(([x,y,dx,dy])=>{side+=tuft(x,y,dx,dy)+tuft(-x,y,-dx,dy)});
+  let bib='';[-40,-20,0,20,40].forEach(x=>bib+=tuft(x,-62+Math.abs(x)*.5,0,14,W));
+  return `<g>
+  <path d="M86 -34C176 -30 204 -128 162 -196C154 -150 132 -112 98 -96Z" fill="${B}"/><path d="M150 -60q22 -20 26 -60" stroke="#3b3537" stroke-width="4" fill="none" stroke-linecap="round"/>
+  ${tuft(188,-130,13,-6)}${tuft(181,-88,14,2)}${tuft(158,-54,10,10)}
+  <path d="M162 -196C172 -176 174 -160 168 -146C156 -160 152 -178 162 -196Z" fill="${W}"/>
+  <ellipse cx="-96" cy="-40" rx="38" ry="38" fill="${B}"/><ellipse cx="96" cy="-40" rx="38" ry="38" fill="${B}"/>
+  <ellipse cx="-104" cy="-19" rx="22" ry="12" fill="${R}"/><ellipse cx="104" cy="-19" rx="22" ry="12" fill="${R}"/>
+  <ellipse cx="-108" cy="-8" rx="24" ry="11" fill="${W}"/><ellipse cx="108" cy="-8" rx="24" ry="11" fill="${W}"/>
+  <path d="M0 -206C116 -206 134 -30 104 0L-104 0C-134 -30 -116 -206 0 -206Z" fill="${B}"/><path d="M-70 -150q-10 20 -6 40M-84 -96q-8 18 -2 36M70 -150q10 20 6 40M84 -96q8 18 2 36" stroke="#3b3537" stroke-width="4" fill="none" stroke-linecap="round"/>${side}
+  <path d="M-58 -202C-66 -136 -40 -76 0 -54C40 -76 66 -136 58 -202Z" fill="${W}"/>${bib}
+  <path d="M-48 -176q8 10 16 0M-36 -148q8 10 16 0M18 -166q8 10 16 0M26 -136q8 10 16 0M-10 -120q8 10 16 0" stroke="#d9d2c4" stroke-width="3" fill="none"/>
+  ${fl(-40)}${o.paw==='up'?up:fl(40)}
+  <path d="M-66 -184Q0 -162 66 -184" stroke="#2bb673" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="0" cy="-158" r="10" fill="#ffbf1f" stroke="#b07800" stroke-width="2"/>
+  <g transform="translate(0 -244) rotate(${o.tilt||0})">
+    ${tuft(-74,36,-18,10)}${tuft(74,36,18,10)}${tuft(-62,58,-14,16)}${tuft(62,58,14,16)}
+    <path d="M-76 -12C-78 -78 78 -78 76 -12C78 40 52 76 0 78C-52 76 -78 40 -76 -12Z" fill="${B}"/>
+    <path d="${earL}" fill="${B}"/><path d="${earL}" fill="${B}" transform="scale(-1 1)"/>
+    <ellipse cx="-48" cy="28" rx="20" ry="17" fill="${R}"/><ellipse cx="48" cy="28" rx="20" ry="17" fill="${R}"/>
+    <ellipse cx="-31" cy="-32" rx="10" ry="7" fill="${R}"/><ellipse cx="31" cy="-32" rx="10" ry="7" fill="${R}"/>
+    <path d="M-7 -72C-11 -42 -22 -12 -32 20C-35 66 35 66 32 20C22 -12 11 -42 7 -72Z" fill="${W}"/>
+    <ellipse cx="0" cy="36" rx="42" ry="28" fill="${W}"/>
+    ${eye(-31)}${eye(31)}
+    ${o.brows==='worried'?`<path d="M-42 -36L-20 -42M42 -36L20 -42" stroke="${R}" stroke-width="6" stroke-linecap="round"/>`:''}
+    <ellipse cx="0" cy="22" rx="16" ry="11" fill="#111"/><ellipse cx="-4" cy="18" rx="5" ry="2.5" fill="#666"/>
+    <path d="M0 33V40" stroke="#111" stroke-width="3"/>
+    ${o.ball==='mouth'?'':mouth}
+  </g>
+  ${ball}</g>`;
+}
+const put=(s,x,y,k=1,flip)=>`<g transform="translate(${x} ${y}) scale(${flip?-k:k} ${k})">${s}</g>`;
+const MS={ok:`<svg class="mascot" viewBox="-85 -235 205 245" aria-hidden="true">${cat(TUSIA,{eyes:'proud',mouth:'smile',tilt:-8,acc:'pearls'})}</svg>`,
+ no:`<svg class="mascot" viewBox="-70 -235 160 245" aria-hidden="true">${cat(WOJ,{eyes:'scared',mouth:'o',acc:'scarf'})}</svg>`,
+ hint:`<svg class="mascot" viewBox="-185 -335 400 350" aria-hidden="true">${dog({eyes:'happy',ball:'mouth',tilt:6})}</svg>`};
+$('#crew').innerHTML=`<svg viewBox="0 0 720 380" role="img" aria-label="Tusia, Wojtuś i Niua"><ellipse cx="190" cy="356" rx="95" ry="12" fill="#000" opacity=".12"/><ellipse cx="340" cy="356" rx="56" ry="10" fill="#000" opacity=".12"/><ellipse cx="545" cy="356" rx="150" ry="14" fill="#000" opacity=".12"/>`
+ +put(cat(TUSIA,{eyes:'proud',mouth:'smile',tilt:-8,acc:'pearls'}),190,352,1.05)
+ +put(cat(WOJ,{eyes:'sly',mouth:'smirk',brows:'up',paw:'up',acc:'scarf'}),340,352,.9)
+ +put(dog({eyes:'happy',tilt:6,ball:'feet'}),545,352,.88)
+ +`<text x="190" y="30" text-anchor="middle" style="font-family:'Baloo 2';font-size:26px;fill:#0c2a43">Tusia</text><text x="340" y="140" text-anchor="middle" style="font-family:'Baloo 2';font-size:26px;fill:#0c2a43">Wojtuś</text><text x="545" y="30" text-anchor="middle" style="font-family:'Baloo 2';font-size:26px;fill:#0c2a43">Niua</text></svg>`;
+
+/* ---------- wspólne ---------- */
+const K='swiat-fizyki-cieplo-v1',FIRST='energia';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const TC=[[-20,[47,134,216]],[20,[238,228,206]],[60,[255,138,31]],[100,[214,46,26]]];
+const tcol=t=>{t=clamp(t,-20,100);let i=0;while(i<TC.length-2&&t>TC[i+1][0])i++;const [a,A]=TC[i],[b,B]=TC[i+1],k=(t-a)/(b-a);return `rgb(${A.map((v,j)=>Math.round(v+(B[j]-v)*k)).join(',')})`};
+const thermo=(x,y,h,t,lo,hi)=>{const f=clamp((t-lo)/(hi-lo),0,1),ly=y+h-f*h;return `<rect x="${x-7}" y="${y-6}" width="14" height="${h+14}" rx="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><rect x="${x-3.5}" y="${ly}" width="7" height="${y+h+10-ly}" fill="var(--hot)"/><circle cx="${x}" cy="${y+h+16}" r="11" fill="var(--hot)" stroke="var(--ink)" stroke-width="2"/>`};
+const flame=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path class="flame" d="M0 0C-16 -6 -14 -28 0 -44C14 -28 16 -6 0 0Z" fill="#ff8a1f"/><path class="flame" d="M0 0C-8 -4 -7 -15 0 -24C7 -15 8 -4 0 0Z" fill="#ffd23f"/></g>`;
+const fmtT=s=>s<60?fmt(s)+' s':Math.floor(s/60)+' min '+Math.round(s%60)+' s';
+const vis=id=>!$(id).closest('.sim').hidden;
+let TABCB=null;
+
+/* ---------- Cząsteczki i temperatura ---------- */
+let tGas=20,pist=0,pistGoal=0,fireT=0,coolT=0;
+const BX={x:40,y:70,w:330,h:230},NP=28;
+const PT=Array.from({length:NP},()=>({x:BX.x+20+Math.random()*(BX.w-40),y:BX.y+40+Math.random()*(BX.h-60),a:Math.random()*Math.PI*2}));
+const vpx=()=>1.7*Math.sqrt((tGas+273)/293);
+function partStatic(){
+  const T=tGas+273,v=Math.sqrt(3*8.31*T/0.029);
+  $('#otp').textContent=fmt(tGas)+' °C';$('#tp').value=tGas;
+  $('#rTK').textContent=`T = ${fmt(T)} K`;
+  $('#rV').innerHTML=`${fmt(tGas)} °C to <b>${fmt(T)} K</b> (dodajemy 273). Cząsteczki powietrza pędzą średnio z prędkością około <b>${fmt(Math.round(v/10)*10)} m/s</b>, czyli ${fmt(Math.round(v*3.6/100)*100)} km/h. Zderzają się jednak co chwilę, więc zapach i tak rozchodzi się powoli.`;
+  const hot=tGas>=110,cold=tGas<=-40;
+  $('#svPart').innerHTML=`
+  <rect x="0" y="330" width="600" height="20" fill="var(--line)"/>
+  <rect x="${BX.x}" y="${BX.y}" width="${BX.w}" height="${BX.h}" fill="color-mix(in srgb,${tcol(tGas)} 14%,var(--bg))"/>
+  <g id="pp">${PT.map(()=>`<g><line stroke="${tcol(tGas)}" stroke-width="4" stroke-linecap="round" opacity=".35"/><circle r="9" fill="${tcol(tGas)}" stroke="var(--ink)" stroke-width="1.5"/></g>`).join('')}</g>
+  <g id="pist"><rect class="pi" x="${BX.x+4}" y="${BX.y-14}" width="${BX.w-8}" height="14" rx="3"/><rect class="pi" x="${BX.x+BX.w/2-5}" y="${BX.y-70}" width="10" height="56"/><rect class="pi" x="${BX.x+BX.w/2-40}" y="${BX.y-78}" width="80" height="10" rx="4"/></g>
+  <path class="wall" d="M${BX.x} ${BX.y-20}V${BX.y+BX.h}H${BX.x+BX.w}V${BX.y-20}"/>
+  <rect x="${BX.x+BX.w/2-60}" y="${BX.y+BX.h+2}" width="120" height="12" rx="3" fill="var(--metald)"/>
+  ${fireT>0?flame(BX.x+BX.w/2-30,BX.y+BX.h+28,.7)+flame(BX.x+BX.w/2,BX.y+BX.h+28,.8)+flame(BX.x+BX.w/2+30,BX.y+BX.h+28,.7):''}
+  ${coolT>0?[0,1,2].map(i=>`<text x="${BX.x+80+i*85}" y="${BX.y+BX.h+26}" style="font-size:22px;fill:var(--cold)">❄</text>`).join(''):''}
+  ${thermo(430,70,200,tGas,-100,200)}
+  <text class="s" x="448" y="${70+200-(clamp((tGas+100)/300,0,1))*200+4}">${fmt(tGas)} °C</text>
+  ${put(cat(WOJ,hot?{eyes:'wide',mouth:'o',paw:'up',acc:'scarf'}:cold?{eyes:'scared',mouth:'o',brows:'worried',acc:'scarf'}:{eyes:'sly',mouth:'smirk',brows:'up',paw:'up',acc:'scarf'}),535,330,.36)}`;
+}
+function partFrame(){
+  if(!vis('#svPart'))return;
+  pist+=(pistGoal-pist)*.18;if(pistGoal&&pist>.95)pistGoal=0;
+  const top=BX.y+pist*60,g=$('#pist');if(g)g.setAttribute('transform',`translate(0 ${pist*60})`);
+  const v=reduce?0:vpx(),L=6+vpx()*5,els=$('#pp').children;
+  PT.forEach((p,i)=>{p.x+=Math.cos(p.a)*v;p.y+=Math.sin(p.a)*v;
+    if(p.x<BX.x+10){p.x=BX.x+10;p.a=Math.PI-p.a}if(p.x>BX.x+BX.w-10){p.x=BX.x+BX.w-10;p.a=Math.PI-p.a}
+    if(p.y<top+10){p.y=top+10;p.a=-p.a}if(p.y>BX.y+BX.h-10){p.y=BX.y+BX.h-10;p.a=-p.a}
+    const e=els[i];if(!e)return;e.children[0].setAttribute('x1',p.x);e.children[0].setAttribute('y1',p.y);e.children[0].setAttribute('x2',p.x-Math.cos(p.a)*L);e.children[0].setAttribute('y2',p.y-Math.sin(p.a)*L);
+    e.children[1].setAttribute('cx',p.x);e.children[1].setAttribute('cy',p.y)});
+}
+const setGas=t=>{tGas=clamp(t,-100,200);partStatic()};
+$('#tp').addEventListener('input',e=>setGas(+e.target.value));
+$('#bFire').addEventListener('click',()=>{fireT=1;coolT=0;setGas(tGas+20);clearTimeout(fireT.h);setTimeout(()=>{fireT=0;partStatic()},900);$('#rWay').innerHTML='Palnik przekazał gazowi <b>ciepło</b>. Energia wewnętrzna wzrosła, cząsteczki przyspieszyły.'});
+$('#bWork').addEventListener('click',()=>{pistGoal=1;coolT=0;setGas(tGas+20);$('#rWay').innerHTML='Tłok uderzył w cząsteczki i je rozpędził: siła wykonała <b>pracę</b>. Tak samo nagrzewa się pompka do roweru.'});
+$('#bCool').addEventListener('click',()=>{coolT=1;fireT=0;setGas(tGas-20);setTimeout(()=>{coolT=0;partStatic()},900);$('#rWay').innerHTML='Gaz oddał ciepło zimniejszemu otoczeniu. Energia wewnętrzna zmalała, cząsteczki zwolniły.'});
+$('#bZero').addEventListener('click',()=>setGas(20));
+
+/* ---------- Ogrzewanie Q = m c ΔT ---------- */
+const SUB=[{n:'woda',c:4200,col:'#4aa8e0',liq:1},{n:'olej',c:2000,col:'#e0b52c',liq:1},{n:'aluminium',c:900,col:'#b9c3cc'},{n:'żelazo',c:450,col:'#6c7178'},{n:'miedź',c:380,col:'#c8794a'}];
+$('#sub').innerHTML=SUB.map((s,i)=>`<option value="${i}">${s.n} (c = ${fmt(s.c)} J/(kg·°C))</option>`).join('');
+let hf=0,hOn=0,hT0=0;
+function heat(){
+  const s=SUB[+$('#sub').value],m=+$('#hm').value,dT=+$('#hdt').value,P=+$('#hp').value,Q=m*s.c*dT,tt=Q/P,t=20+dT*hf;
+  $('#ohm').textContent=fmt(m,1)+' kg';$('#ohdt').textContent=fmt(dT)+' °C';
+  $('#rQ').textContent='Q = '+(Q>=10000?fmt(Q/1000,1)+' kJ':fmt(Q)+' J');
+  $('#rQf').innerHTML=`<b>Q = m · c · ΔT = ${fmt(m,1)} kg · ${fmt(s.c)} J/(kg·°C) · ${fmt(dT)} °C = ${fmt(Q)} J</b>. Kuchenka ${fmt(P)} W dostarcza ${fmt(P)} J co sekundę, więc potrzeba <b>t = Q / P = ${fmtT(tt)}</b> (bez strat).`;
+  $('#barsT').textContent=`To samo ciepło, ta sama masa ${fmt(m,1)} kg. O ile ogrzałaby się inna substancja?`;
+  const mx=Math.max(...SUB.map(x=>dT*s.c/x.c));
+  $('#bars').innerHTML=SUB.map(x=>{const d=dT*s.c/x.c;return `<div class="${x===s?'cur':''}"><span>${x.n}</span><i style="width:${d/mx*100}%"></i><b>${fmt(d)} °C</b></div>`}).join('');
+  const lv=Math.min(105,30+m*28),bw=Math.min(150,60+Math.cbrt(m)*55),glow=clamp((t-20)/80,0,1);
+  const body=s.liq?`<rect x="155" y="${270-lv}" width="170" height="${lv}" fill="${s.col}" opacity=".85"/><path class="wall" d="M150 140V272H330V140"/><path d="M138 150H150M330 150H342" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>`
+    +(t>60?[0,1,2].map(i=>`<path d="M${200+i*40} ${250-lv}q-10 -14 0 -26q10 -12 0 -26" fill="none" stroke="var(--soft)" stroke-width="4" stroke-linecap="round" opacity="${(t-60)/40}"/>`).join(''):'')
+    :`<rect x="${240-bw/2}" y="${272-bw*.6}" width="${bw}" height="${bw*.6}" rx="4" fill="${s.col}" stroke="var(--metald)" stroke-width="2"/><rect x="${240-bw/2}" y="${272-bw*.6}" width="${bw}" height="${bw*.6}" rx="4" fill="#ff5a1f" opacity="${glow*.55}"/>`;
+  const ang=(hf*tt/60)%1*Math.PI*2;
+  $('#svHeat').innerHTML=`
+  <rect x="0" y="330" width="600" height="20" fill="var(--line)"/>
+  <rect x="110" y="282" width="260" height="48" rx="6" fill="var(--metald)"/>
+  <rect x="150" y="272" width="180" height="10" rx="3" fill="${hOn?'#e2412d':'#555'}"/>
+  <circle cx="140" cy="306" r="9" fill="var(--bg)"/><circle cx="340" cy="306" r="9" fill="${hOn?'var(--sun)':'var(--bg)'}"/>
+  ${body}
+  ${thermo(390,90,170,t,0,100)}
+  <path d="M390 90V70H${s.liq?300:270}V${s.liq?230:260}" fill="none" stroke="var(--metald)" stroke-width="3" opacity="${s.liq?0:1}"/>
+  <text x="410" y="${90+170-(clamp(t/100,0,1))*170+5}">${fmt(t)} °C</text>
+  <circle cx="500" cy="80" r="40" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/>
+  <line x1="500" y1="80" x2="${500+Math.sin(ang)*30}" y2="${80-Math.cos(ang)*30}" stroke="var(--hot)" stroke-width="4" stroke-linecap="round"/><circle cx="500" cy="80" r="5" fill="var(--hot)"/>
+  <text x="500" y="142" text-anchor="middle">${fmtT(hf*tt)}</text>
+  <text class="s" x="240" y="${s.liq?132:200}" text-anchor="middle">${fmt(m,1)} kg: ${s.n}</text>
+  ${put(cat(TUSIA,hf>=1?{eyes:'proud',mouth:'smile',tilt:-8,acc:'pearls'}:hOn?{eyes:'open',mouth:'w',paw:'up',acc:'pearls'}:{eyes:'open',mouth:'w',acc:'pearls'}),530,330,.36)}`;
+}
+function heatFrame(){if(!hOn)return;hf=reduce?1:Math.min(1,hf+1/180);heat();if(hf>=1){hOn=0;$('#heatGo').textContent='Od nowa';heat()}}
+$('#heatGo').addEventListener('click',()=>{if(hf>=1){hf=0;hOn=0;$('#heatGo').textContent='Włącz kuchenkę'}else{hOn=1;$('#heatGo').textContent='Grzeje się…'}heat()});
+['#sub','#hp'].forEach(s=>$(s).addEventListener('change',()=>{hf=0;hOn=0;$('#heatGo').textContent='Włącz kuchenkę';heat()}));
+['#hm','#hdt'].forEach(s=>$(s).addEventListener('input',()=>{hf=0;hOn=0;$('#heatGo').textContent='Włącz kuchenkę';heat()}));
+
+/* ---------- Mieszanie ---------- */
+let mf=0,mOn=0;
+function mix(){
+  const m1=+$('#m1').value,t1=+$('#t1').value,m2=+$('#m2').value,t2=+$('#t2').value,tk=(m1*t1+m2*t2)/(m1+m2),Qo=m2*4200*(t2-tk);
+  $('#om1').textContent=fmt(m1,1)+' kg';$('#ot1').textContent=fmt(t1)+' °C';$('#om2').textContent=fmt(m2,1)+' kg';$('#ot2').textContent=fmt(t2)+' °C';
+  $('#rMix').textContent=mf>=1?`t = ${fmt(tk,1)} °C`:'t = ? °C';
+  $('#rMixf').innerHTML=mf>=1?`Gorąca woda oddała <b>${fmt(Qo/1000,1)} kJ</b>, a zimna pobrała dokładnie tyle samo. To <b>bilans cieplny</b>: ciepło oddane = ciepło pobrane. Wynik wypada bliżej temperatury tej wody, której jest więcej.`:'Zgadnij, jaka będzie temperatura po zmieszaniu, i wlej wodę do miski.';
+  const k=32,h1=m1*k*(1-mf),h2=m2*k*(1-mf),hb=(m1+m2)*k*.42*mf,col=mf>0?tcol(tk):'transparent';
+  const stream=(x,c)=>mf>0&&mf<1?`<path d="M${x} 150Q${x+90} 120 ${x+150} ${250-hb}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" opacity=".85"/>`:'';
+  $('#svMix').innerHTML=`
+  <rect x="0" y="330" width="600" height="20" fill="var(--line)"/>
+  <rect x="44" y="${326-h1}" width="92" height="${h1}" fill="${tcol(t1)}" opacity=".9"/><path class="wall" d="M40 200V328H140V200"/>
+  <rect x="174" y="${326-h2}" width="92" height="${h2}" fill="${tcol(t2)}" opacity=".9"/><path class="wall" d="M170 200V328H270V200"/>
+  <text x="90" y="190" text-anchor="middle">${fmt(m1,1)} kg</text><text class="s" x="90" y="172" text-anchor="middle">${fmt(t1)} °C</text>
+  <text x="220" y="190" text-anchor="middle">${fmt(m2,1)} kg</text><text class="s" x="220" y="172" text-anchor="middle">${fmt(t2)} °C</text>
+  ${stream(140,tcol(t1))}${stream(270,tcol(t2))}
+  <path d="M300 250H500L480 328H320Z" fill="var(--card)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M${300+20*(1-(hb)/78)} ${250+78-hb}H${500-20*(1-hb/78)}L480 326H320Z" fill="${col}" opacity=".9"/>
+  ${thermo(470,120,150,mf>=1?tk:0,0,100)}
+  ${mf>=1?`<text x="420" y="110" text-anchor="end">${fmt(tk,1)} °C</text>`:''}
+  ${put(cat(WOJ,mf>=1?{eyes:'happy',mouth:'open',paw:'up',acc:'scarf'}:{eyes:'wide',mouth:'o',acc:'scarf'}),550,330,.3)}`;
+}
+function mixFrame(){if(!mOn)return;mf=reduce?1:Math.min(1,mf+1/90);mix();if(mf>=1){mOn=0;$('#mixGo').textContent='Jeszcze raz'}}
+$('#mixGo').addEventListener('click',()=>{if(mf>=1){mf=0;$('#mixGo').textContent='Wlej do miski';mix()}else{mOn=1}});
+['#m1','#t1','#m2','#t2'].forEach(s=>$(s).addEventListener('input',()=>{mf=0;mOn=0;$('#mixGo').textContent='Wlej do miski';mix()}));
+
+/* ---------- Od lodu do pary ---------- */
+const PH=[{n:'Ogrzewanie lodu',e:42,d:'lód: 2100 J/(kg·°C) · 1 kg · 20 °C'},{n:'Topnienie lodu',e:334,d:'1 kg · 334 000 J/kg'},{n:'Ogrzewanie wody',e:420,d:'4200 J/(kg·°C) · 1 kg · 100 °C'},{n:'Wrzenie wody',e:2260,d:'1 kg · 2 260 000 J/kg'}];
+const QT=3056;let cQ=0,cOn=0;
+function cState(Q){
+  if(Q<42)return{p:0,t:-20+Q/2.1,ice:1,w:0,ev:0};
+  if(Q<376)return{p:1,t:0,ice:1-(Q-42)/334,w:(Q-42)/334,ev:0};
+  if(Q<796)return{p:2,t:(Q-376)/4.2,ice:0,w:1,ev:0};
+  if(Q<QT)return{p:3,t:100,ice:0,w:1-(Q-796)/2260,ev:(Q-796)/2260};
+  return{p:4,t:100,ice:0,w:0,ev:1};
+}
+const xQ=Q=>270+Q/QT*310,yT=t=>300-(t+20)*(210/130);
+function curve(){
+  const s=cState(cQ);
+  $('#ocq').textContent=fmt(cQ)+' kJ';$('#cq').value=cQ;
+  $('#rCT').textContent=`t = ${fmt(s.t,0)} °C`;
+  $('#rCp').innerHTML=s.p<4?`<b>${PH[s.p].n}</b>. ${s.p===1||s.p===3?'Temperatura stoi, choć grzejemy! Energia rozrywa wiązania między cząsteczkami.':'Temperatura rośnie, cząsteczki poruszają się coraz szybciej.'} Czajnik 2000 W grzałby już ${fmtT(cQ*1000/2000)}.`:`<b>Cała woda wyparowała.</b> Na samo wrzenie poszło ${fmt(2260/QT*100)}% całego ciepła!`;
+  $('#rCs').innerHTML=PH.map((p,i)=>`<dt style="${i===s.p?'color:var(--ink);font-weight:800':''}">${i===s.p?'▶ ':''}${p.n}</dt><dd>${fmt(p.e)} kJ</dd>`).join('')+`<dt>Razem</dt><dd>${fmt(QT)} kJ</dd>`;
+  const full=`M${xQ(0)} ${yT(-20)}L${xQ(42)} ${yT(0)}L${xQ(376)} ${yT(0)}L${xQ(796)} ${yT(100)}L${xQ(QT)} ${yT(100)}`;
+  let tr=`M${xQ(0)} ${yT(-20)}`;[42,376,796,QT].forEach(b=>{if(cQ>b)tr+=`L${xQ(b)} ${yT(cState(b-.001).t)}`});tr+=`L${xQ(cQ)} ${yT(s.t)}`;
+  let gr='';[-20,0,50,100].forEach(t=>gr+=`<line x1="270" y1="${yT(t)}" x2="580" y2="${yT(t)}" stroke="var(--line)" stroke-width="1.5"/><text class="s" x="262" y="${yT(t)+4}" text-anchor="end">${t}</text>`);
+  [0,1000,2000,3000].forEach(q=>gr+=`<text class="s" x="${xQ(q)}" y="${yT(-20)+18}" text-anchor="middle">${fmt(q)}</text>`);
+  const lv=s.w*80,ice=Math.round(6*s.ice),bub=s.p===3||(s.p===2&&s.t>85);
+  let cubes='';for(let i=0;i<ice;i++){const sz=26*Math.max(.45,Math.sqrt(s.ice));cubes+=`<rect x="${58+(i%3)*44}" y="${292-sz-Math.floor(i/3)*(sz+4)-(lv>sz?lv-sz-6:0)}" width="${sz}" height="${sz}" rx="5" fill="#d3efff" stroke="#7fb6d6" stroke-width="2"/>`}
+  let bb='';if(bub&&lv>8){const tt=performance.now()/400;for(let i=0;i<9;i++){const y=296-((tt*30+i*37)%Math.max(10,lv-6));bb+=`<circle cx="${62+(i*53)%130}" cy="${y}" r="${3+(i%3)}" fill="none" stroke="#fff" stroke-width="2"/>`}}
+  let steam='';if(s.p>=3||s.t>80){const o=s.p>=3?.8:.4;for(let i=0;i<3;i++)steam+=`<path d="M${90+i*40} ${200-lv*0}q-12 -16 0 -30q12 -14 0 -30" fill="none" stroke="var(--soft)" stroke-width="5" stroke-linecap="round" opacity="${o}"/>`}
+  $('#svCurve').innerHTML=`
+  <rect x="0" y="340" width="600" height="20" fill="var(--line)"/>
+  <rect x="44" y="${300-lv}" width="172" height="${lv}" fill="var(--water)" opacity=".85"/>
+  ${cubes}${bb}${steam}
+  <path class="wall" d="M40 160V302H220V160"/>
+  <rect x="60" y="306" width="140" height="10" rx="3" fill="var(--metald)"/>
+  ${cOn?flame(100,340,.6)+flame(130,340,.7)+flame(160,340,.6):''}
+  <text class="s" x="130" y="40" text-anchor="middle">1 kg lodu, na start −20 °C</text>
+  ${gr}
+  <path d="${full}" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="4 5"/>
+  <path d="${tr}" fill="none" stroke="var(--hot)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="${xQ(cQ)}" cy="${yT(s.t)}" r="7" fill="var(--sun)" stroke="var(--ink)" stroke-width="2"/>
+  <text class="s" x="${xQ(200)}" y="${yT(0)-8}" text-anchor="middle">topnienie</text>
+  <text class="s" x="${xQ(1900)}" y="${yT(100)-8}" text-anchor="middle">wrzenie</text>
+  <text class="s" x="270" y="${yT(110)-6}">t [°C]</text><text class="s" x="580" y="${yT(-20)+34}" text-anchor="end">Q [kJ]</text>`;
+}
+function curveFrame(){if(!cOn)return;cQ=reduce?QT:Math.min(QT,cQ+6);curve();if(cQ>=QT){cOn=0;$('#curveGo').textContent='Grzej';curve()}}
+$('#curveGo').addEventListener('click',()=>{if(cQ>=QT)cQ=0;cOn=!cOn;$('#curveGo').textContent=cOn?'Pauza':'Grzej';curve()});
+$('#curve0').addEventListener('click',()=>{cQ=0;cOn=0;$('#curveGo').textContent='Grzej';curve()});
+$('#cq').addEventListener('input',e=>{cQ=+e.target.value;cOn=0;$('#curveGo').textContent='Grzej';curve()});
+
+/* ---------- Nazwy przemian ---------- */
+const NODE={s:{x:120,y:250,n:'ciało stałe'},l:{x:480,y:250,n:'ciecz'},g:{x:300,y:84,n:'gaz'}};
+const PRZ=[{n:'Topnienie',a:'s',b:'l',in:1,ex:'lody topnieją w słońcu, śnieg znika na wiosnę'},{n:'Krzepnięcie',a:'l',b:'s',in:0,ex:'woda zamarza w foremce w zamrażarce'},{n:'Parowanie',a:'l',b:'g',in:1,ex:'pranie schnie na sznurku, kałuża znika po deszczu'},{n:'Skraplanie',a:'g',b:'l',in:0,ex:'rosa na trawie rano, krople na zimnej szybie w łazience'},{n:'Sublimacja',a:'s',b:'g',in:1,ex:'suchy lód znika bez topnienia, pranie schnie nawet na mrozie'},{n:'Resublimacja',a:'g',b:'s',in:0,ex:'szron na szybie i na gałęziach w mroźny poranek'}];
+let nmSel=0;
+$('#nmBtns').innerHTML=PRZ.map((p,i)=>`<button class="btn ghost" data-n="${i}">${p.n}</button>`).join('');
+$('#nmBtns').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;nmSel=+b.dataset.n;names()});
+function names(){
+  const P=PRZ[nmSel];
+  $('#nmBtns').querySelectorAll('.btn').forEach((b,i)=>b.className='btn '+(i===nmSel?'on':'ghost'));
+  $('#rNm').textContent=P.n;
+  $('#rNmf').innerHTML=`${NODE[P.a].n} → ${NODE[P.b].n}. Ciało <b>${P.in?'pobiera':'oddaje'} ciepło</b>. Przykład: ${P.ex}.`;
+  const dots=k=>{const n=NODE[k];let s='';if(k==='s')for(let i=0;i<4;i++)for(let j=0;j<4;j++)s+=`<circle cx="${n.x-27+i*18}" cy="${n.y-27+j*18}" r="7.5" fill="var(--water)"/>`;
+    else if(k==='l')[[-26,8],[-8,12],[10,6],[28,12],[-20,-10],[0,-6],[18,-12],[-30,26],[-10,30],[10,24],[28,30],[2,-28]].forEach(([a,b])=>s+=`<circle cx="${n.x+a}" cy="${n.y+b}" r="7.5" fill="var(--water)"/>`);
+    else [[-30,-20],[22,-30],[-4,10],[30,18],[-26,28]].forEach(([a,b])=>s+=`<circle cx="${n.x+a}" cy="${n.y+b}" r="7.5" fill="var(--water)"/>`);
+    return `<circle cx="${n.x}" cy="${n.y}" r="56" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>${s}<text x="${n.x}" y="${n.y+(k==='g'?-66:78)}" text-anchor="middle">${n.n}</text>`};
+  let ar='';PRZ.forEach((p,i)=>{const A=NODE[p.a],B=NODE[p.b],dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy*11,ny=ux*11,on=i===nmSel;
+    const x1=A.x+ux*66+nx,y1=A.y+uy*66+ny,x2=B.x-ux*66+nx,y2=B.y-uy*66+ny;
+    ar+=arr(x1,y1,x2,y2,on?(p.in?'ar':'ay'):'ag',on?5:2.5);
+    const mx=(x1+x2)/2+nx*2.4,my=(y1+y2)/2+ny*2.4;ar+=`<text class="s" x="${mx}" y="${my+4}" text-anchor="middle" style="${on?'font-size:15px':''}">${p.n.toLowerCase()}</text>`});
+  $('#svNames').innerHTML=`${dots('s')}${dots('l')}${dots('g')}${ar}
+  <text class="s" x="20" y="24">czerwona strzałka: ciepło pobierane</text><text class="s" x="20" y="42">żółta strzałka: ciepło oddawane</text>`;
+}
+
+/* ---------- Przewodnictwo ---------- */
+const RODS=[{n:'miedź',k:.45,c:'#c8794a'},{n:'aluminium',k:.36,c:'#b9c3cc'},{n:'żelazo',k:.11,c:'#6c7178'},{n:'szkło',k:.012,c:'#bfe6ef'}],NC=24,PINS=[6,12,18,23];
+let RT,fall,cOnC=0,cTime=0;
+const condReset=()=>{RT=RODS.map(()=>Array(NC).fill(20));fall=RODS.map(()=>PINS.map(()=>0));cTime=0};condReset();
+function cond(){
+  const cw=430/NC;let g='';
+  RODS.forEach((r,j)=>{const y=70+j*68;
+    g+=`<text class="s" x="120" y="${y-14}">${r.n}</text><rect x="110" y="${y-7}" width="430" height="14" rx="4" fill="${r.c}" stroke="var(--metald)" stroke-width="1.5"/>`;
+    RT[j].forEach((t,i)=>{if(t>21)g+=`<rect x="${110+i*cw}" y="${y-7}" width="${cw+.5}" height="14" fill="#ff4a10" opacity="${clamp((t-20)/80,0,1)*.85}"/>`});
+    PINS.forEach((p,k)=>{const f=fall[j][k],x=110+(p+.5)*cw,yy=y+7+f*(330-y-20);g+=`<g transform="translate(${x} ${yy}) rotate(${f*80})"><rect x="-2" y="0" width="4" height="12" fill="var(--metald)"/><circle cx="0" cy="14" r="6" fill="var(--sun)" stroke="var(--ink)" stroke-width="1.5"/></g>`});
+  });
+  const cnt=RODS.map((r,j)=>fall[j].filter(f=>f>=1).length);
+  $('#rCond').textContent='czas: '+fmt(cTime)+' s';
+  $('#rCondf').innerHTML='Odpadło pinezek: '+RODS.map((r,j)=>`${r.n} <b>${cnt[j]}/4</b>`).join(', ')+'.'+(cTime>40&&cnt[3]===0?' Szkło to <b>izolator</b>: ciepło prawie przez nie nie przechodzi.':'');
+  $('#svCond').innerHTML=`<rect x="0" y="330" width="600" height="20" fill="var(--line)"/>
+  <rect x="78" y="40" width="34" height="270" rx="6" fill="${cOnC?'#e2412d':'var(--metal)'}" stroke="var(--metald)" stroke-width="2"/>
+  <rect x="70" y="310" width="50" height="20" fill="var(--metald)"/>${cOnC?flame(82,312,.6)+flame(108,312,.6):''}
+  ${g}
+  ${put(cat(WOJ,cnt[0]>0?{eyes:'wide',mouth:'o',paw:'up',acc:'scarf'}:{eyes:'sly',mouth:'smirk',brows:'up',acc:'scarf'}),565,345,.24)}`;
+}
+function condFrame(){
+  if(!vis('#svCond'))return;let moving=false;
+  if(cOnC){cTime+=.25;RODS.forEach((r,j)=>{const T=RT[j];for(let s=0;s<3;s++){T[0]=100;const n=T.slice();for(let i=1;i<NC;i++){const R=i<NC-1?T[i+1]:T[i];n[i]=T[i]+r.k*(T[i-1]-2*T[i]+R)}n[0]=100;RT[j]=n;T.splice(0,NC,...n)}})}
+  RODS.forEach((r,j)=>PINS.forEach((p,k)=>{if(RT[j][p]>45&&fall[j][k]<1){fall[j][k]=reduce?1:Math.min(1,fall[j][k]+.06);moving=true}}));
+  if(cOnC||moving)cond();
+}
+$('#condGo').addEventListener('click',()=>{if(cOnC){cOnC=0;condReset();$('#condGo').textContent='Zapal palnik'}else{cOnC=1;$('#condGo').textContent='Zgaś i zacznij od nowa'}cond()});
+
+/* ---------- Konwekcja ---------- */
+let cvMode='b',tTop=20,tBot=20;
+const PX={x:150,y:110,w:300,h:190};
+const TR=Array.from({length:46},()=>({u:Math.random(),v:Math.random()}));
+const vel=(u,v)=>[-Math.sin(2*Math.PI*u)*Math.PI*Math.cos(Math.PI*v),2*Math.PI*Math.cos(2*Math.PI*u)*Math.sin(Math.PI*v)];
+function conv(){
+  const b=cvMode==='b';
+  $('#cvB').className='btn '+(b?'on':'ghost');$('#cvT').className='btn '+(b?'ghost':'on');
+  $('#rConv').textContent=b?'Woda krąży!':'Woda prawie się nie miesza';
+  $('#rConvf').innerHTML=(b?'Ciepła woda przy dnie jest rzadsza, więc <b>unosi się</b>, a chłodna z góry <b>opada</b> na jej miejsce. Te prądy to <b>konwekcja</b>: cała woda grzeje się równo.':'Ciepła woda zostaje na górze, bo jest lżejsza. Nic jej nie wypycha w dół, a woda słabo przewodzi ciepło. Dlatego grzałkę i palnik daje się <b>na dole</b>.')+` Na górze: <b>${fmt(tTop)} °C</b>, na dole: <b>${fmt(tBot)} °C</b>.`;
+  const dots=TR.map(p=>{const [vx,vy]=vel(p.u,p.v),t=b?60+12*(-vy):(20+(1-p.v)*60);return `<circle cx="${PX.x+p.u*PX.w}" cy="${PX.y+p.v*PX.h}" r="5" fill="${tcol(b?t:t)}" stroke="var(--ink)" stroke-width="1"/>`}).join('');
+  $('#svConv').innerHTML=`<defs><linearGradient id="cvg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${tcol(tTop)}" stop-opacity=".45"/><stop offset="1" stop-color="${tcol(tBot)}" stop-opacity=".45"/></linearGradient></defs>
+  <rect x="0" y="330" width="600" height="20" fill="var(--line)"/>
+  <rect x="${PX.x}" y="${PX.y}" width="${PX.w}" height="${PX.h}" fill="url(#cvg)"/>
+  ${b?`<path d="M300 280C300 200 300 140 260 128C200 118 170 160 175 220C180 270 240 290 290 286" fill="none" stroke="var(--soft)" stroke-width="3" stroke-dasharray="6 6" opacity=".7"/><path d="M300 280C300 200 300 140 340 128C400 118 430 160 425 220C420 270 360 290 310 286" fill="none" stroke="var(--soft)" stroke-width="3" stroke-dasharray="6 6" opacity=".7"/>`:''}
+  <g id="trc">${dots}</g>
+  <path class="wall" d="M${PX.x} 96V${PX.y+PX.h}H${PX.x+PX.w}V96"/><path d="M${PX.x-18} 106H${PX.x}M${PX.x+PX.w} 106H${PX.x+PX.w+18}" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+  ${b?`<rect x="230" y="304" width="140" height="10" rx="3" fill="var(--metald)"/>${flame(260,340,.6)+flame(300,340,.75)+flame(340,340,.6)}`:`<path d="M175 126H425" stroke="#e2412d" stroke-width="9" stroke-linecap="round"/><path d="M425 126V70" stroke="var(--metald)" stroke-width="7"/>`}
+  <text class="s" x="130" y="130" text-anchor="end">${fmt(tTop)} °C</text><text class="s" x="140" y="296" text-anchor="end">${fmt(tBot)} °C</text>
+  ${put(dog(b?{eyes:'happy',tilt:-6}:{eyes:'open',mouth:'closed',tilt:8}),530,340,.3)}`;
+}
+function convFrame(){
+  if(!vis('#svConv'))return;const b=cvMode==='b';
+  if(b){tTop+=(80-tTop)*.003;tBot+=(84-tBot)*.003}else{tTop+=(92-tTop)*.006;tBot+=(23-tBot)*.002}
+  const g=$('#trc');if(!g)return;const els=g.children;
+  TR.forEach((p,i)=>{if(b&&!reduce){const [vx,vy]=vel(p.u,p.v);p.u+=vx*.0016+(Math.random()-.5)*.002;p.v+=vy*.0016+(Math.random()-.5)*.002}else if(!reduce){p.u+=(Math.random()-.5)*.003;p.v+=(Math.random()-.5)*.003}
+    p.u=clamp(p.u,.02,.98);p.v=clamp(p.v,.03,.97);const e=els[i];if(!e)return;
+    const [vx,vy]=vel(p.u,p.v),t=b?60+12*(-vy):(tBot+(tTop-tBot)*(1-p.v));
+    e.setAttribute('cx',PX.x+p.u*PX.w);e.setAttribute('cy',PX.y+p.v*PX.h);e.setAttribute('fill',tcol(t))});
+  if(Math.random()<.05)conv();
+}
+const setCv=m=>{cvMode=m;tTop=20;tBot=20;conv()};
+$('#cvB').addEventListener('click',()=>setCv('b'));$('#cvT').addEventListener('click',()=>setCv('t'));
+
+/* ---------- Promieniowanie ---------- */
+let rOn=0,tBl=20,tSh=20;
+function rad(){
+  const d=+$('#rd').value,dx=40+d*3.2;
+  $('#ord').textContent=fmt(d)+' cm';
+  $('#rRad').innerHTML=`<dt>Czarna puszka</dt><dd>${fmt(tBl,1)} °C</dd><dt>Błyszcząca puszka</dt><dd>${fmt(tSh,1)} °C</dd>`;
+  $('#rRadf').innerHTML=rOn?'Ciemna, matowa powierzchnia <b>pochłania</b> większość promieniowania, a błyszcząca <b>odbija</b> je jak lustro. Im dalej od lampy, tym słabiej grzeje.':'Włącz lampę i obserwuj termometry.';
+  const can=(x,shiny,t)=>`<rect x="${x-26}" y="210" width="52" height="90" rx="6" fill="${shiny?'url(#shn)':'#1d1d22'}" stroke="var(--metald)" stroke-width="2"/>${thermo(x,140,60,t,20,60)}<text class="s" x="${x}" y="326" text-anchor="middle">${fmt(t,1)} °C</text>`;
+  const L=300,LY=70;let w='';if(rOn)[-1,1].forEach(s=>{for(let i=0;i<3;i++){const x2=L+s*(dx-30),y2=230+i*22;w+=`<line class="wave" x1="${L+s*30}" y1="${LY+20+i*10}" x2="${x2}" y2="${y2}" stroke="#ff7a1a" stroke-width="3"/>`}});
+  $('#svRad').innerHTML=`<defs><linearGradient id="shn" x1="0" x2="1"><stop offset="0" stop-color="#8d9aa6"/><stop offset=".35" stop-color="#f4f7fa"/><stop offset=".6" stop-color="#b9c3cc"/><stop offset="1" stop-color="#e9eef2"/></linearGradient></defs>
+  <rect x="0" y="330" width="600" height="20" fill="var(--line)"/>
+  <rect x="${L-4}" y="0" width="8" height="${LY-24}" fill="var(--metald)"/>
+  <path d="M${L-46} ${LY}Q${L} ${LY-60} ${L+46} ${LY}Z" fill="var(--metal)" stroke="var(--metald)" stroke-width="2"/>
+  <ellipse cx="${L}" cy="${LY+6}" rx="26" ry="16" fill="${rOn?'#ff5a1f':'#8a3a2a'}"/>
+  ${rOn?`<ellipse cx="${L}" cy="${LY+6}" rx="44" ry="30" fill="#ff8a1f" opacity=".25"/>`:''}
+  ${w}${can(L-dx,0,tBl)}${can(L+dx,1,tSh)}
+  ${put(cat(TUSIA,rOn?{eyes:'happy',mouth:'smile',acc:'pearls'}:{eyes:'open',mouth:'w',acc:'pearls'}),576,330,.24)}`;
+}
+function radFrame(){
+  if(!vis('#svRad'))return;const d=+$('#rd').value,f=(30/d)**2;
+  const nb=tBl+(rOn?.06*.95*f:0)-.002*(tBl-20),ns=tSh+(rOn?.06*.15*f:0)-.002*(tSh-20);
+  if(Math.abs(nb-tBl)>.0005||Math.abs(ns-tSh)>.0005){tBl=nb;tSh=ns;rad()}
+}
+$('#radGo').addEventListener('click',()=>{rOn=!rOn;$('#radGo').textContent=rOn?'Wyłącz lampę':'Włącz lampę';rad()});
+$('#rd').addEventListener('input',rad);
+
+/* ---------- pętla animacji ---------- */
+function loop(){partFrame();heatFrame();mixFrame();curveFrame();condFrame();convFrame();radFrame();requestAnimationFrame(loop)}
+const BOOT=()=>{partStatic();heat();mix();curve();names();cond();conv();rad();requestAnimationFrame(loop)};
+
+/* ---------- Zadania ---------- */
+const mug=(x,y,c,h)=>`<path d="M${x} ${y}h44v50a8 8 0 0 1 -8 8h-28a8 8 0 0 1 -8 -8Z" fill="${c}" stroke="var(--ink)" stroke-width="2"/><path d="M${x+44} ${y+12}q16 0 16 14t-16 14" fill="none" stroke="var(--ink)" stroke-width="3"/>${h?`<path d="M${x+14} ${y-6}q-6 -10 0 -18M${x+28} ${y-6}q-6 -10 0 -18" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/>`:''}`;
+const T=[
+{id:'E1',sec:'e',title:'Woda na herbatę',type:'num',ans:420,unit:'kJ',
+ fig:`<path d="M60 40H160V104H60Z" fill="#4aa8e0" opacity=".85"/><path class="wall" d="M60 24V104H160V24"/><rect x="50" y="104" width="120" height="10" rx="3" fill="var(--metald)"/>${thermo(196,26,60,70,0,100)}<text x="110" y="70" text-anchor="middle" class="tk">2 kg</text><text class="s" x="214" y="40">20 → 70 °C</text>`,
+ q:'Ile ciepła trzeba dostarczyć, aby ogrzać 2 kg wody od 20 °C do 70 °C? Podaj wynik w kilodżulach.',
+ hint:'Najpierw policz przyrost temperatury ΔT = 70 − 20. Potem Q = m · c · ΔT, a wynik w dżulach podziel przez 1000.',
+ sol:'ΔT = 50 °C. Q = 2 kg · 4200 J/(kg·°C) · 50 °C = 420 000 J = <b>420 kJ</b>.',
+ miss:[[420000,'To wynik w dżulach. Zamień na kilodżule: 1 kJ = 1000 J.'],[588,'Ogrzewamy od 20 °C, więc ΔT = 50 °C, a nie 70 °C.'],[588000,'Ogrzewamy od 20 °C, więc ΔT = 50 °C, a nie 70 °C.']]},
+{id:'E2',sec:'e',title:'Gorące łapki Wojtusia',type:'mc',ans:1,opts:['Dywan przekazał łapkom ciepło, bo był cieplejszy','Siła tarcia wykonała pracę, która zwiększyła energię wewnętrzną łapek','Łapki dostały ciepło od słońca','Temperatura łapek nie mogła się zmienić'],
+ fig:`<rect x="10" y="96" width="220" height="18" rx="4" fill="#c44b4b"/><path d="M14 105h212" stroke="#f3c9c9" stroke-width="2" stroke-dasharray="8 6"/>${put(cat(WOJ,{eyes:'happy',mouth:'open',paw:'up',acc:'scarf'}),120,98,.34)}${arr(60,88,20,88,'ar',3)}${arr(180,88,220,88,'ar',3)}`,
+ q:'Wojtuś szybko pociera łapkami o zimny dywan. Po chwili łapki są ciepłe. Co się stało?',
+ hint:'Dywan był zimny, więc nie mógł oddać ciepła. Jest drugi sposób zmiany energii wewnętrznej.',
+ sol:'Pocierając, Wojtuś pokonuje tarcie, czyli <b>wykonuje pracę</b>. Ta praca zwiększa energię wewnętrzną łapek, więc rośnie ich temperatura. Tak samo rozgrzewamy dłonie zimą.'},
+{id:'E3',sec:'e',title:'Stopnie i kelwiny',type:'num',ans:300,unit:'K',
+ fig:`${thermo(60,16,70,27,-20,60)}<text x="84" y="60">27 °C</text><text x="150" y="60" style="font-size:28px">=</text><text x="186" y="60">? K</text>`,
+ q:'W pokoju jest 27 °C. Ile to kelwinów?',
+ hint:'T [K] = t [°C] + 273.',
+ sol:'T = 27 + 273 = <b>300 K</b>. Zmiana temperatury o 1 °C to zmiana o 1 K, a 0 K to najniższa możliwa temperatura, zero bezwzględne.',
+ miss:[[246,'Do temperatury w stopniach Celsjusza trzeba dodać 273, a nie odjąć.']]},
+{id:'E4',sec:'e',title:'Tajemniczy metal',type:'num',ans:900,unit:'J/(kg·°C)',
+ fig:`<rect x="60" y="54" width="90" height="46" rx="4" fill="#b9c3cc" stroke="var(--metald)" stroke-width="2"/><rect x="40" y="100" width="130" height="12" rx="3" fill="#e2412d"/><text x="105" y="84" text-anchor="middle" class="tk">0,5 kg</text><text x="176" y="36">9000 J</text><text class="s" x="176" y="56">ΔT = 20 °C</text>`,
+ q:'Klocek o masie 0,5 kg pobrał 9000 J ciepła i ogrzał się o 20 °C. Jakie jest ciepło właściwe tego metalu? Sprawdź w tabelce na dole strony, co to za metal.',
+ hint:'Przekształć wzór: c = Q / (m · ΔT).',
+ sol:'c = Q / (m · ΔT) = 9000 J / (0,5 kg · 20 °C) = 9000 / 10 = <b>900 J/(kg·°C)</b>. To <b>aluminium</b>.',
+ miss:[[90000,'Masę i przyrost temperatury trzeba pomnożyć i przez ten iloczyn podzielić Q.'],[225,'Podziel Q przez iloczyn m · ΔT = 0,5 · 20 = 10.']]},
+{id:'E5',sec:'e',title:'Czajnik elektryczny',type:'num',ans:168,unit:'s',
+ fig:`<path d="M70 40H150L160 104H60Z" fill="var(--metal)" stroke="var(--ink)" stroke-width="2"/><path d="M150 52q34 0 30 30" fill="none" stroke="var(--ink)" stroke-width="4"/><path d="M70 40L52 26" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><rect x="50" y="104" width="120" height="10" rx="3" fill="var(--metald)"/><text x="110" y="78" text-anchor="middle" class="tk">1 kg</text><text x="186" y="30">2000 W</text><text class="s" x="186" y="50">20 → 100 °C</text>`,
+ q:'Czajnik o mocy 2000 W zagotowuje 1 kg wody od 20 °C do 100 °C. Ile sekund to trwa, jeśli całe ciepło trafia do wody?',
+ hint:'Najpierw Q = m · c · ΔT. Moc 2000 W oznacza 2000 J w każdej sekundzie, więc t = Q / P.',
+ sol:'Q = 1 kg · 4200 J/(kg·°C) · 80 °C = 336 000 J. t = Q / P = 336 000 J / 2000 W = <b>168 s</b>, czyli 2 min 48 s. Prawdziwy czajnik grzeje dłużej, bo część ciepła ucieka.',
+ miss:[[336000,'To ciepło Q w dżulach. Podziel je jeszcze przez moc czajnika.'],[210,'Woda ma na początku 20 °C, więc ΔT = 80 °C.'],[2.8,'Podaj wynik w sekundach, nie w minutach.']]},
+{id:'E6',sec:'e',title:'Gorący piasek, chłodne morze',type:'mc',ans:2,opts:['Piasek dostaje więcej słońca niż woda','Woda jest cięższa od piasku','Woda ma dużo większe ciepło właściwe niż piasek','Piasek ma większą gęstość'],
+ fig:`<circle cx="210" cy="24" r="14" fill="var(--sun)"/><rect x="0" y="70" width="110" height="50" fill="#f0cf7a"/><rect x="110" y="70" width="130" height="50" fill="#4aa8e0"/><text class="tk" x="55" y="100" text-anchor="middle">45 °C</text><text class="tw" x="175" y="100" text-anchor="middle">22 °C</text>${put(dog({eyes:'open',mouth:'open',tilt:-8}),60,70,.16)}`,
+ q:'W słoneczny dzień piasek na plaży parzy w łapy, a woda w morzu jest chłodna, choć słońce grzeje je tak samo. Dlaczego?',
+ hint:'Przypomnij sobie słupki w doświadczeniu „Ogrzewanie”: to samo ciepło, ta sama masa, różne substancje.',
+ sol:'Woda ma bardzo duże ciepło właściwe (4200 J/(kg·°C), piasek około 800). Żeby ogrzać ją o 1 °C, trzeba dużo więcej ciepła. Dlatego <b>woda nagrzewa się wolniej</b>, ale też wolniej stygnie.'},
+{id:'E7',sec:'e',title:'Kąpiel dla Niui',type:'num',ans:30,unit:'°C',
+ fig:`<path d="M30 60H210L196 108H44Z" fill="${tcol(30)}" opacity=".9" stroke="var(--ink)" stroke-width="2"/><text x="20" y="38">2 kg, 10 °C</text><text x="120" y="38" text-anchor="middle">+</text><text x="220" y="38" text-anchor="end">1 kg, 70 °C</text><text class="tk" x="120" y="92" text-anchor="middle">? °C</text>`,
+ q:'Do miski wlano 2 kg wody o temperaturze 10 °C i 1 kg wody o temperaturze 70 °C. Jaka będzie temperatura wody po wymieszaniu? Pomijamy straty ciepła.',
+ hint:'Ciepło oddane przez gorącą wodę = ciepło pobrane przez zimną. Gdy obie to woda, t = (m₁·t₁ + m₂·t₂) / (m₁ + m₂).',
+ sol:'Bilans cieplny: 1 · (70 − t) = 2 · (t − 10), stąd 70 − t = 2t − 20, czyli 3t = 90 i t = <b>30 °C</b>. Sprawdź w doświadczeniu „Mieszanie wody”.',
+ miss:[[40,'To byłaby średnia, gdyby obu wód było tyle samo. Zimnej wody jest dwa razy więcej.']]},
+{id:'S1',sec:'s',title:'Topnienie lodu',type:'num',ans:668,unit:'kJ',
+ fig:`${[0,1,2,3].map(i=>`<rect x="${40+i*42}" y="56" width="34" height="34" rx="5" fill="#d3efff" stroke="#7fb6d6" stroke-width="2"/>`).join('')}<text x="120" y="40" text-anchor="middle">2 kg lodu, 0 °C</text><text class="s" x="120" y="112" text-anchor="middle">c<tspan dy="3" font-size="9">t</tspan><tspan dy="-3"> = 334 000 J/kg</tspan></text>`,
+ q:'Ile ciepła trzeba dostarczyć, aby stopić 2 kg lodu o temperaturze 0 °C? Podaj wynik w kilodżulach.',
+ hint:'Lód ma już temperaturę topnienia, więc liczymy tylko Q = m · c<sub>t</sub>.',
+ sol:'Q = m · c<sub>t</sub> = 2 kg · 334 000 J/kg = 668 000 J = <b>668 kJ</b>. Temperatura przez cały czas topnienia wynosi 0 °C.',
+ miss:[[668000,'To wynik w dżulach. Zamień na kilodżule.'],[334,'To ciepło dla 1 kg. Mamy 2 kg lodu.']]},
+{id:'S2',sec:'s',title:'Zagadka wykresu',type:'mc',ans:3,opts:['Termometr się zepsuł','Palnik na chwilę zgasł','Lód przestał pobierać ciepło','Ciepło idzie na rozrywanie wiązań między cząsteczkami'],
+ fig:`<path d="M30 100L70 70H170L210 30" fill="none" stroke="var(--hot)" stroke-width="4" stroke-linejoin="round"/><path d="M30 14V104H220" fill="none" stroke="var(--ink)" stroke-width="2"/><text class="s" x="120" y="62" text-anchor="middle">0 °C</text><text class="s" x="34" y="14">t</text><text class="s" x="210" y="116">czas</text>`,
+ q:'Tusia ogrzewa lód na kuchence. Przez kilka minut termometr pokazuje 0 °C, choć palnik cały czas działa. Dlaczego temperatura nie rośnie?',
+ hint:'Co dzieje się z lodem w tym czasie? Zobacz doświadczenie „Od lodu do pary”.',
+ sol:'Trwa <b>topnienie</b>. Dostarczana energia rozrywa uporządkowane wiązania kryształu lodu, a nie przyspiesza cząsteczek, więc temperatura stoi. Wzrośnie dopiero, gdy cały lód się stopi.'},
+{id:'S3',sec:'s',title:'Szron na szybie',type:'mc',ans:2,opts:['Krzepnięcie','Skraplanie','Resublimacja','Sublimacja'],
+ fig:`<rect x="60" y="10" width="120" height="100" rx="4" fill="#bfe4f7" stroke="var(--ink)" stroke-width="3"/>${[[84,34],[130,40],[100,74],[150,86],[76,94]].map(([x,y])=>`<path d="M${x-10} ${y}h20M${x} ${y-10}v20M${x-7} ${y-7}l14 14M${x+7} ${y-7}l-14 14" stroke="#fff" stroke-width="2.5"/>`).join('')}<text class="s" x="190" y="30">−10 °C</text>`,
+ q:'W mroźny poranek na szybie pojawił się szron. Para wodna z powietrza zamieniła się od razu w lód, bez etapu wody. Jak nazywa się ta przemiana?',
+ hint:'Gaz przechodzi od razu w ciało stałe. Sprawdź w zakładce „Nazwy przemian”.',
+ sol:'Przejście gazu bezpośrednio w ciało stałe to <b>resublimacja</b>. Odwrotna przemiana, z ciała stałego w gaz, to sublimacja.'},
+{id:'S4',sec:'s',title:'Gotowanie bez pokrywki',type:'num',ans:1130,unit:'kJ',
+ fig:`<path d="M60 56H180V104H60Z" fill="#4aa8e0" opacity=".85"/><path class="wall" d="M60 30V104H180V30"/>${[0,1,2].map(i=>`<path d="M${90+i*30} 46q-8 -12 0 -24q8 -10 0 -20" fill="none" stroke="var(--soft)" stroke-width="3"/>`).join('')}<text class="tw" x="120" y="88" text-anchor="middle">0,5 kg · 100 °C</text>`,
+ q:'Ile ciepła potrzeba, aby całkowicie odparować 0,5 kg wody, która już ma temperaturę wrzenia? Podaj w kilodżulach.',
+ hint:'Q = m · c<sub>p</sub>, gdzie c<sub>p</sub> = 2 260 000 J/kg.',
+ sol:'Q = 0,5 kg · 2 260 000 J/kg = 1 130 000 J = <b>1130 kJ</b>. To ponad pięć razy więcej, niż trzeba na ogrzanie tej wody od 0 °C do 100 °C.',
+ miss:[[1130000,'To wynik w dżulach. Zamień na kilodżule.'],[2260,'To ciepło dla 1 kg. Mamy 0,5 kg.']]},
+{id:'S5',sec:'s',title:'Lód z zamrażarki',type:'num',ans:355,unit:'kJ',
+ fig:`<rect x="20" y="40" width="44" height="44" rx="6" fill="#d3efff" stroke="#7fb6d6" stroke-width="2"/><text class="s" x="42" y="104" text-anchor="middle">−10 °C</text>${arr(74,62,112,62,'ag',2)}<text class="s" x="92" y="54" text-anchor="middle">1</text><rect x="122" y="40" width="44" height="44" rx="6" fill="#d3efff" stroke="#7fb6d6" stroke-width="2"/><text class="s" x="144" y="104" text-anchor="middle">0 °C</text>${arr(174,62,198,62,'ag',2)}<text class="s" x="186" y="54" text-anchor="middle">2</text><rect x="204" y="56" width="30" height="28" fill="#4aa8e0"/><text class="s" x="219" y="104" text-anchor="middle">0 °C</text>`,
+ q:'Ile ciepła potrzeba, aby 1 kg lodu o temperaturze −10 °C zamienić w wodę o temperaturze 0 °C? Podaj w kilodżulach.',
+ hint:'Dwa etapy: 1) ogrzanie lodu do 0 °C: Q₁ = m · c<sub>lodu</sub> · ΔT, 2) topnienie: Q₂ = m · c<sub>t</sub>. Dodaj je.',
+ sol:'Q₁ = 1 · 2100 · 10 = 21 000 J. Q₂ = 1 · 334 000 = 334 000 J. Razem Q = 355 000 J = <b>355 kJ</b>.',
+ miss:[[334,'To tylko topnienie. Najpierw trzeba jeszcze ogrzać lód od −10 °C do 0 °C.'],[21,'To tylko ogrzanie lodu. Dodaj jeszcze ciepło topnienia.'],[355000,'To wynik w dżulach. Zamień na kilodżule.']]},
+{id:'S6',sec:'s',title:'Zimno po kąpieli',type:'mc',ans:0,opts:['Woda paruje i pobiera przy tym ciepło od skóry','Woda skrapla się na skórze','Woda oddaje skórze ciepło','Powietrze nad basenem jest zawsze zimne'],
+ fig:`<rect x="0" y="80" width="240" height="40" fill="#4aa8e0"/>${put(cat(WOJ,{eyes:'scared',mouth:'o',brows:'worried',acc:'scarf'}),120,80,.3)}${[-1,1].map(s=>`<path d="M${120+s*34} 30q-6 -8 0 -16" fill="none" stroke="var(--soft)" stroke-width="3"/>`).join('')}`,
+ q:'Wojtuś wpadł do basenu. Po wyjściu z wody trzęsie się z zimna, choć jest ciepło. Dlaczego mokre futro tak chłodzi?',
+ hint:'Która przemiana zachodzi z wodą na mokrym futrze? Czy ta przemiana pobiera, czy oddaje ciepło?',
+ sol:'Woda z futra <b>paruje</b>. Parowanie wymaga ciepła, a pobiera je od najbliższego ciała, czyli od Wojtusia. Dlatego warto się szybko wytrzeć.'},
+{id:'H1',sec:'h',title:'Łyżeczki w herbacie',type:'mc',ans:2,opts:['Metalowa, bo jest cięższa','Drewniana, bo jest grubsza','Metalowa, bo metal dobrze przewodzi ciepło','Obie tak samo'],
+ fig:`${mug(90,46,'#e2412d',1)}<path d="M104 52L86 8" stroke="var(--metald)" stroke-width="5" stroke-linecap="round"/><path d="M122 52L134 6" stroke="#c79a64" stroke-width="7" stroke-linecap="round"/>`,
+ q:'W kubku z gorącą herbatą są dwie łyżeczki: metalowa i drewniana. Która szybciej zrobi się gorąca przy uchwycie?',
+ hint:'Zobacz doświadczenie „Przewodnictwo”. Które pręty najszybciej gubiły pinezki?',
+ sol:'<b>Metalowa</b>. Metale są dobrymi przewodnikami ciepła, a drewno jest izolatorem. Dlatego garnki mają drewniane albo plastikowe uchwyty.'},
+{id:'H2',sec:'h',title:'Gdzie grzejnik?',type:'mc',ans:0,opts:['Nisko, przy podłodze','Pod sufitem','Na środku ściany, na wysokości oczu','Wszędzie zagrzeje tak samo'],
+ fig:`<rect x="30" y="10" width="180" height="104" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="50" y="84" width="60" height="26" fill="var(--metal)" stroke="var(--metald)" stroke-width="2"/><path d="M60 84V110M72 84V110M84 84V110M96 84V110" stroke="var(--metald)" stroke-width="2"/><path d="M80 78C80 30 180 20 180 60S120 110 116 96" fill="none" stroke="var(--hot)" stroke-width="3" stroke-dasharray="5 5"/>`,
+ q:'Gdzie najlepiej zamontować grzejnik, żeby ogrzał cały pokój?',
+ hint:'Ciepłe powietrze jest rzadsze. W którą stronę się porusza?',
+ sol:'<b>Nisko, przy podłodze</b>. Ciepłe powietrze unosi się do góry, a chłodne opada i wraca do grzejnika. Powstaje krążenie powietrza, czyli <b>konwekcja</b>, które ogrzewa cały pokój.'},
+{id:'H3',sec:'h',title:'Ciepło ze Słońca',type:'mc',ans:2,opts:['Przez przewodnictwo','Przez konwekcję','Przez promieniowanie','Słońce nie grzeje Ziemi'],
+ fig:`<circle cx="36" cy="60" r="28" fill="var(--sun)"/><circle cx="206" cy="60" r="18" fill="#4aa8e0"/><path d="M194 52q6 -6 12 0t10 4" fill="none" stroke="#3aa45a" stroke-width="4"/>${[0,1,2].map(i=>`<path class="wave" d="M72 ${46+i*14}H180" stroke="#ff7a1a" stroke-width="2.5"/>`).join('')}<text class="s" x="126" y="110" text-anchor="middle">próżnia</text>`,
+ q:'Między Słońcem a Ziemią jest prawie pusta przestrzeń. Jak ciepło ze Słońca dociera do Ziemi?',
+ hint:'Przewodnictwo i konwekcja potrzebują cząsteczek. Którego sposobu nie dotyczy to ograniczenie?',
+ sol:'Przez <b>promieniowanie</b>. Tylko ono nie potrzebuje żadnej substancji i przenosi energię nawet przez próżnię.'},
+{id:'H4',sec:'h',title:'Niua na śniegu',type:'mc',ans:1,opts:['Futro samo wytwarza ciepło','Gęste futro zatrzymuje powietrze, które jest słabym przewodnikiem ciepła','Śnieg jest ciepły','Futro odbija zimno'],
+ fig:`<rect x="0" y="92" width="240" height="28" fill="#f4f8fb"/>${[[20,20],[70,40],[200,24],[160,50],[110,14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#cfe7f4"/>`).join('')}${put(dog({eyes:'happy',tilt:-6}),120,100,.24)}`,
+ q:'Niua uwielbia leżeć na śniegu i wcale nie marznie. Dlaczego gęste futro tak dobrze chroni przed zimnem?',
+ hint:'Między włoskami futra jest mnóstwo małych przestrzeni. Co w nich jest?',
+ sol:'Między włosami futra uwięzione jest <b>powietrze</b>, a ono bardzo słabo przewodzi ciepło. Futro jest więc <b>izolatorem</b>: ciepło z ciała Niui ucieka bardzo powoli. Tak samo działa kurtka puchowa.'},
+{id:'H5',sec:'h',title:'Termos',type:'mc',ans:3,opts:['Tylko promieniowanie','Tylko konwekcję','Promieniowanie i konwekcję','Przewodnictwo i konwekcję'],
+ fig:`<rect x="84" y="14" width="72" height="100" rx="14" fill="var(--metal)" stroke="var(--ink)" stroke-width="2"/><rect x="94" y="28" width="52" height="78" rx="9" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 4"/><rect x="100" y="34" width="40" height="66" rx="6" fill="#e2412d" opacity=".8"/><rect x="96" y="4" width="48" height="14" rx="4" fill="var(--metald)"/><text class="s" x="164" y="70">próżnia</text>`,
+ q:'Termos ma podwójne szklane ścianki, a między nimi jest próżnia. Które sposoby przekazywania ciepła ta próżnia blokuje?',
+ hint:'Które dwa sposoby potrzebują cząsteczek, żeby działać?',
+ sol:'W próżni nie ma cząsteczek, więc nie ma <b>przewodnictwa</b> ani <b>konwekcji</b>. Promieniowanie przez próżnię przechodzi, dlatego ścianki termosu są dodatkowo posrebrzane: lustro odbija promieniowanie z powrotem do środka.'},
+{id:'H6',sec:'h',title:'Bryza nad morzem',type:'mc',ans:0,opts:['Od morza w stronę lądu','Od lądu w stronę morza','Pionowo w dół','W dzień nie ma wiatru'],
+ fig:`<circle cx="120" cy="16" r="11" fill="var(--sun)"/><rect x="0" y="84" width="120" height="36" fill="#f0cf7a"/><rect x="120" y="84" width="120" height="36" fill="#4aa8e0"/><text class="s" x="60" y="108" text-anchor="middle">ląd</text><text class="tw s" x="180" y="108" text-anchor="middle">morze</text><text x="120" y="60" text-anchor="middle" style="font-size:26px">?</text>`,
+ q:'W słoneczny dzień ląd nagrzewa się szybciej niż morze. Nad lądem ciepłe powietrze się unosi. Skąd przy ziemi wieje wtedy wiatr?',
+ hint:'Na miejsce unoszącego się ciepłego powietrza musi napłynąć inne. Skąd przyjdzie chłodne powietrze?',
+ sol:'Ciepłe powietrze nad lądem unosi się, a na jego miejsce napływa chłodniejsze powietrze <b>znad morza</b>. To bryza morska: przykład konwekcji w przyrodzie. W nocy kierunek się odwraca.'}
+];
+
+/* ---------- Zakładki (w obrębie sekcji) ---------- */
+document.querySelectorAll('.tabs').forEach(g=>g.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  g.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));
+  g.closest('section').querySelectorAll('.sim[data-p]').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);
+  TABCB&&TABCB(b.dataset.t);
+})));
+
+/* ---------- Zadania ---------- */
+let st={tasks:{}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const S=id=>st.tasks[id]||(st.tasks[id]={wrong:0,hint:false,done:false,stars:0,bad:[],fb:'',fbc:'',sol:false});
+const starStr=s=>s.done?'★'.repeat(s.stars)+`<s>${'★'.repeat(3-s.stars)}</s>`:'<s>★★★</s>';
+function card(t){const s=S(t.id);return `<article class="task${s.done?' done':''}" id="t-${t.id}" data-id="${t.id}">
+<header><span class="tag">${t.id}</span><h3>${t.title}</h3><span class="stars" aria-label="Gwiazdki: ${s.stars}">${starStr(s)}</span></header>
+<svg class="mini" viewBox="0 0 240 120" aria-hidden="true">${t.fig}</svg>
+<p class="q">${t.q}</p>
+${t.type==='num'?`<div class="ans"><label class="sr" for="in-${t.id}">Odpowiedź do ${t.id}</label><input id="in-${t.id}" inputmode="decimal" autocomplete="off" placeholder="?" ${s.done?`disabled value="${fmt(t.ans,3)}"`:''}><span class="unit">${t.unit}</span></div>`
+:`<div class="opts">${t.opts.map((o,i)=>`<button class="opt${s.bad.includes(i)?' bad':''}${s.done&&i===t.ans?' good':''}" data-i="${i}" ${s.done||s.bad.includes(i)?'disabled':''}>${o}</button>`).join('')}</div>`}
+${s.done?'':`<div class="acts">${t.type==='num'?'<button class="btn go">Sprawdź</button>':''}<button class="btn ghost hint" ${s.hint?'disabled':''}>Podpowiedź</button>${s.wrong>=2?'<button class="btn ghost show">Pokaż rozwiązanie</button>':''}</div>`}
+<p class="fb ${s.fbc}" aria-live="polite">${s.fbc==="ok"?MS.ok:s.fbc==="no"&&s.fb!=="Wpisz liczbę."?MS.no:""}<span>${s.fb}</span></p>
+${s.hint&&!s.done?`<div class="hintbox">${MS.hint}<div><b>Niua przynosi podpowiedź</b>${t.hint}</div></div>`:''}
+${s.done?`<div class="sol"><b>Rozwiązanie</b>${t.sol}</div>`:''}
+</article>`}
+const render=()=>{document.querySelectorAll('.tasks[data-sec]').forEach(b=>b.innerHTML=T.filter(t=>t.sec===b.dataset.sec).map(card).join(''));score()};
+const re=id=>{const t=T.find(x=>x.id===id),el=$('#t-'+id);el.outerHTML=card(t);score()};
+function score(){const tot=T.reduce((a,t)=>a+S(t.id).stars,0);$('#sc').textContent=`★ ${tot} / ${T.length*3}`;$('#scb').style.width=(tot/(T.length*3)*100)+'%'}
+const PRAISE=['Brawo! Jestem z ciebie dumna.','Wspaniale, kochanie!','Dokładnie tak!','Świetna robota!'];
+function win(t,s){s.done=true;s.stars=Math.max(1,3-s.wrong-(s.hint?1:0));s.fb=PRAISE[Math.floor(Math.random()*PRAISE.length)]+' +'+s.stars+' ★';s.fbc='ok'}
+function lose(t,s,msg){s.wrong++;s.fbc='no';s.fb=msg||(s.wrong===1?'Ups! Coś popsułem. Spróbuj jeszcze raz.':'Znowu ups! Weź podpowiedź od Niui albo zobacz rozwiązanie.')}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('.task');if(!el)return;const id=el.dataset.id,t=T.find(x=>x.id===id),s=S(id);
+  if(e.target.closest('.hint')){s.hint=true;re(id);save();return}
+  if(e.target.closest('.show')){s.done=true;s.stars=0;s.fb='Przeanalizuj rozwiązanie i spróbuj podobnego zadania.';s.fbc='';re(id);save();return}
+  const o=e.target.closest('.opt');
+  if(o&&!s.done){const i=+o.dataset.i;if(i===t.ans)win(t,s);else{s.bad.push(i);lose(t,s)}re(id);save();const n=$('#t-'+id+' .opt:not(:disabled)')||$('#t-'+id+' .fb');n&&n.focus&&n.focus({preventScroll:true});return}
+  if(e.target.closest('.go'))check(id);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.ans input')){check(e.target.closest('.task').dataset.id)}});
+function check(id){
+  const t=T.find(x=>x.id===id),s=S(id),inp=$('#in-'+id),raw=inp.value.trim().replace(/\s/g,'').replace(',','.');
+  const v=parseFloat(raw);
+  if(raw===''||isNaN(v)){s.fb='Wpisz liczbę.';s.fbc='no';re(id);return}
+  if(Math.abs(v-t.ans)<=Math.abs(t.ans)*.02)win(t,s);
+  else{const m=(t.miss||[]).find(([x])=>Math.abs(v-x)<=Math.abs(x)*.02);lose(t,s,m&&m[1])}
+  re(id);save();
+  if(!s.done){const n=$('#in-'+id);n.value=inp.value;n.focus({preventScroll:true})}
+}
+$('#reset').addEventListener('click',()=>{st={tasks:{}};save();render();location.hash=FIRST});
+window.claude?.hot?.snapshot?.(()=>st);
+const boot=d=>{
+  if(d&&d.tasks)st=d;else{try{const x=JSON.parse(localStorage.getItem(K)||'null');if(x&&x.tasks)st=x}catch(e){}}
+  render();BOOT();
+};
+window.parent!==window?boot(null):window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
+
+}
+</script>
+<style>.dz-next{display:flex;flex-wrap:wrap;gap:10px;width:100%;padding-top:14px;border-top:1px solid rgba(255,255,255,.25)}.dz-next .btn{background:#fff;color:#0c2a43}.dz-next .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}</style>
+<script>
+{
+const ME='cieplo',NX=["materia", "Właściwości materii"];
+if(window.parent!==window){
+  const up=m=>{try{parent.postMessage(Object.assign({fizyka:1},m),'*')}catch(e){}};
+  const bar=document.querySelector('.bar'),pad=()=>{bar&&(document.documentElement.style.scrollPaddingTop=bar.offsetHeight+8+'px')};
+  pad();addEventListener('resize',pad);
+  const b=document.querySelector('.bar .brand');
+  if(b){b.textContent='‹ Spis działów';b.setAttribute('href','#spis');b.addEventListener('click',e=>{e.preventDefault();up({go:'spis'})})}
+  const f=document.querySelector('footer .wrap');
+  if(f){const n=document.createElement('nav');n.className='dz-next';n.setAttribute('aria-label','Inne działy');
+    n.innerHTML='<button class="btn ghost" data-go="spis">‹ Spis działów</button>'+(NX?'<button class="btn" data-go="'+NX[0]+'">Następny dział: '+NX[1]+' ›</button>':'');
+    n.addEventListener('click',e=>{const t=e.target.closest('[data-go]');t&&up({go:t.dataset.go})});f.appendChild(n)}
+  const sc=document.getElementById('sc');
+  if(sc){const s=()=>up({score:ME,t:sc.textContent});new MutationObserver(s).observe(sc,{childList:true,characterData:true,subtree:true});s()}
+  addEventListener('message',e=>{
+    if(e.source!==parent||!e.data||!e.data.fizyka)return;const d=e.data,r=document.documentElement;
+    if('theme' in d){d.theme?r.setAttribute('data-theme',d.theme):r.removeAttribute('data-theme')}
+    if(d.sec){const el=document.getElementById(d.sec);pad();el&&el.scrollIntoView()}
+  });
+}
+}
+</script>
+</body>
+</html>

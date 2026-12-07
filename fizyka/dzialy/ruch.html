@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruch i siły</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 13-year-olds: bright, playful, clear working parts
+   IDEA a school water lab: tanks, pistons, dynamometers you can poke
+   PICTURE each section opens with a large live experiment (press, Pascal sphere, depth gauge, buoyancy tank)
+   COLOUR white ground, water blue fields, deep sea header, sun yellow for buoyancy, red for applied forces
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT laptop: experiment left, controls and live numbers right, tasks grid below; phone: title, experiment, controls, tasks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071827);--ink:light-dark(#0c2a43,#e4f1fb);--soft:light-dark(#4b6479,#a3bccf);--deep:light-dark(#0a5a8c,#0b3350);--card:light-dark(#eaf5fc,#0f2639);--line:light-dark(#c4def0,#24465f);--water:light-dark(#58b6ea,#2f8fcf);--waterd:light-dark(#1f7fc0,#4fb0ef);--sun:#ffbf1f;--red:light-dark(#e2412d,#ff6a55);--ok:light-dark(#168652,#46d08f);--metal:light-dark(#8696a4,#9fb0bd);--metald:light-dark(#4d5b67,#c9d5de)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,46px)}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:22px}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.bar{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px max(5vw,16px)}
+.bar a{color:#fff;text-decoration:none;font-weight:800}
+.brand{font-family:"Baloo 2",sans-serif;font-size:22px}
+.links{display:flex;gap:16px;flex-wrap:wrap}
+.links a{opacity:.85}
+.links a:hover{opacity:1;text-decoration:underline}
+.score{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}
+.meter{width:110px;height:10px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--sun);transition:width .4s}
+.hero{background:var(--deep);color:#fff;padding-top:4px;padding-bottom:clamp(20px,3vw,36px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero p{margin:12px 0 0;font-size:17px;max-width:62ch;opacity:.95}
+.cast b{color:var(--sun)}
+.crew{background:linear-gradient(#bfe4f7,#e9f6fd 72%,#cfe7f4 72%);border-radius:22px;overflow:hidden}
+.crew svg{display:block;width:100%;height:auto;max-height:300px}
+.mascot{display:inline-block;width:54px;height:60px;flex:none;vertical-align:middle}
+.fb{display:flex;align-items:center;gap:8px}
+.hintbox{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center}
+.hintbox .mascot{width:64px;height:64px}
+.head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px 32px;align-items:start;margin-bottom:18px}
+.law{margin:0;font-size:19px}
+.law b{color:var(--waterd)}
+.alt .law b{color:light-dark(#b07800,var(--sun))}
+.chips{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:800;white-space:nowrap}
+.alt .chips li{background:var(--bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tab{font:inherit;font-weight:800;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--waterd);border-color:var(--waterd);color:#fff}
+.tab:focus-visible,.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.sim{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;background:var(--card);border-radius:24px;padding:16px}
+.alt .sim{background:var(--bg)}
+.sim[hidden]{display:none}
+.stage{background:var(--bg);border-radius:16px;border:1px solid var(--line);overflow:hidden;align-self:start}
+.alt .stage{background:var(--card)}
+.stage svg{display:block;width:100%;height:auto}
+.ctl{display:flex;flex-direction:column;gap:12px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-weight:800}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--waterd)}
+input[type=range]{width:100%;height:32px;accent-color:var(--waterd);margin:0}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.read{background:var(--bg);border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
+.alt .read{background:var(--card)}
+.read .big{font-family:"Baloo 2",sans-serif;font-size:clamp(28px,3.4vw,38px);line-height:1.1;font-weight:800;white-space:nowrap}
+.read p{margin:4px 0 0;font-size:15px;color:var(--soft)}
+.read p b{color:var(--ink)}
+.rows{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:16px}
+.rows dt{color:var(--soft)}
+.rows dd{margin:0;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:15px;margin:0;padding:10px 14px;border-radius:14px;background:light-dark(#fff4cf,#3a3010);color:var(--ink)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:800;min-height:44px;padding:8px 18px;border-radius:14px;border:0;background:var(--waterd);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--waterd);border:2px solid var(--line)}
+.btn.on{background:var(--sun);color:#0c2a43}
+.btn:disabled{opacity:.45;cursor:default}
+.th{margin:36px 0 6px;font-size:30px}
+.sub{margin:0 0 16px;color:var(--soft)}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.task{background:var(--card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;border:2px solid transparent}
+.alt .task{background:var(--bg);border-color:var(--line)}
+.task.done{border-color:var(--ok)}
+.task header{display:flex;align-items:center;gap:10px}
+.tag{background:var(--deep);color:#fff;font-weight:800;border-radius:10px;padding:2px 9px;font-size:15px}
+.task h3{flex:1;font-size:20px}
+.stars{color:var(--sun);font-size:20px;letter-spacing:2px;white-space:nowrap}
+.stars s{color:var(--line);text-decoration:none}
+.mini{width:100%;height:auto;max-height:170px;background:var(--bg);border-radius:12px}
+.alt .mini{background:var(--card)}
+.q{margin:0}
+.ans{display:flex;align-items:center;gap:8px}
+.ans input{font:inherit;font-size:18px;font-weight:800;width:9em;min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.unit{font-weight:800;white-space:nowrap}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--waterd)}
+.opt.bad{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg));font-weight:800}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.fb{margin:0;font-weight:800;min-height:1.5em}
+.fb.ok{color:var(--ok)}
+.fb.no{color:var(--red)}
+.hintbox,.sol{border-radius:12px;padding:10px 14px;font-size:16px}
+.hintbox{background:light-dark(#fff4cf,#3a3010)}
+.sol{background:color-mix(in srgb,var(--ok) 12%,var(--bg));border-left:4px solid var(--ok)}
+.sol b:first-child,.hintbox b:first-child{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.alt{background:var(--card)}
+footer{background:var(--deep);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+footer p{margin:0;max-width:70ch;font-size:15px;opacity:.9}
+svg text{font-family:Nunito,sans-serif;font-weight:800;fill:var(--ink);font-size:15px}
+svg text.s{font-size:12px}
+svg text.tw{fill:#fff}
+svg text.tk{fill:#0c2a43}
+.w{fill:var(--water)}
+.ws{stroke:var(--ink);stroke-width:3}
+.wall{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pi{fill:var(--metal);stroke:var(--metald);stroke-width:1.5}
+.hole{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.ar line{stroke:var(--red)}.ar path{fill:var(--red)}
+.ay line{stroke:var(--sun)}.ay path{fill:var(--sun)}
+.ag line{stroke:var(--soft)}.ag path{fill:var(--soft)}
+.ab line{stroke:#fff}.ab path{fill:#fff}
+.jet{stroke:var(--waterd);stroke-linecap:round;stroke-dasharray:3 9;animation:flow .5s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+@media (prefers-reduced-motion:reduce){.jet{animation:none}.meter i{transition:none}}
+@media(max-width:820px){.sim{grid-template-columns:minmax(0,1fr)}.head,.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.sim{padding:10px;border-radius:18px}.score{margin-left:0}.links{gap:12px;font-size:15px}.th{font-size:26px}}
+
+:root{--cw:light-dark(#d8362a,#ff6a55);--cn:light-dark(#14894f,#46d08f)}
+.av line{stroke:var(--waterd)}.av path{fill:var(--waterd)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;font-weight:800;margin:0}
+.legend i{display:inline-block;width:18px;height:5px;border-radius:3px;vertical-align:middle;margin-right:6px}
+.acts2{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Nawigacja">
+  <a class="brand" href="#top">Świat fizyki</a>
+  <div class="links"><a href="#ruch">Ruch jednostajny</a><a href="#przysp">Ruch przyspieszony</a><a href="#sily">Siły</a><a href="#dynamika">Zasady dynamiki</a></div>
+  <div class="score" title="Zdobyte gwiazdki"><span id="sc">★ 0</span><div class="meter"><i id="scb"></i></div></div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div><h1>Ruch i siły: tor przeszkód klasy 7</h1>
+    <p>Kto pierwszy dobiegnie do mety, Wojtuś czy Niua? Czemu w hamującym autobusie lecimy do przodu? Najpierw pobaw się doświadczeniami, potem rozwiąż 25 zadań. Za każde zdobędziesz do 3 gwiazdek: najwięcej za dobrą odpowiedź od razu i bez podpowiedzi.</p>
+    <p class="cast">Na torze przeszkód: <b>Wojtuś</b>, który wszędzie musi być pierwszy, jego mama <b>Tusia</b>, która pilnuje porządku, i <b>Niua</b>, która chętnie pociągnie, popchnie i pobiegnie.</p></div>
+    <div class="crew" id="crew"></div>
+  </div>
+</header>
+
+<!-- ============ RUCH JEDNOSTAJNY ============ -->
+<section class="band" id="ruch" style="padding-top:clamp(20px,3vw,36px)">
+ <div class="wrap">
+  <div class="head">
+    <div><h2>Ruch i prędkość</h2></div>
+    <div>
+      <p class="law">W ruchu jednostajnym prostoliniowym ciało w <b>jednakowych odstępach czasu przebywa jednakowe drogi</b>. Jego prędkość jest stała.</p>
+      <ul class="chips"><li>v = s / t</li><li>s = v · t</li><li>1 m/s = 3,6 km/h</li><li>v<sub>śr</sub> = s<sub>całk</sub> / t<sub>całk</sub></li></ul>
+    </div>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Doświadczenia z ruchem">
+    <button class="tab" role="tab" data-t="race" aria-selected="true">Wyścig na 100 m</button>
+    <button class="tab" role="tab" data-t="units" aria-selected="false">km/h czy m/s?</button>
+  </div>
+
+  <div class="sim" data-p="race">
+    <div class="stage"><svg id="svRace" viewBox="0 0 600 410" role="img" aria-label="Wyścig Wojtusia i Niui z wykresem"></svg></div>
+    <div class="ctl">
+      <div><label for="vW">Prędkość Wojtusia <output id="ovW"></output></label><input type="range" id="vW" min="2" max="10" step="0.5" value="5"></div>
+      <div><label for="s0">Fory dla Wojtusia <output id="os0"></output></label><input type="range" id="s0" min="0" max="50" step="5" value="20"></div>
+      <div><label for="vN">Prędkość Niui <output id="ovN"></output></label><input type="range" id="vN" min="2" max="10" step="0.5" value="7"></div>
+      <div class="seg" role="group" aria-label="Wykres"><button class="btn on" id="gS">Wykres s(t)</button><button class="btn ghost" id="gV">Wykres v(t)</button></div>
+      <button class="btn" id="raceGo">Start!</button>
+      <div class="read"><dl class="rows" id="rR"></dl><p id="rRs"></p></div>
+    </div>
+  </div>
+
+  <div class="sim" data-p="units" hidden>
+    <div class="stage"><svg id="svUnits" viewBox="0 0 600 284" role="img" aria-label="Linijka prędkości: kilometry na godzinę i metry na sekundę"></svg></div>
+    <div class="ctl">
+      <div><label for="kmh">Prędkość <output id="okmh"></output></label><input type="range" id="kmh" min="0" max="120" step="1" value="36"></div>
+      <div class="read"><div class="big" id="rU"></div><p id="rUs"></p></div>
+      <p class="note">1 km = 1000 m, a 1 h = 3600 s. Dlatego 1 m/s = 3600 m na godzinę = 3,6 km/h. Z km/h na m/s: <b>dziel przez 3,6</b>. Z m/s na km/h: <b>mnóż przez 3,6</b>.</p>
+    </div>
+  </div>
+
+  <h3 class="th">Zadania: ruch i prędkość</h3>
+  <p class="sub">Liczby dziesiętne możesz wpisywać z przecinkiem.</p>
+  <div class="tasks" id="tR"></div>
+ </div>
+</section>
+
+<!-- ============ RUCH PRZYSPIESZONY ============ -->
+<section class="band alt" id="przysp">
+ <div class="wrap">
+  <div class="head">
+    <div><h2>Ruch przyspieszony i opóźniony</h2></div>
+    <div>
+      <p class="law">W ruchu jednostajnie przyspieszonym prędkość <b>rośnie o tyle samo w każdej sekundzie</b>. Ta zmiana prędkości na sekundę to przyspieszenie. Gdy prędkość maleje, ruch jest opóźniony.</p>
+      <ul class="chips"><li>a = Δv / Δt</li><li>v = v₀ + a · t</li><li>s = a · t² / 2 (gdy v₀ = 0)</li><li>[a] = m/s²</li></ul>
+    </div>
+  </div>
+  <div class="sim">
+    <div class="stage"><svg id="svAcc" viewBox="0 0 600 410" role="img" aria-label="Autko Wojtusia z zaznaczonymi położeniami co sekundę i wykresem"></svg></div>
+    <div class="ctl">
+      <div><label for="v0">Prędkość początkowa v₀ <output id="ov0"></output></label><input type="range" id="v0" min="0" max="12" step="1" value="0"></div>
+      <div><label for="aa">Przyspieszenie a <output id="oaa"></output></label><input type="range" id="aa" min="-3" max="3" step="0.5" value="2"></div>
+      <div class="seg" role="group" aria-label="Wykres"><button class="btn on" id="aV">Wykres v(t)</button><button class="btn ghost" id="aS">Wykres s(t)</button></div>
+      <button class="btn" id="accGo">Jedziemy!</button>
+      <div class="read"><dl class="rows" id="rA"></dl><p id="rAs"></p></div>
+    </div>
+  </div>
+  <h3 class="th">Zadania: ruch zmienny</h3>
+  <p class="sub">Przyspieszenie podajemy w m/s², czyli o ile m/s zmienia się prędkość w każdej sekundzie.</p>
+  <div class="tasks" id="tP"></div>
+ </div>
+</section>
+
+<!-- ============ SIŁY ============ -->
+<section class="band" id="sily">
+ <div class="wrap">
+  <div class="head">
+    <div><h2>Siły i siła wypadkowa</h2></div>
+    <div>
+      <p class="law">Siła jest miarą oddziaływania. Ma <b>wartość, kierunek, zwrot i punkt przyłożenia</b>. Kilka sił działających na ciało można zastąpić jedną: siłą wypadkową.</p>
+      <ul class="chips"><li>F<sub>w</sub> = F₁ + F₂ (ten sam zwrot)</li><li>F<sub>w</sub> = F₁ − F₂ (zwroty przeciwne)</li><li>Q = m · g</li><li>g = 10 N/kg</li></ul>
+    </div>
+  </div>
+  <div class="sim">
+    <div class="stage"><svg id="svTug" viewBox="0 130 600 236" role="img" aria-label="Przeciąganie liny: Wojtuś i Tusia kontra Niua"></svg></div>
+    <div class="ctl">
+      <div><label for="f1">Wojtuś ciągnie w lewo <output id="of1"></output></label><input type="range" id="f1" min="0" max="100" step="10" value="40"></div>
+      <div><label for="f2">Tusia ciągnie w lewo <output id="of2"></output></label><input type="range" id="f2" min="0" max="200" step="10" value="60"></div>
+      <div><label for="f3">Niua ciągnie w prawo <output id="of3"></output></label><input type="range" id="f3" min="0" max="300" step="10" value="150"></div>
+      <button class="btn" id="tugGo">Ciągnijcie!</button>
+      <div class="read"><div class="big" id="rT"></div><p id="rTs"></p></div>
+    </div>
+  </div>
+  <h3 class="th">Zadania: siły</h3>
+  <p class="sub">Przyjmij g = 10 N/kg.</p>
+  <div class="tasks" id="tS"></div>
+ </div>
+</section>
+
+<!-- ============ DYNAMIKA ============ -->
+<section class="band alt" id="dynamika">
+ <div class="wrap">
+  <div class="head">
+    <div><h2>Zasady dynamiki Newtona i opory ruchu</h2></div>
+    <div>
+      <p class="law"><b>I zasada:</b> gdy wypadkowa siła jest zerowa, ciało spoczywa albo porusza się jednostajnie (bezwładność). <b>II zasada:</b> wypadkowa siła nadaje ciału przyspieszenie a = F / m. <b>III zasada:</b> gdy A działa na B, to B działa na A siłą o tej samej wartości i przeciwnym zwrocie.</p>
+      <ul class="chips"><li>a = F<sub>w</sub> / m</li><li>F<sub>w</sub> = m · a</li><li>1 N = 1 kg · m/s²</li><li>F<sub>AB</sub> = −F<sub>BA</sub></li></ul>
+    </div>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Doświadczenia z dynamiką">
+    <button class="tab" role="tab" data-t="newton" aria-selected="true">II zasada i tarcie</button>
+    <button class="tab" role="tab" data-t="third" aria-selected="false">III zasada: deskorolki</button>
+  </div>
+  <div class="sim" data-p="newton">
+    <div class="stage"><svg id="svNewton" viewBox="0 110 600 220" role="img" aria-label="Niua ciągnie skrzynię z Wojtusiem po różnych podłożach"></svg></div>
+    <div class="ctl">
+      <div><label for="fn">Siła ciągu Niui F <output id="ofn"></output></label><input type="range" id="fn" min="0" max="200" step="10" value="80"></div>
+      <div><label for="mn">Masa skrzyni z Wojtusiem m <output id="omn"></output></label><input type="range" id="mn" min="10" max="60" step="5" value="20"></div>
+      <div><label for="surf">Podłoże</label><select id="surf"></select></div>
+      <button class="btn" id="newGo">Ciągnij!</button>
+      <div class="read"><dl class="rows" id="rN"></dl><p id="rNs"></p></div>
+    </div>
+  </div>
+  <div class="sim" data-p="third" hidden>
+    <div class="stage"><svg id="svThird" viewBox="0 110 600 194" role="img" aria-label="Wojtuś i Niua na deskorolkach odpychają się od siebie"></svg></div>
+    <div class="ctl">
+      <div><label for="mw">Masa Wojtusia z deskorolką <output id="omw"></output></label><input type="range" id="mw" min="5" max="20" step="1" value="6"></div>
+      <div><label for="md">Masa Niui z deskorolką <output id="omd"></output></label><input type="range" id="md" min="20" max="60" step="2" value="48"></div>
+      <div><label for="fp">Siła odpychania F <output id="ofp"></output></label><input type="range" id="fp" min="20" max="120" step="10" value="60"></div>
+      <button class="btn" id="thGo">Odepchnijcie się!</button>
+      <div class="read"><dl class="rows" id="rH"></dl><p id="rHs"></p></div>
+    </div>
+  </div>
+  <h3 class="th">Zadania: zasady dynamiki</h3>
+  <p class="sub">Przyjmij g = 10 N/kg.</p>
+  <div class="tasks" id="tD"></div>
+ </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Ściągawka: v = s / t, a = Δv / Δt, s = a · t² / 2, F<sub>w</sub> = m · a, Q = m · g. Jednostki: 1 m/s = 3,6 km/h, 1 N = 1 kg · m/s². Postęp zapisuje się w tej przeglądarce.</p>
+    <button class="btn" id="reset" style="background:var(--sun);color:#0c2a43">Zacznij zadania od nowa</button>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmt=(x,d=0)=>x.toLocaleString('pl-PL',{maximumFractionDigits:d,minimumFractionDigits:0});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const arr=(x1,y1,x2,y2,c,w=4)=>{const L=Math.hypot(x2-x1,y2-y1),h=w*2.6+6;if(L<h+2)return '';const a=Math.atan2(y2-y1,x2-x1),bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),px=-Math.sin(a)*h*.55,py=Math.cos(a)*h*.55;return `<g class="${c}"><line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke-width="${w}"/><path d="M${x2} ${y2}L${bx+px} ${by+py}L${bx-px} ${by-py}Z"/></g>`};
+
+let uid=0;
+const TUSIA={w:132,base:'#8b7457',dark:'#3a2f25',light:'#e8dcc3',ear:'#d99a8e',eye:'#b8bf3f',nose:'#c47f72',wh:'#efe6d6'};
+const WOJ={w:94,base:'#b6b9ba',dark:'#2e3033',light:'#f1f2f2',ear:'#e3a7a3',eye:'#9fc04a',nose:'#8e6c69',wh:'#ffffff'};
+const D={black:'#211d1f',white:'#f6f2ea',rust:'#b8622a',tongue:'#ef7a8a'};
+
+function catEye(P,x,e){
+  if(e==='happy')return `<path d="M${x-11} 4Q${x} -8 ${x+11} 4" stroke="${P.dark}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  if(e==='proud')return `<path d="M${x-11} 0Q${x} 8 ${x+11} 0" stroke="${P.dark}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M${x+(x<0?-11:11)} 0l${x<0?-5:5} -4" stroke="${P.dark}" stroke-width="3" stroke-linecap="round"/>`;
+  const big=e==='wide'||e==='scared',rx=big?14:12,ry=e==='scared'?16:big?14:13;
+  let s=`<ellipse cx="${x}" cy="2" rx="${rx}" ry="${ry}" fill="${P.eye}" stroke="${P.dark}" stroke-width="2.5"/>`;
+  if(e==='wide')s+=`<circle cx="${x}" cy="3" r="8" fill="#15130f"/><circle cx="${x+4}" cy="-2" r="3.5" fill="#fff"/><circle cx="${x-3}" cy="7" r="1.6" fill="#fff"/>`;
+  else if(e==='scared')s+=`<circle cx="${x}" cy="3" r="3.5" fill="#15130f"/><circle cx="${x+5}" cy="-6" r="2.5" fill="#fff"/>`;
+  else s+=`<ellipse cx="${x}" cy="3" rx="${e==='sly'?3:4}" ry="9" fill="#15130f"/><circle cx="${x+4}" cy="-4" r="3" fill="#fff"/>`;
+  if(e==='sly')s+=`<path d="M${x-15} 1L${x+15} -1L${x+15} -17L${x-15} -17Z" fill="${P.base}"/><path d="M${x-14} 1L${x+14} -1" stroke="${P.dark}" stroke-width="3.5" stroke-linecap="round"/>`;
+  return s;
+}
+function catMouth(P,m){
+  const k=P.dark;
+  if(m==='open')return `<path d="M-10 24Q0 40 10 24Z" fill="#7a2833"/><path d="M-5 31Q0 37 5 31" fill="#ef8a95"/>`;
+  if(m==='o')return `<ellipse cx="0" cy="29" rx="5" ry="6.5" fill="#7a2833"/>`;
+  if(m==='smirk')return `<path d="M-7 25Q3 29 11 20" stroke="${k}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  if(m==='smile')return `<path d="M-12 22Q-6 31 0 23Q6 31 12 22" stroke="${k}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  return `<path d="M-9 23Q-4.5 28 0 23Q4.5 28 9 23" stroke="${k}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+}
+function cat(P,o={}){
+  const id='k'+(uid++),w=P.w,e=o.eyes||'open';
+  const tl=`M${w*.32} -18C${w*.95} -8 ${w*1.02} -95 ${w*.66} -128`;
+  const bodyD=`M0 -112C${w*.55} -112 ${w*.62} -12 ${w*.46} 0L${-w*.46} 0C${-w*.62} -12 ${-w*.55} -112 0 -112Z`;
+  let st='';for(let i=0;i<5;i++){const y=-96+i*19;st+=`M${-w*.64} ${y}q${w*.16} 7 ${w*.29} 1M${w*.64} ${y}q${-w*.16} 7 ${-w*.29} 1`}
+  const leg=x=>`<rect x="${x-10}" y="-66" width="20" height="62" rx="10" fill="${P.base}"/><path d="M${x-10} -48h20M${x-10} -32h20" stroke="${P.dark}" stroke-width="4.5"/><ellipse cx="${x}" cy="-6" rx="13" ry="8" fill="${P.light}"/>`;
+  const up=`<path d="M14 -72Q32 -100 41 -128" stroke="${P.base}" stroke-width="20" stroke-linecap="round" fill="none"/><path d="M22 -96l16 6M29 -110l14 4" stroke="${P.dark}" stroke-width="4"/><circle cx="42" cy="-131" r="11.5" fill="${P.light}"/>`;
+  const ear=`<path d="M-52 -14L-46 -72L-10 -42Z" fill="${P.base}"/><path d="M-43 -25L-41 -60L-20 -40Z" fill="${P.ear}"/>`;
+  const tuft=`<path d="M-56 6L-68 14L-56 19L-64 28L-48 28Z" fill="${P.base}"/>`;
+  const headD='M-58 0C-60 -42 -30 -50 0 -50C30 -50 60 -42 58 0C56 34 30 46 0 46C-30 46 -56 34 -58 0Z';
+  const hs='M-20 -46L-13 -26L-5 -40L0 -25L5 -40L13 -26L20 -46M-7 -50L-5 -38M7 -50L5 -38M-60 6q15 -3 25 4M-58 19q12 0 21 6M60 6q-15 -3 -25 4M58 19q-12 0 -21 6M-34 -12q-6 -6 -14 -4M34 -12q6 -6 14 -4';
+  let brow='';
+  if(o.brows==='angry')brow=`<path d="M-34 -17L-13 -10M34 -17L13 -10" stroke="${P.dark}" stroke-width="4" stroke-linecap="round"/>`;
+  if(o.brows==='worried')brow=`<path d="M-33 -10L-13 -17M33 -10L13 -17" stroke="${P.dark}" stroke-width="4" stroke-linecap="round"/>`;
+  if(o.brows==='up')brow=`<path d="M-34 -18Q-23 -26 -11 -18" stroke="${P.dark}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  const acc=o.acc==='pearls'?Array.from({length:9},(_,i)=>{const t=i-4;return `<circle cx="${t*9}" cy="${-96-t*t*.55}" r="4.2" fill="#fbf7f0" stroke="#c9bfb0" stroke-width="1"/>`}).join('')
+    :o.acc==='scarf'?`<path d="M-30 -108Q0 -94 30 -108L22 -94Q0 -88 -22 -94Z" fill="#e2412d"/><path d="M8 -94L22 -66L28 -86Z" fill="#c63322"/>`:'';
+  return `<g>
+  <path d="${tl}" fill="none" stroke="${P.base}" stroke-width="17" stroke-linecap="round"/>
+  <path d="${tl}" fill="none" stroke="${P.dark}" stroke-width="17" stroke-dasharray="7 11"/>
+  <circle cx="${w*.66}" cy="-128" r="8.5" fill="${P.dark}"/>
+  <ellipse cx="${-w*.4}" cy="-7" rx="18" ry="9" fill="${P.base}"/><ellipse cx="${w*.4}" cy="-7" rx="18" ry="9" fill="${P.base}"/>
+  <clipPath id="${id}b"><path d="${bodyD}"/></clipPath>
+  <path d="${bodyD}" fill="${P.base}"/>
+  <g clip-path="url(#${id}b)"><path d="${st}" stroke="${P.dark}" stroke-width="6" stroke-linecap="round" fill="none"/><ellipse cx="0" cy="-54" rx="${w*.21}" ry="46" fill="${P.light}"/><path d="M-8 -86q8 4 16 0M-10 -70q10 4 20 0" stroke="${P.dark}" stroke-width="2.5" fill="none" opacity=".45"/></g>
+  ${leg(-16)}${o.paw==='up'?up:leg(16)}
+  ${acc}
+  <g transform="translate(0 -150) rotate(${o.tilt||0})">
+    ${ear}<g transform="scale(-1 1)">${ear}</g>${tuft}<g transform="scale(-1 1)">${tuft}</g>
+    <clipPath id="${id}h"><path d="${headD}"/></clipPath>
+    <path d="${headD}" fill="${P.base}"/>
+    <g clip-path="url(#${id}h)"><path d="${hs}" stroke="${P.dark}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-11" cy="22" rx="15" ry="12" fill="${P.light}"/><ellipse cx="11" cy="22" rx="15" ry="12" fill="${P.light}"/><ellipse cx="0" cy="34" rx="11" ry="8" fill="${P.light}"/></g>
+    <ellipse cx="-36" cy="18" rx="8" ry="5" fill="#f08a8a" opacity=".35"/><ellipse cx="36" cy="18" rx="8" ry="5" fill="#f08a8a" opacity=".35"/>
+    ${catEye(P,-23,e)}${catEye(P,23,e)}${brow}
+    <path d="M-7 12L7 12L0 19.5Z" fill="${P.nose}" stroke-linejoin="round"/>
+    ${catMouth(P,o.mouth)}
+    <path d="M-17 20L-55 13M-17 24L-57 25M-17 28L-52 36M17 20L55 13M17 24L57 25M17 28L52 36" stroke="${P.wh}" stroke-width="1.6" stroke-linecap="round"/>
+  </g></g>`;
+}
+function dog(o={}){
+  const e=o.eyes||'open',B=D.black,W=D.white,R=D.rust;
+  const tuft=()=>'';
+  const eye=x=>e==='happy'?`<path d="M${x-11} -6Q${x} -18 ${x+11} -6" stroke="#e9d9c4" stroke-width="4.5" fill="none" stroke-linecap="round"/>`
+    :`<circle cx="${x}" cy="-9" r="${e==='wide'?11:9}" fill="#6a3d1d"/><circle cx="${x}" cy="-8" r="${e==='wide'?6:5}" fill="#0d0b0b"/><circle cx="${x+3}" cy="-12" r="2.8" fill="#fff"/>`;
+  const earL='M-56 -46C-108 -44 -116 26 -90 46C-72 42 -58 4 -44 -28Z';
+  const mouth=o.mouth==='closed'?`<path d="M-18 44Q-9 52 0 45Q9 52 18 44" stroke="#111" stroke-width="3.5" fill="none" stroke-linecap="round"/>`
+    :`<path d="M-23 42Q0 72 23 42Z" fill="#5e1b26"/><path d="M-11 51Q-13 82 0 82Q13 82 11 51Z" fill="${D.tongue}"/><path d="M0 56V74" stroke="#c9586a" stroke-width="2.5"/>`;
+  const fl=x=>`<rect x="${x-21}" y="-140" width="42" height="134" rx="18" fill="${B}"/><rect x="${x-20}" y="-82" width="40" height="74" rx="15" fill="${R}"/>${tuft(x-24,-96,-10,6)}${tuft(x+24,-96,10,6)}<ellipse cx="${x}" cy="-9" rx="29" ry="13" fill="${W}"/><path d="M${x-8} -14v6M${x+8} -14v6" stroke="#cfc6b6" stroke-width="2.5"/>`;
+  const up=`<path d="M30 -150Q70 -190 86 -236" stroke="${B}" stroke-width="46" stroke-linecap="round" fill="none"/><path d="M66 -196Q80 -216 86 -236" stroke="${R}" stroke-width="42" stroke-linecap="round" fill="none"/><circle cx="88" cy="-244" r="25" fill="${W}"/>`;
+  const ball=o.ball?`<g transform="translate(${o.ball==='mouth'?'0 -186':'-150 -20'})"><circle r="20" fill="#d7e64a" stroke="#a8b72a" stroke-width="2"/><path d="M-18 -9Q0 2 -5 19M18 9Q0 -2 5 -19" stroke="#fff" stroke-width="3" fill="none"/></g>`:'';
+  let side='';[[-90,-166,-10,-12],[-118,-128,-16,-4],[-130,-88,-16,2],[-134,-52,-15,6]].forEach(([x,y,dx,dy])=>{side+=tuft(x,y,dx,dy)+tuft(-x,y,-dx,dy)});
+  let bib='';[-40,-20,0,20,40].forEach(x=>bib+=tuft(x,-62+Math.abs(x)*.5,0,14,W));
+  return `<g>
+  <path d="M86 -34C176 -30 204 -128 162 -196C154 -150 132 -112 98 -96Z" fill="${B}"/><path d="M150 -60q22 -20 26 -60" stroke="#3b3537" stroke-width="4" fill="none" stroke-linecap="round"/>
+  ${tuft(188,-130,13,-6)}${tuft(181,-88,14,2)}${tuft(158,-54,10,10)}
+  <path d="M162 -196C172 -176 174 -160 168 -146C156 -160 152 -178 162 -196Z" fill="${W}"/>
+  <ellipse cx="-96" cy="-40" rx="38" ry="38" fill="${B}"/><ellipse cx="96" cy="-40" rx="38" ry="38" fill="${B}"/>
+  <ellipse cx="-104" cy="-19" rx="22" ry="12" fill="${R}"/><ellipse cx="104" cy="-19" rx="22" ry="12" fill="${R}"/>
+  <ellipse cx="-108" cy="-8" rx="24" ry="11" fill="${W}"/><ellipse cx="108" cy="-8" rx="24" ry="11" fill="${W}"/>
+  <path d="M0 -206C116 -206 134 -30 104 0L-104 0C-134 -30 -116 -206 0 -206Z" fill="${B}"/><path d="M-70 -150q-10 20 -6 40M-84 -96q-8 18 -2 36M70 -150q10 20 6 40M84 -96q8 18 2 36" stroke="#3b3537" stroke-width="4" fill="none" stroke-linecap="round"/>${side}
+  <path d="M-58 -202C-66 -136 -40 -76 0 -54C40 -76 66 -136 58 -202Z" fill="${W}"/>${bib}
+  <path d="M-48 -176q8 10 16 0M-36 -148q8 10 16 0M18 -166q8 10 16 0M26 -136q8 10 16 0M-10 -120q8 10 16 0" stroke="#d9d2c4" stroke-width="3" fill="none"/>
+  ${fl(-40)}${o.paw==='up'?up:fl(40)}
+  <path d="M-66 -184Q0 -162 66 -184" stroke="#2bb673" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="0" cy="-158" r="10" fill="#ffbf1f" stroke="#b07800" stroke-width="2"/>
+  <g transform="translate(0 -244) rotate(${o.tilt||0})">
+    ${tuft(-74,36,-18,10)}${tuft(74,36,18,10)}${tuft(-62,58,-14,16)}${tuft(62,58,14,16)}
+    <path d="M-76 -12C-78 -78 78 -78 76 -12C78 40 52 76 0 78C-52 76 -78 40 -76 -12Z" fill="${B}"/>
+    <path d="${earL}" fill="${B}"/><path d="${earL}" fill="${B}" transform="scale(-1 1)"/>
+    <ellipse cx="-48" cy="28" rx="20" ry="17" fill="${R}"/><ellipse cx="48" cy="28" rx="20" ry="17" fill="${R}"/>
+    <ellipse cx="-31" cy="-32" rx="10" ry="7" fill="${R}"/><ellipse cx="31" cy="-32" rx="10" ry="7" fill="${R}"/>
+    <path d="M-7 -72C-11 -42 -22 -12 -32 20C-35 66 35 66 32 20C22 -12 11 -42 7 -72Z" fill="${W}"/>
+    <ellipse cx="0" cy="36" rx="42" ry="28" fill="${W}"/>
+    ${eye(-31)}${eye(31)}
+    ${o.brows==='worried'?`<path d="M-42 -36L-20 -42M42 -36L20 -42" stroke="${R}" stroke-width="6" stroke-linecap="round"/>`:''}
+    <ellipse cx="0" cy="22" rx="16" ry="11" fill="#111"/><ellipse cx="-4" cy="18" rx="5" ry="2.5" fill="#666"/>
+    <path d="M0 33V40" stroke="#111" stroke-width="3"/>
+    ${o.ball==='mouth'?'':mouth}
+  </g>
+  ${ball}</g>`;
+}
+const put=(s,x,y,k=1,flip)=>`<g transform="translate(${x} ${y}) scale(${flip?-k:k} ${k})">${s}</g>`;
+const MS={ok:`<svg class="mascot" viewBox="-85 -235 205 245" aria-hidden="true">${cat(TUSIA,{eyes:'proud',mouth:'smile',tilt:-8,acc:'pearls'})}</svg>`,
+ no:`<svg class="mascot" viewBox="-70 -235 160 245" aria-hidden="true">${cat(WOJ,{eyes:'scared',mouth:'o',acc:'scarf'})}</svg>`,
+ hint:`<svg class="mascot" viewBox="-185 -335 400 350" aria-hidden="true">${dog({eyes:'happy',ball:'mouth',tilt:6})}</svg>`};
+
+$('#crew').innerHTML=`<svg viewBox="0 0 720 380" role="img" aria-label="Tusia, Wojtuś i Niua"><ellipse cx="190" cy="356" rx="95" ry="12" fill="#000" opacity=".12"/><ellipse cx="340" cy="356" rx="56" ry="10" fill="#000" opacity=".12"/><ellipse cx="545" cy="356" rx="150" ry="14" fill="#000" opacity=".12"/>`
+ +put(cat(TUSIA,{eyes:'proud',mouth:'smile',tilt:-8,acc:'pearls'}),190,352,1.05)
+ +put(cat(WOJ,{eyes:'sly',mouth:'smirk',brows:'up',paw:'up',acc:'scarf'}),340,352,.9)
+ +put(dog({eyes:'happy',tilt:6,ball:'feet'}),545,352,.88)
+ +`<text x="190" y="30" text-anchor="middle" style="font-family:'Baloo 2';font-size:26px;fill:#0c2a43">Tusia</text><text x="340" y="140" text-anchor="middle" style="font-family:'Baloo 2';font-size:26px;fill:#0c2a43">Wojtuś</text><text x="545" y="30" text-anchor="middle" style="font-family:'Baloo 2';font-size:26px;fill:#0c2a43">Niua</text></svg>`;
+
+/* ---------- wspólne ---------- */
+const nice=x=>{const p=10**Math.floor(Math.log10(x)),f=x/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p};
+function axes(X,Y,W,H,xm,ym,xs,ys,xl,yl){
+  let g='';
+  for(let v=0;v<=xm+1e-9;v+=xs){const x=X+v/xm*W;g+=`<line x1="${x}" y1="${Y}" x2="${x}" y2="${Y-H}" stroke="var(--line)"/><text class="s" x="${x}" y="${Y+16}" text-anchor="middle">${fmt(v,1)}</text>`}
+  for(let v=0;v<=ym+1e-9;v+=ys){const y=Y-v/ym*H;g+=`<line x1="${X}" y1="${y}" x2="${X+W}" y2="${y}" stroke="var(--line)"/><text class="s" x="${X-6}" y="${y+4}" text-anchor="end">${fmt(v,1)}</text>`}
+  return g+`<path d="M${X} ${Y-H-10}V${Y}H${X+W+10}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text class="s" x="${X+W+12}" y="${Y-6}" text-anchor="end">${xl}</text><text class="s" x="${X+8}" y="${Y-H-8}">${yl}</text>`;
+}
+const loop=(o,draw,end,speed=()=>1)=>{const f=ts=>{if(!o.run)return;const dt=o.last?Math.min(.1,(ts-o.last)/1000):0;o.last=ts;o.t+=dt*speed();if(o.t>=end()){o.t=end();o.run=false}draw();if(o.run)requestAnimationFrame(f)};o.last=0;requestAnimationFrame(f)};
+const seg=(a,b,on)=>{$(a).className='btn '+(on?'on':'ghost');$(b).className='btn '+(on?'ghost':'on')};
+const wheel=(x,y,r=8)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#2b2f35"/><circle cx="${x}" cy="${y}" r="${r*.4}" fill="var(--metal)"/>`;
+
+/* ---------- Wyścig ---------- */
+const R={t:0,run:false,view:'s'};
+const rv=()=>({vW:+$('#vW').value,vN:+$('#vN').value,s0:+$('#s0').value});
+const rEnd=()=>{const {vW,vN,s0}=rv();return Math.max((100-s0)/vW,100/vN)};
+function race(){
+  const {vW,vN,s0}=rv(),t=R.t,tW=(100-s0)/vW,tN=100/vN,end=rEnd();
+  $('#ovW').textContent=fmt(vW,1)+' m/s';$('#ovN').textContent=fmt(vN,1)+' m/s';$('#os0').textContent=fmt(s0)+' m';
+  const sW=Math.min(100,s0+vW*t),sN=Math.min(100,vN*t),X=s=>60+s*4.8;
+  const fin=t>=end-1e-6,winW=tW<tN-1e-9,tie=Math.abs(tW-tN)<1e-9;
+  let tk='';for(let s=0;s<=100;s+=10)tk+=`<line x1="${X(s)}" y1="176" x2="${X(s)}" y2="${s%50?182:186}" stroke="var(--ink)" stroke-width="2"/>${s%20?'':`<text class="s" x="${X(s)}" y="200" text-anchor="middle">${s} m</text>`}`;
+  let chk='';for(let i=0;i<8;i++)chk+=`<rect x="${X(100)+(i%2)*6}" y="${18+i*20}" width="6" height="20" fill="${i%2?'#fff':'#211d1f'}"/><rect x="${X(100)+((i+1)%2)*6}" y="${18+i*20}" width="6" height="20" fill="${i%2?'#211d1f':'#fff'}"/>`;
+  const mvW=R.run&&sW<100,mvN=R.run&&sN<100;
+  const trail=(x,y,on)=>on?`<path d="M${x-30} ${y-30}h-22M${x-34} ${y-18}h-30M${x-30} ${y-6}h-18" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/>`:'';
+  const wEyes=fin?(winW||tie?{eyes:'happy',mouth:'open',paw:'up'}:{eyes:'open',mouth:'w',brows:'worried'}):{eyes:'sly',mouth:'smirk',brows:'up'};
+  const nEyes=fin?(!winW?{eyes:'happy',tilt:-8}:{eyes:'open',mouth:'closed',brows:'worried'}):{eyes:'happy',tilt:6};
+  // wykres
+  const X0=74,Y0=380,GW=470,GH=140,tm=Math.max(10,Math.ceil(end/5)*5),gx=tt=>X0+tt/tm*GW;
+  let gr;
+  if(R.view==='s'){const gy=s=>Y0-s/100*GH,eW=Math.min(t,tW),eN=Math.min(t,tN);
+    gr=axes(X0,Y0,GW,GH,tm,100,tm/5,20,'t [s]','s [m]')
+      +(t>0?`<path d="M${gx(0)} ${gy(s0)}L${gx(eW)} ${gy(s0+vW*eW)}" stroke="var(--cw)" stroke-width="4" stroke-linecap="round"/><path d="M${gx(0)} ${gy(0)}L${gx(eN)} ${gy(vN*eN)}" stroke="var(--cn)" stroke-width="4" stroke-linecap="round"/>`:'')
+      +`<circle cx="${gx(eW)}" cy="${gy(s0+vW*eW)}" r="6" fill="var(--cw)"/><circle cx="${gx(eN)}" cy="${gy(vN*eN)}" r="6" fill="var(--cn)"/>`;
+  }else{const gy=v=>Y0-v/10*GH,eW=Math.min(t,tW),eN=Math.min(t,tN);
+    gr=axes(X0,Y0,GW,GH,tm,10,tm/5,2,'t [s]','v [m/s]')
+      +`<rect x="${gx(0)}" y="${gy(vW)}" width="${gx(eW)-gx(0)}" height="${gy(0)-gy(vW)}" fill="var(--cw)" opacity=".16"/><rect x="${gx(0)}" y="${gy(vN)}" width="${gx(eN)-gx(0)}" height="${gy(0)-gy(vN)}" fill="var(--cn)" opacity=".16"/>`
+      +`<path d="M${gx(0)} ${gy(vW)}H${gx(Math.max(eW,.001))}" stroke="var(--cw)" stroke-width="4"/><path d="M${gx(0)} ${gy(vN)}H${gx(Math.max(eN,.001))}" stroke="var(--cn)" stroke-width="4" stroke-dasharray="${vW===vN?'10 8':'none'}"/>`;
+  }
+  $('#svRace').innerHTML=`
+  <rect x="40" y="14" width="${X(100)-28}" height="162" rx="10" fill="var(--card)"/>
+  <path d="M40 94H${X(100)+12}" stroke="var(--line)" stroke-width="3" stroke-dasharray="12 10"/>
+  <path d="M40 176H${X(100)+12}" stroke="var(--ink)" stroke-width="3"/>
+  ${tk}${chk}
+  <path d="M${X(s0)} 26V94" stroke="var(--cw)" stroke-width="3" stroke-dasharray="5 4"/><path d="M${X(0)} 104V176" stroke="var(--cn)" stroke-width="3" stroke-dasharray="5 4"/>
+  ${trail(X(sW),90,mvW)}${put(cat(WOJ,{...wEyes,acc:'scarf'}),X(sW),90,.3)}
+  ${trail(X(sN),172,mvN)}${put(dog(nEyes),X(sN),172,.2)}
+  ${gr}`;
+  $('#rR').innerHTML=`<dt>Czas t</dt><dd>${fmt(t,1)} s</dd><dt style="color:var(--cw)">Wojtuś: położenie</dt><dd>${fmt(sW,1)} m</dd><dt style="color:var(--cn)">Niua: położenie</dt><dd>${fmt(sN,1)} m</dd>`;
+  $('#rRs').innerHTML=fin?(tie?`<b>Remis!</b> Oboje dobiegli po ${fmt(tW,1)} s.`:`<b>${winW?'Wojtuś':'Niua'} wygrywa!</b> Wojtuś potrzebował ${fmt(100-s0)} m : ${fmt(vW,1)} m/s = ${fmt(tW,1)} s, a Niua 100 m : ${fmt(vN,1)} m/s = ${fmt(tN,1)} s.`)
+    :R.view==='s'?`Na wykresie s(t) ruch jednostajny to <b>linia prosta</b>. Im bardziej stroma, tym większa prędkość. Wojtuś startuje z forami ${fmt(s0)} m, więc jego linia zaczyna się wyżej.`
+    :`Na wykresie v(t) ruch jednostajny to <b>pozioma linia</b>. Pole zakolorowanego prostokąta to przebyta droga: s = v · t.`;
+}
+$('#raceGo').addEventListener('click',()=>{
+  if(R.run){R.run=false;$('#raceGo').textContent='Dalej!';return}
+  if(R.t>=rEnd()-1e-6)R.t=0;
+  R.run=true;$('#raceGo').textContent='Pauza';
+  loop(R,()=>{race();if(!R.run)$('#raceGo').textContent='Jeszcze raz'},rEnd,()=>Math.max(1,rEnd()/7));
+});
+['#vW','#vN','#s0'].forEach(s=>$(s).addEventListener('input',()=>{R.run=false;R.t=0;$('#raceGo').textContent='Start!';race()}));
+$('#gS').addEventListener('click',()=>{R.view='s';seg('#gS','#gV',1);race()});
+$('#gV').addEventListener('click',()=>{R.view='v';seg('#gS','#gV',0);race()});
+
+/* ---------- Jednostki ---------- */
+const EX=[[5,'spacer'],[20,'rower'],[30,'Niua w biegu'],[45,'Wojtuś goni muchę'],[50,'auto w mieście'],[90,'auto za miastem'],[120,'pociąg']];
+function units(){
+  const k=+$('#kmh').value,ms=k/3.6,X=v=>40+v/120*520;
+  $('#okmh').textContent=fmt(k)+' km/h';
+  $('#rU').textContent=`${fmt(k)} km/h ≈ ${fmt(ms,1)} m/s`;
+  $('#rUs').innerHTML=`${fmt(k)} : 3,6 = <b>${fmt(ms,2)} m/s</b>. W ciągu 1 sekundy pokonasz ${fmt(ms,1)} m, a w minutę ${fmt(ms*60)} m.`;
+  let g='';
+  for(let v=0;v<=120;v+=10)g+=`<line x1="${X(v)}" y1="170" x2="${X(v)}" y2="${v%20?158:152}" stroke="var(--ink)" stroke-width="2"/>${v%20?'':`<text class="s" x="${X(v)}" y="146" text-anchor="middle">${v}</text>`}`;
+  for(let v=0;v<=33;v+=5)g+=`<line x1="${X(v*3.6)}" y1="176" x2="${X(v*3.6)}" y2="190" stroke="var(--waterd)" stroke-width="2"/><text class="s" x="${X(v*3.6)}" y="206" text-anchor="middle" style="fill:var(--waterd)">${v}</text>`;
+  EX.forEach(([v,n],i)=>{const y=[110,84,58][i%3],on=Math.abs(v-k)<=3;g+=`<line x1="${X(v)}" y1="${y+4}" x2="${X(v)}" y2="150" stroke="var(--soft)" stroke-dasharray="3 3"/><text class="s" x="${X(v)}" y="${y}" text-anchor="${v>100?'end':v<10?'start':'middle'}" style="${on?'fill:var(--red)':''}">${n} ${v}</text>`});
+  $('#svUnits').innerHTML=`
+  <text x="40" y="30">km/h</text>
+  <rect x="40" y="170" width="520" height="6" rx="3" fill="var(--ink)"/>
+  ${g}
+  <text x="40" y="232" style="fill:var(--waterd)">m/s</text>
+  <line x1="${X(k)}" y1="140" x2="${X(k)}" y2="230" stroke="var(--red)" stroke-width="3"/><path d="M${X(k)} 222L${X(k)-9} 244H${X(k)+9}Z" fill="var(--red)"/>
+  <text x="${Math.min(530,Math.max(70,X(k)))}" y="268" text-anchor="middle">${fmt(k)} km/h = ${fmt(ms,1)} m/s</text>`;
+}
+$('#kmh').addEventListener('input',units);
+
+/* ---------- Ruch przyspieszony ---------- */
+const A={t:0,run:false,view:'v'};
+const av=()=>{const v0=+$('#v0').value,a=+$('#aa').value;return {v0,a,te:a<0?Math.min(8,v0/-a):8}};
+const sAt=(v0,a,t)=>v0*t+a*t*t/2;
+function acc(){
+  const {v0,a,te}=av(),t=Math.min(A.t,te),v=v0+a*t,s=sAt(v0,a,t),sm=Math.max(10,sAt(v0,a,te));
+  $('#ov0').textContent=fmt(v0)+' m/s';$('#oaa').textContent=fmt(a,1)+' m/s²';
+  const X=x=>70+x/sm*460,st=nice(sm/5);
+  let tk='';for(let d=0;d<=sm+1e-9;d+=st)tk+=`<line x1="${X(d)}" y1="160" x2="${X(d)}" y2="170" stroke="var(--ink)" stroke-width="2"/><text class="s" x="${X(d)}" y="186" text-anchor="middle">${fmt(d)} m</text>`;
+  let gh='',lx=-99;for(let k=0;k<=Math.floor(t+1e-9);k++){const x=X(sAt(v0,a,k));gh+=`<circle cx="${x}" cy="128" r="6" fill="var(--sun)" stroke="var(--ink)" stroke-width="1.5"/>`+(x-lx>26?`<text class="s" x="${x}" y="114" text-anchor="middle">${k} s</text>`:'');if(x-lx>26)lx=x}
+  const x=X(s),mov=A.run&&Math.abs(v)>.05;
+  const car=`<g transform="translate(${x} 160)">${mov?`<path d="M-50 -34h-24M-54 -22h-30" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/>`:''}
+    ${put(cat(WOJ,{eyes:a<0&&A.t>0?'wide':v>8?'happy':'sly',mouth:v>8?'open':a<0&&A.t>0?'o':'smirk',brows:v>8||a<0?'':'up',paw:'up',acc:'scarf'}),-6,-30,.24)}
+    <path d="M-40 -16Q-40 -38 -18 -38H24Q40 -38 42 -16Z" fill="var(--waterd)"/><rect x="-44" y="-20" width="90" height="12" rx="5" fill="var(--waterd)"/>${wheel(-26,-6,10)}${wheel(28,-6,10)}</g>`;
+  const ar=a===0?'':arr(x,58,x+Math.sign(a)*(22+Math.abs(a)*14),58,a>0?'ay':'ar',4)+`<text x="${x+Math.sign(a)*(26+Math.abs(a)*14)}" y="52" text-anchor="${a>0?'start':'end'}">a</text>`;
+  const X0=74,Y0=384,GW=470,GH=150,gx=tt=>X0+tt/8*GW;
+  let gr;
+  if(A.view==='v'){const vm=Math.max(5,v0,v0+a*te),ys=nice(vm/4),ym=Math.ceil(vm/ys)*ys,gy=q=>Y0-q/ym*GH;
+    let pts=`M${gx(0)} ${gy(0)}L${gx(0)} ${gy(v0)}L${gx(t)} ${gy(v)}L${gx(t)} ${gy(0)}Z`;
+    gr=axes(X0,Y0,GW,GH,8,ym,1,ys,'t [s]','v [m/s]')+`<path d="${pts}" fill="var(--waterd)" opacity=".2"/><path d="M${gx(0)} ${gy(v0)}L${gx(t)} ${gy(v)}" stroke="var(--waterd)" stroke-width="4" stroke-linecap="round"/><circle cx="${gx(t)}" cy="${gy(v)}" r="6" fill="var(--waterd)"/>`;
+  }else{const ys=nice(sm/4),ym=Math.ceil(sm/ys)*ys,gy=q=>Y0-q/ym*GH;let d='';for(let i=0;i<=60;i++){const tt=t*i/60;d+=(i?'L':'M')+gx(tt)+' '+gy(sAt(v0,a,tt))}
+    gr=axes(X0,Y0,GW,GH,8,ym,1,ys,'t [s]','s [m]')+(t>0?`<path d="${d}" fill="none" stroke="var(--waterd)" stroke-width="4" stroke-linecap="round"/>`:'')+`<circle cx="${gx(t)}" cy="${gy(s)}" r="6" fill="var(--waterd)"/>`;
+  }
+  $('#svAcc').innerHTML=`<rect x="30" y="160" width="540" height="10" fill="var(--line)"/>${tk}${gh}${car}${ar}${gr}`;
+  $('#rA').innerHTML=`<dt>Czas t</dt><dd>${fmt(t,1)} s</dd><dt>Prędkość v = v₀ + a · t</dt><dd>${fmt(v,1)} m/s</dd><dt>Przebyta droga s</dt><dd>${fmt(s,1)} m</dd>`;
+  const n=Math.floor(te+1e-9),ds=[];for(let k=1;k<=Math.min(n,6);k++)ds.push(fmt(sAt(v0,a,k)-sAt(v0,a,k-1),1)+' m');
+  $('#rAs').innerHTML=(a>0?`Ruch <b>przyspieszony</b>: co sekundę prędkość rośnie o ${fmt(a,1)} m/s.`:a<0?`Ruch <b>opóźniony</b>: co sekundę prędkość maleje o ${fmt(-a,1)} m/s${v0>0?`, więc autko stanie po ${fmt(v0/-a,1)} s`:''}.`:`Przyspieszenie 0: ruch <b>jednostajny</b>${v0?'':' albo spoczynek'}.`)
+    +(ds.length>1?` Drogi w kolejnych sekundach (żółte kropki): ${ds.join(', ')}.`:'')+(A.view==='v'?' Pole pod wykresem v(t) to przebyta droga.':'')+(v0===0&&a>0?' Zobacz: 1 : 3 : 5 : 7!':'');
+}
+$('#accGo').addEventListener('click',()=>{
+  if(A.run){A.run=false;$('#accGo').textContent='Dalej!';return}
+  if(A.t>=av().te-1e-6)A.t=0;
+  A.run=true;$('#accGo').textContent='Pauza';
+  loop(A,()=>{acc();if(!A.run)$('#accGo').textContent='Jeszcze raz'},()=>av().te,()=>1.2);
+});
+['#v0','#aa'].forEach(s=>$(s).addEventListener('input',()=>{A.run=false;A.t=0;$('#accGo').textContent='Jedziemy!';acc()}));
+$('#aV').addEventListener('click',()=>{A.view='v';seg('#aV','#aS',1);acc()});
+$('#aS').addEventListener('click',()=>{A.view='s';seg('#aV','#aS',0);acc()});
+
+/* ---------- Przeciąganie liny ---------- */
+const G={x:0,t:0,run:false};
+function tug(){
+  const F1=+$('#f1').value,F2=+$('#f2').value,F3=+$('#f3').value,L=F1+F2,P=F3,Rw=P-L,o=G.x;
+  $('#of1').textContent=fmt(F1)+' N';$('#of2').textContent=fmt(F2)+' N';$('#of3').textContent=fmt(F3)+' N';
+  const won=Math.abs(o)>=60,lw=o<=-60,rw=o>=60;
+  const tus=put(cat(TUSIA,lw?{eyes:'proud',mouth:'smile',tilt:-8,acc:'pearls'}:rw?{eyes:'wide',mouth:'o',brows:'worried',acc:'pearls'}:{eyes:'open',mouth:'w',brows:'angry',acc:'pearls',tilt:-6}),95+o,262,.44);
+  const woj=put(cat(WOJ,lw?{eyes:'happy',mouth:'open',paw:'up',acc:'scarf'}:rw?{eyes:'scared',mouth:'o',acc:'scarf'}:{eyes:'sly',mouth:'smirk',brows:'angry',acc:'scarf',tilt:-6}),185+o,262,.36);
+  const niu=put(dog(rw?{eyes:'happy',tilt:-8}:lw?{eyes:'open',mouth:'closed',brows:'worried'}:{eyes:'open',mouth:'closed',tilt:8}),455+o,262,.3);
+  const c=300,k=.75;
+  $('#svTug').innerHTML=`
+  <rect x="0" y="262" width="600" height="14" fill="var(--line)"/>
+  <rect x="240" y="252" width="120" height="10" fill="var(--sun)" opacity=".35"/><path d="M${c} 150V262" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M${c-60} 250V262M${c+60} 250V262" stroke="var(--red)" stroke-width="3"/>
+  <path d="M${40+o} 214H${560+o}" stroke="#b07800" stroke-width="7" stroke-linecap="round"/>
+  ${tus}${woj}${niu}
+  <path d="M${c+o} 214l-9 24h18z" fill="var(--red)"/>
+  ${L>0?arr(c,300,c-L*k,300,'ar',5)+`<text x="${c-L*k-8}" y="306" text-anchor="end">${fmt(L)} N</text>`:''}
+  ${P>0?arr(c,300,c+P*k,300,'ar',5)+`<text x="${c+P*k+8}" y="306">${fmt(P)} N</text>`:''}
+  ${Rw?arr(c,340,c+Rw*k,340,'ay',7)+`<text x="${c+Rw*k+(Rw>0?8:-8)}" y="346" text-anchor="${Rw>0?'start':'end'}">F<tspan font-size="11" dy="4">w</tspan><tspan dy="-4"> = ${fmt(Math.abs(Rw))} N</tspan></text>`:`<circle cx="${c}" cy="340" r="6" fill="var(--sun)"/><text x="${c+12}" y="346">F<tspan font-size="11" dy="4">w</tspan><tspan dy="-4"> = 0</tspan></text>`}`;
+  $('#rT').textContent='F_w = '+fmt(Math.abs(Rw))+' N '+(Rw>0?'→':Rw<0?'←':'');
+  $('#rT').innerHTML=`F<sub>w</sub> = ${fmt(Math.abs(Rw))} N ${Rw>0?'w prawo':Rw<0?'w lewo':''}`;
+  $('#rTs').innerHTML=`W lewo: ${fmt(F1)} N + ${fmt(F2)} N = <b>${fmt(L)} N</b>. W prawo: <b>${fmt(P)} N</b>. `+(Rw?`Siły mają przeciwne zwroty, więc odejmujemy: ${fmt(Math.max(L,P))} N − ${fmt(Math.min(L,P))} N = <b>${fmt(Math.abs(Rw))} N</b>, zwrot ${Rw>0?'w prawo, jak siła Niui':'w lewo, jak siły kotów'}.`:`Siły <b>się równoważą</b>: wypadkowa jest zerowa i lina stoi w miejscu, choć wszyscy ciągną z całych sił.`)
+    +(won?` <b>${rw?'Niua wygrywa!':'Koty wygrywają!'}</b>`:'');
+}
+$('#tugGo').addEventListener('click',()=>{
+  if(Math.abs(G.x)>=60||G.run){G.run=false;G.x=0;G.t=0;$('#tugGo').textContent='Ciągnijcie!';tug();return}
+  G.run=true;G.t=0;$('#tugGo').textContent='Od nowa';
+  const step=()=>{if(!G.run)return;const Rw=+$('#f3').value-$('#f1').value-$('#f2').value;G.x=Math.max(-60,Math.min(60,G.x+Rw*.015));tug();if(Math.abs(G.x)>=60){G.run=false;return}requestAnimationFrame(step)};
+  if(reduce){const Rw=+$('#f3').value-$('#f1').value-$('#f2').value;G.x=Rw?Math.sign(Rw)*60:0;G.run=false;tug()}else step();
+});
+['#f1','#f2','#f3'].forEach(s=>$(s).addEventListener('input',()=>{if(Math.abs(G.x)>=60){G.x=0;$('#tugGo').textContent='Ciągnijcie!'}tug()}));
+
+/* ---------- II zasada ---------- */
+const SURF=[{n:'lód',mu:.05,c:'#d3efff',d:'#9fd2e6'},{n:'parkiet',mu:.2,c:'#e0b07a',d:'#b98450'},{n:'dywan',mu:.4,c:'#d97a7a',d:'#b45555'},{n:'piasek',mu:.6,c:'#ecd59a',d:'#c9a85a'}];
+$('#surf').innerHTML=SURF.map((s,i)=>`<option value="${i}">${s.n}</option>`).join('');$('#surf').value='1';
+const N={t:0,run:false};
+const nv=()=>{const F=+$('#fn').value,m=+$('#mn').value,su=SURF[+$('#surf').value],Tm=su.mu*m*10,mv=F>Tm+1e-9,T=mv?Tm:F,a=(F-T)/m;return {F,m,su,Tm,mv,T,a}};
+function newton(){
+  const {F,m,su,Tm,mv,T,a}=nv(),t=N.t,s=a*t*t/2,sm=Math.max(a*8,2);
+  $('#ofn').textContent=fmt(F)+' N';$('#omn').textContent=fmt(m)+' kg';
+  const X=d=>40+d/sm*300,x=X(s),fy=268,bw=56+m*.6,bh=36+m*.4;
+  let tex='';for(let i=0;i<30;i++){const xx=i*20;tex+=su.n==='piasek'?`<circle cx="${xx+5}" cy="${fy+8+(i%3)*5}" r="2" fill="${su.d}"/>`:su.n==='parkiet'?`<path d="M${xx*2} ${fy}v26" stroke="${su.d}" stroke-width="2"/>`:su.n==='dywan'?`<path d="M${xx} ${fy+6}l5 6l5 -6" stroke="${su.d}" stroke-width="2" fill="none"/>`:`<path d="M${xx} ${fy+14}l14 -6" stroke="#fff" stroke-width="2"/>`}
+  let gh='';if(a>0)for(let k=1;k<=Math.floor(t+1e-9);k++){const g=X(a*k*k/2);gh+=`<rect x="${g}" y="${fy-bh}" width="${bw}" height="${bh}" rx="4" fill="none" stroke="var(--soft)" stroke-dasharray="4 4"/><text class="s" x="${g+bw/2}" y="${fy-bh-8}" text-anchor="middle">${k} s</text>`}
+  const dx=x+bw+96,k=.8;
+  $('#svNewton').innerHTML=`
+  <rect x="0" y="${fy}" width="600" height="30" fill="${su.c}"/>${tex}
+  <text class="s" x="590" y="${fy+48}" text-anchor="end">${su.n}</text>
+  ${gh}
+  <path d="M${x+bw} ${fy-bh/2}L${dx-26} ${fy-60}" stroke="#b07800" stroke-width="4"/>
+  ${put(cat(WOJ,a>1.5&&t>0?{eyes:'happy',mouth:'open',paw:'up',acc:'scarf'}:{eyes:'sly',mouth:'smirk',brows:'up',acc:'scarf'}),x+bw/2,fy-bh+6,.3)}
+  <rect x="${x}" y="${fy-bh}" width="${bw}" height="${bh}" rx="4" fill="#c79a64" stroke="#8a6234" stroke-width="2.5"/><path d="M${x+6} ${fy-bh+6}L${x+bw-6} ${fy-6}M${x+bw-6} ${fy-bh+6}L${x+6} ${fy-6}" stroke="#8a6234" stroke-width="2"/>
+  ${put(dog(F>=150?{eyes:'open',mouth:'closed',brows:'worried',tilt:-10}:mv?{eyes:'happy',tilt:-6}:{eyes:'open',mouth:'closed',tilt:8}),dx,fy,.24)}
+  ${F>0?arr(x+bw,fy-bh-4,x+bw+F*k,fy-bh-4,'ar',4)+`<text x="${x+bw+F*k}" y="${fy-bh-14}" text-anchor="middle">F</text>`:''}
+  ${T>0?arr(x,fy-6,x-T*k,fy-6,'ag',4)+`<text x="${Math.max(12,x-T*k-6)}" y="${fy-14}" text-anchor="end">T</text>`:''}
+  ${F-T>0?arr(x+bw/2,fy-bh-70,x+bw/2+(F-T)*k,fy-bh-70,'ay',6)+`<text x="${x+bw/2}" y="${fy-bh-82}">F<tspan font-size="11" dy="4">w</tspan></text>`:''}`;
+  $('#rN').innerHTML=`<dt>Siła ciągu F</dt><dd>${fmt(F)} N</dd><dt>Tarcie T</dt><dd>${fmt(T,1)} N</dd><dt>Wypadkowa F<sub>w</sub> = F − T</dt><dd>${fmt(F-T,1)} N</dd><dt>Przyspieszenie a = F<sub>w</sub> / m</dt><dd>${fmt(a,2)} m/s²</dd>${t>0?`<dt>Po ${fmt(t,1)} s: prędkość</dt><dd>${fmt(a*t,1)} m/s</dd>`:''}`;
+  $('#rNs').innerHTML=mv?`Tarcie na podłożu „${su.n}” sięga najwyżej ${fmt(Tm,1)} N. Niua ciągnie mocniej, więc skrzynia rusza z przyspieszeniem <b>${fmt(F-T,1)} N : ${fmt(m)} kg = ${fmt(a,2)} m/s²</b>. Większa masa to mniejsze przyspieszenie.`
+    :`<b>Skrzynia stoi.</b> Tarcie równoważy siłę ciągu, wypadkowa jest zerowa (I zasada dynamiki). Na podłożu „${su.n}” Niua musi ciągnąć mocniej niż ${fmt(Tm,1)} N.`;
+}
+$('#newGo').addEventListener('click',()=>{N.t=0;N.run=true;loop(N,newton,()=>4)});
+['#fn','#mn'].forEach(s=>$(s).addEventListener('input',()=>{N.run=false;N.t=0;newton()}));$('#surf').addEventListener('change',()=>{N.run=false;N.t=0;newton()});
+
+/* ---------- III zasada ---------- */
+const H={t:0,run:false};
+function third(){
+  const mW=+$('#mw').value,mD=+$('#md').value,F=+$('#fp').value,aW=F/mW,aD=F/mD,tp=.5,vW=aW*tp,vD=aD*tp;
+  $('#omw').textContent=fmt(mW)+' kg';$('#omd').textContent=fmt(mD)+' kg';$('#ofp').textContent=fmt(F)+' N';
+  const pos=(a,v,t)=>t<tp?a*t*t/2:a*tp*tp/2+v*(t-tp),t=H.t,sW=pos(aW,vW,t),sD=pos(aD,vD,t),sm=pos(aW,vW,3),k=230/Math.max(sm,.1);
+  const xw=262-sW*k,xd=338+sD*k,fy=250,push=t<tp;
+  const board=(x,w)=>`<rect x="${x-w/2}" y="${fy-22}" width="${w}" height="8" rx="4" fill="var(--red)"/>${wheel(x-w/2+12,fy-8,7)}${wheel(x+w/2-12,fy-8,7)}`;
+  const L=F*.9;
+  $('#svThird').innerHTML=`<rect x="0" y="${fy}" width="600" height="14" fill="var(--line)"/>
+  ${put(cat(WOJ,t>0?{eyes:'happy',mouth:'open',paw:'up',acc:'scarf'}:{eyes:'sly',mouth:'smirk',brows:'up',paw:'up',acc:'scarf'}),xw,fy-20,.34)}${board(xw,70)}
+  ${put(dog(t>0?{eyes:'happy',tilt:-6}:{eyes:'open',mouth:'closed',tilt:6}),xd+10,fy-20,.24)}${board(xd+10,100)}
+  ${push?arr(xw,150,xw-L,150,'ar',5)+`<text x="${xw-L/2}" y="138" text-anchor="middle">${fmt(F)} N</text>`+arr(xd,150,xd+L,150,'ar',5)+`<text x="${xd+L/2}" y="138" text-anchor="middle">${fmt(F)} N</text>`:''}
+  ${t>0?`<text x="${xw}" y="${fy+40}" text-anchor="middle" style="fill:var(--cw)">${fmt(sW,1)} m</text><text x="${xd+10}" y="${fy+40}" text-anchor="middle" style="fill:var(--cn)">${fmt(sD,1)} m</text>`:''}`;
+  $('#rH').innerHTML=`<dt>Siła na Wojtusia</dt><dd>${fmt(F)} N ←</dd><dt>Siła na Niuę</dt><dd>${fmt(F)} N →</dd><dt>Przyspieszenie Wojtusia</dt><dd>${fmt(aW,1)} m/s²</dd><dt>Przyspieszenie Niui</dt><dd>${fmt(aD,1)} m/s²</dd><dt>Prędkość po odepchnięciu</dt><dd>${fmt(vW,1)} i ${fmt(vD,1)} m/s</dd>`;
+  $('#rHs').innerHTML=`Siły są <b>równe co do wartości i przeciwnie skierowane</b> (III zasada). Ale Niua ma ${fmt(mD/mW,1)} razy większą masę, więc dostaje ${fmt(mD/mW,1)} razy mniejsze przyspieszenie (II zasada). Te dwie siły się nie równoważą, bo działają na <b>różne ciała</b>.`;
+}
+$('#thGo').addEventListener('click',()=>{H.t=0;H.run=true;loop(H,third,()=>3)});
+['#mw','#md','#fp'].forEach(s=>$(s).addEventListener('input',()=>{H.run=false;H.t=0;third()}));
+
+/* ---------- Zakładki ---------- */
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  const sec=b.closest('section');
+  sec.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));
+  sec.querySelectorAll('.sim[data-p]').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);
+}));
+
+/* ---------- Zadania ---------- */
+const carMini=(x,y,c='var(--waterd)')=>`<g transform="translate(${x} ${y})"><path d="M-26 -14Q-24 -30 -10 -30H12Q24 -30 26 -14Z" fill="${c}"/><rect x="-30" y="-18" width="62" height="12" rx="5" fill="${c}"/>${wheel(-16,-5,7)}${wheel(18,-5,7)}</g>`;
+const T=[
+/* ===== Ruch i prędkość ===== */
+{id:'R1',sec:'r',title:'Sprint Wojtusia',type:'num',ans:3,unit:'m/s',
+ fig:`<path d="M10 92H230" stroke="var(--ink)" stroke-width="3"/><path d="M20 92V50M220 92V50" stroke="var(--ink)" stroke-width="2"/><path d="M220 50h14v9h-14z" fill="var(--red)"/>${put(cat(WOJ,{eyes:'happy',mouth:'open',paw:'up',acc:'scarf'}),60,92,.22)}${arr(120,110,22,110,'ag',2)}${arr(120,110,218,110,'ag',2)}<rect x="100" y="102" width="40" height="14" fill="var(--bg)"/><text class="s" x="120" y="113" text-anchor="middle">120 m</text><text x="130" y="40">t = 40 s</text>`,
+ q:'Wojtuś przebiegł przez cały ogród, 120 m, w ciągu 40 s ruchem jednostajnym. Z jaką prędkością biegł?',
+ hint:'Prędkość to droga podzielona przez czas: v = s / t.',
+ sol:'v = s / t = 120 m : 40 s = <b>3 m/s</b>. Co sekundę Wojtuś przebiegał 3 metry.',
+ miss:[[4800,'Drogę trzeba podzielić przez czas, a nie pomnożyć.'],[0.33,'Odwrotnie: droga przez czas, nie czas przez drogę.']]},
+{id:'R2',sec:'r',title:'Licznik w aucie',type:'num',ans:20,unit:'m/s',
+ fig:`<path d="M40 100A60 60 0 0 1 160 100" fill="none" stroke="var(--ink)" stroke-width="5"/>${[0,30,60,90,120].map(v=>{const a=Math.PI*(1-v/120);return `<line x1="${100+60*Math.cos(a)}" y1="${100-60*Math.sin(a)}" x2="${100+48*Math.cos(a)}" y2="${100-48*Math.sin(a)}" stroke="var(--ink)" stroke-width="2"/>`}).join('')}<line x1="100" y1="100" x2="${100+50*Math.cos(Math.PI*.4)}" y2="${100-50*Math.sin(Math.PI*.4)}" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="var(--red)"/><text x="100" y="118" text-anchor="middle">72 km/h</text><text x="176" y="76" style="font-size:20px">= ? m/s</text>`,
+ q:'Tusia jedzie z Wojtusiem do weterynarza. Licznik w aucie pokazuje 72 km/h. Ile to metrów na sekundę?',
+ hint:'1 m/s = 3,6 km/h. Żeby zamienić km/h na m/s, podziel przez 3,6.',
+ sol:'72 km/h = 72 000 m : 3600 s = <b>20 m/s</b>. Szybciej: 72 : 3,6 = 20.',
+ miss:[[259.2,'Pomnożyłeś przez 3,6. Z km/h na m/s trzeba dzielić.'],[72000,'To liczba metrów w ciągu godziny. Podziel jeszcze przez 3600 s.']]},
+{id:'R3',sec:'r',title:'Niua na spacerze',type:'num',ans:600,unit:'m',
+ fig:`<path d="M10 104H230" stroke="var(--ink)" stroke-width="3"/>${put(dog({eyes:'happy',tilt:6}),50,104,.18)}${arr(110,30,180,30,'ar',3)}<text x="110" y="20">v = 5 m/s</text><text x="120" y="66">t = 2 min</text><text x="120" y="88">s = ?</text>`,
+ q:'Niua biegnie za piłką ze stałą prędkością 5 m/s przez 2 minuty. Jaką drogę przebiegnie?',
+ hint:'Najpierw zamień minuty na sekundy, potem użyj wzoru s = v · t.',
+ sol:'t = 2 min = 120 s. s = v · t = 5 m/s · 120 s = <b>600 m</b>.',
+ miss:[[10,'Zamień minuty na sekundy: 2 min = 120 s.'],[24,'Pomnóż prędkość przez czas, nie dziel.']]},
+{id:'R4',sec:'r',title:'Dwie proste na wykresie',type:'mc',ans:0,opts:['Wojtuś (linia A)','Niua (linia B)','Oboje tak samo szybko','Nie da się tego odczytać z wykresu'],
+ fig:`<path d="M30 10V104H228" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text class="s" x="36" y="16">s</text><text class="s" x="226" y="98" text-anchor="end">t</text><path d="M30 104L130 22" stroke="var(--cw)" stroke-width="4" stroke-linecap="round"/><path d="M30 104L214 52" stroke="var(--cn)" stroke-width="4" stroke-linecap="round"/><text x="138" y="26" style="fill:var(--cw)">A</text><text x="206" y="44" style="fill:var(--cn)">B</text>`,
+ q:'Na wykresie drogi od czasu s(t) pokazano ruch Wojtusia (A) i Niui (B). Kto porusza się z większą prędkością?',
+ hint:'Wybierz dowolny czas t na osi poziomej. Kto w tym samym czasie przebył dłuższą drogę?',
+ sol:'Linia A jest <b>bardziej stroma</b>: w tym samym czasie Wojtuś przebywa dłuższą drogę, więc ma większą prędkość. Sprawdź w symulacji „Wyścig na 100 m”.'},
+{id:'R5',sec:'r',title:'Tam i z powrotem',type:'num',ans:2,unit:'m/s',
+ fig:`${put(cat(TUSIA,{eyes:'open',mouth:'w',acc:'pearls'}),30,112,.22)}<path d="M196 96L214 82L232 96V112H196Z" fill="var(--sun)" stroke="#b07800" stroke-width="2"/><text class="s" x="214" y="74" text-anchor="middle">sklep</text>${arr(60,34,214,34,'ar',3)}<text class="s" x="137" y="26" text-anchor="middle">300 m w 100 s</text>${arr(190,64,60,64,'av',3)}<text class="s" x="125" y="84" text-anchor="middle">300 m w 200 s</text>`,
+ q:'Tusia poszła do sklepu zoologicznego: 300 m w 100 s. Wracała z ciężkimi zakupami: 300 m w 200 s. Jaka była jej prędkość średnia na całej trasie?',
+ hint:'Prędkość średnia to cała droga podzielona przez cały czas. Nie licz średniej z dwóch prędkości!',
+ sol:'Cała droga: 300 m + 300 m = 600 m. Cały czas: 100 s + 200 s = 300 s. v<sub>śr</sub> = 600 m : 300 s = <b>2 m/s</b>.',
+ miss:[[2.25,'To średnia z prędkości 3 m/s i 1,5 m/s. Podziel całą drogę przez cały czas.'],[3,'To prędkość tylko w drodze do sklepu.']]},
+{id:'R6',sec:'r',title:'Wojtuś w pociągu',type:'mc',ans:1,opts:['Względem drzew za oknem','Względem fotela, na którym siedzi','Względem peronu stacji','Względem Tusi, która macha z peronu'],
+ fig:`<path d="M0 104H240" stroke="var(--ink)" stroke-width="3"/>${put(cat(WOJ,{eyes:'happy',mouth:'smile',acc:'scarf'}),46,74,.18)}<path d="M10 30H160Q172 30 172 44V92H10Z" fill="none"/><rect x="10" y="62" width="160" height="30" fill="var(--waterd)"/><path d="M10 30H158Q172 30 172 44V62H10Z" fill="none" stroke="var(--waterd)" stroke-width="6"/><rect x="10" y="26" width="6" height="40" fill="var(--waterd)"/><rect x="74" y="30" width="6" height="34" fill="var(--waterd)"/>${wheel(40,96)}${wheel(140,96)}${arr(80,16,150,16,'ar',3)}<rect x="208" y="70" width="8" height="34" fill="#8a6234"/><circle cx="212" cy="58" r="20" fill="#2bb673"/>`,
+ q:'Wojtuś siedzi w jadącym pociągu i patrzy przez okno. Względem czego Wojtuś jest w spoczynku?',
+ hint:'Ruch jest względny. Od czego odległość Wojtusia się nie zmienia, gdy pociąg jedzie?',
+ sol:'Wojtuś nie zmienia położenia <b>względem fotela</b> i całego pociągu, więc względem nich spoczywa. Względem drzew, peronu i Tusi porusza się razem z pociągiem. Dlatego zawsze mówimy, względem czego opisujemy ruch.'},
+{id:'R7',sec:'r',title:'Pomiar stoperem',type:'num',ans:4.2,unit:'s',
+ fig:`<circle cx="56" cy="66" r="38" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/><rect x="50" y="18" width="12" height="10" rx="2" fill="var(--ink)"/><line x1="56" y1="66" x2="76" y2="42" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/><circle cx="56" cy="66" r="4" fill="var(--red)"/>${['4,1 s','4,3 s','4,2 s','4,0 s','4,4 s'].map((v,i)=>`<text x="130" y="${22+i*20}">${i+1}. ${v}</text>`).join('')}`,
+ q:'Wojtuś pięć razy zmierzył stoperem, w jakim czasie Niua przebiega przez pokój: 4,1 s; 4,3 s; 4,2 s; 4,0 s; 4,4 s. Jaki jest średni wynik pomiaru?',
+ hint:'Dodaj wszystkie wyniki i podziel sumę przez liczbę pomiarów.',
+ sol:'(4,1 + 4,3 + 4,2 + 4,0 + 4,4) s : 5 = 21,0 s : 5 = <b>4,2 s</b>. Pomiar powtarzamy kilka razy, bo każdy ma niepewność, np. przez nasz czas reakcji. Tu wyniki różnią się od średniej najwyżej o 0,2 s.',
+ miss:[[21,'To suma wyników. Podziel ją jeszcze przez liczbę pomiarów, czyli 5.']]},
+
+/* ===== Ruch zmienny ===== */
+{id:'Z1',sec:'p',title:'Auto rusza spod świateł',type:'num',ans:4,unit:'m/s²',
+ fig:`<path d="M0 100H240" stroke="var(--ink)" stroke-width="3"/>${carMini(40,100)}${carMini(196,100,'var(--red)')}<text x="40" y="54" text-anchor="middle">v = 0</text><text x="196" y="54" text-anchor="middle">20 m/s</text>${arr(78,40,156,40,'ag',2)}<text x="117" y="30" text-anchor="middle">5 s</text>`,
+ q:'Auto stoi na światłach. Po zapaleniu zielonego rozpędza się jednostajnie i po 5 s ma prędkość 20 m/s. Jakie ma przyspieszenie?',
+ hint:'a = Δv / Δt: o ile wzrosła prędkość, podzielone przez czas.',
+ sol:'a = Δv / Δt = (20 m/s − 0) : 5 s = <b>4 m/s²</b>. Co sekundę prędkość rosła o 4 m/s.',
+ miss:[[100,'Prędkość trzeba podzielić przez czas, a nie pomnożyć.'],[0.25,'Odwrotnie: zmiana prędkości przez czas.']]},
+{id:'Z2',sec:'p',title:'Sanki z górki',type:'num',ans:8,unit:'m/s',
+ fig:`<path d="M0 24L240 110V120H0Z" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><g transform="translate(64 47) rotate(19.7)">${put(cat(WOJ,{eyes:'wide',mouth:'open',paw:'up',acc:'scarf'}),0,-6,.17)}<rect x="-24" y="-8" width="48" height="7" rx="3" fill="var(--red)"/><path d="M-26 2H24Q32 2 30 -8" fill="none" stroke="var(--ink)" stroke-width="2.5"/></g><text x="130" y="20">v₀ = 0</text><text x="130" y="38">a = 2 m/s²</text><text x="130" y="56">t = 4 s, v = ?</text>`,
+ q:'Wojtuś zjeżdża na sankach z górki. Startuje z miejsca i jedzie z przyspieszeniem 2 m/s². Jaką prędkość będzie miał po 4 sekundach?',
+ hint:'Prędkość rośnie co sekundę o 2 m/s. Ile urośnie przez 4 sekundy? v = a · t.',
+ sol:'v = a · t = 2 m/s² · 4 s = <b>8 m/s</b>. To prawie 29 km/h, więc Tusia już biegnie za nim.',
+ miss:[[16,'Drogi w tym zadaniu nie liczymy. Prędkość to v = a · t.'],[2,'To przyspieszenie. Pomnóż je przez czas.']]},
+{id:'Z3',sec:'p',title:'Droga z wykresu',type:'num',ans:20,unit:'m',
+ fig:`<path d="M40 104L200 24V104Z" fill="var(--waterd)" opacity=".22"/><path d="M40 8V104H226" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M40 104L200 24" stroke="var(--waterd)" stroke-width="4" stroke-linecap="round"/><path d="M40 24H200V104" fill="none" stroke="var(--soft)" stroke-dasharray="4 4"/>${[1,2,3,4].map(i=>`<text class="s" x="${40+i*40}" y="117" text-anchor="middle">${i}</text>`).join('')}<text class="s" x="34" y="28" text-anchor="end">10</text><text class="s" x="34" y="108" text-anchor="end">0</text><text class="s" x="46" y="14">v [m/s]</text><text class="s" x="232" y="100" text-anchor="end">t [s]</text>`,
+ q:'Wykres pokazuje, jak rosła prędkość roweru. Jaką drogę przejechał rower w ciągu tych 4 sekund?',
+ hint:'Droga to pole pod wykresem v(t). Tutaj to trójkąt: pole = podstawa · wysokość : 2.',
+ sol:'Pole trójkąta = 4 s · 10 m/s : 2 = <b>20 m</b>. To samo daje wzór s = a · t² / 2, gdzie a = 10 : 4 = 2,5 m/s².',
+ miss:[[40,'To pole całego prostokąta. Pod wykresem jest tylko trójkąt, czyli połowa.'],[10,'Odczytałeś prędkość. Pytamy o drogę, czyli pole pod wykresem.']]},
+{id:'Z4',sec:'p',title:'Zdjęcie co sekundę',type:'mc',ans:1,opts:['Wiersz A','Wiersz B','Wiersz C','Żaden z nich'],
+ fig:`${[['A',[30,78,126,174,222]],['B',[30,42,78,138,222]],['C',[30,114,174,210,222]]].map(([n,xs],r)=>`<text x="12" y="${28+r*36}">${n}</text><path d="M34 ${24+r*36}H226" stroke="var(--line)" stroke-width="2"/>`+xs.map(x=>`<circle cx="${x}" cy="${24+r*36}" r="4.5" fill="var(--sun)" stroke="var(--ink)" stroke-width="1.5"/>`).join('')).join('')}`,
+ q:'Kropki pokazują położenie piłki fotografowanej co 1 sekundę. Piłka toczy się w prawo. Który wiersz przedstawia ruch jednostajnie przyspieszony?',
+ hint:'W ruchu przyspieszonym w każdej kolejnej sekundzie ciało przebywa coraz dłuższą drogę.',
+ sol:'W wierszu B odstępy <b>rosną</b>, i to w stosunku 1 : 3 : 5 : 7, typowym dla ruchu jednostajnie przyspieszonego od zera. A to ruch jednostajny (równe odstępy), C to ruch opóźniony (odstępy maleją).'},
+{id:'Z5',sec:'p',title:'Hamowanie roweru',type:'num',ans:2,unit:'m/s',
+ fig:`<path d="M0 104H240" stroke="var(--ink)" stroke-width="3"/><g transform="translate(70 0)"><circle cx="-26" cy="84" r="18" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="26" cy="84" r="18" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M-26 84L-6 56H18L26 84M-6 56L0 84H-26M14 44L18 56M10 44h10" fill="none" stroke="var(--red)" stroke-width="4" stroke-linejoin="round"/></g><text x="130" y="40">6 m/s → 0</text><text x="130" y="64">w ciągu 3 s</text>`,
+ q:'Rowerzysta jedzie z prędkością 6 m/s i hamuje jednostajnie. Zatrzymuje się po 3 s. O ile m/s maleje jego prędkość w każdej sekundzie?',
+ hint:'Prędkość spadła o 6 m/s w ciągu 3 s. Podziel jedno przez drugie.',
+ sol:'Δv = 6 m/s, Δt = 3 s, więc prędkość maleje o 6 : 3 = <b>2 m/s co sekundę</b>. To ruch jednostajnie opóźniony z opóźnieniem 2 m/s². Ustaw v₀ = 6 i a = −2 w symulacji i sprawdź.',
+ miss:[[18,'Pomnożyłeś. Zmianę prędkości trzeba podzielić przez czas.'],[-2,'Podaj, o ile maleje, czyli liczbę dodatnią.']]},
+{id:'Z6',sec:'p',title:'Kolejne sekundy',type:'mc',ans:1,opts:['1 : 2 : 3 : 4','1 : 3 : 5 : 7','1 : 4 : 9 : 16','1 : 1 : 1 : 1'],
+ fig:`<path d="M0 100H240" stroke="var(--ink)" stroke-width="3"/>${carMini(26,100)}<text x="26" y="60" text-anchor="middle" class="s">v₀ = 0</text>${['1. s','2. s','3. s','4. s'].map((n,i)=>`<path d="M${66+i*42} 74v12M${108+i*42} 74v12" stroke="var(--ink)" stroke-width="2"/><path d="M${68+i*42} 80H${106+i*42}" stroke="var(--sun)" stroke-width="4"/><text class="s" x="${87+i*42}" y="68" text-anchor="middle">${n}</text><text x="${87+i*42}" y="46" text-anchor="middle">?</text>`).join('')}`,
+ q:'Autko rusza z miejsca ruchem jednostajnie przyspieszonym. W jakim stosunku są drogi przebyte w 1., 2., 3. i 4. sekundzie ruchu?',
+ hint:'Uruchom symulację z v₀ = 0 i dowolnym dodatnim a. Spójrz na listę „drogi w kolejnych sekundach”.',
+ sol:'Drogi w kolejnych sekundach mają się jak <b>kolejne liczby nieparzyste: 1 : 3 : 5 : 7</b>. Natomiast drogi liczone od startu (po 1, 2, 3, 4 s) mają się jak 1 : 4 : 9 : 16.'},
+
+/* ===== Siły ===== */
+{id:'S1',sec:'s',title:'Pchamy razem',type:'num',ans:50,unit:'N',
+ fig:`<path d="M0 104H240" stroke="var(--ink)" stroke-width="3"/><rect x="134" y="50" width="76" height="54" rx="4" fill="#c79a64" stroke="#8a6234" stroke-width="2.5"/>${arr(56,64,130,64,'ar',4)}<text x="10" y="58">Wojtuś 30 N</text>${arr(76,90,130,90,'ar',4)}<text x="12" y="100" class="s">Tusia 20 N</text><text x="172" y="38" text-anchor="middle">F<tspan font-size="10" dy="4">w</tspan><tspan dy="-4"> = ?</tspan></text>`,
+ q:'Wojtuś pcha karton siłą 30 N, a Tusia pomaga mu, pchając w tę samą stronę siłą 20 N. Jaka jest wartość siły wypadkowej?',
+ hint:'Gdy siły mają ten sam kierunek i zwrot, dodajemy ich wartości.',
+ sol:'Siły o tym samym zwrocie się dodają: F<sub>w</sub> = 30 N + 20 N = <b>50 N</b>, zwrot taki sam jak obu sił.',
+ miss:[[10,'Te siły działają w tę samą stronę, więc się dodają, a nie odejmują.']]},
+{id:'S2',sec:'s',title:'Przeciąganie liny',type:'num',ans:50,unit:'N',
+ fig:`<path d="M20 64H220" stroke="#b07800" stroke-width="5" stroke-linecap="round"/><path d="M120 64l-7 16h14z" fill="var(--red)"/>${arr(112,40,30,40,'ar',3)}<text x="8" y="26" class="s">Wojtuś 40 N + Tusia 60 N</text>${arr(128,96,220,96,'ar',3)}<text x="232" y="116" class="s" text-anchor="end">Niua 150 N</text>`,
+ q:'Wojtuś (40 N) i Tusia (60 N) ciągną linę w lewo, a Niua ciągnie w prawo siłą 150 N. Jaka jest wartość siły wypadkowej?',
+ hint:'Najpierw dodaj siły kotów. Potem odejmij mniejszą siłę od większej, bo zwroty są przeciwne.',
+ sol:'W lewo: 40 N + 60 N = 100 N. W prawo: 150 N. F<sub>w</sub> = 150 N − 100 N = <b>50 N</b>, zwrot w prawo, więc wygrywa Niua. Sprawdź w symulacji.',
+ miss:[[250,'Siły kotów i Niui mają przeciwne zwroty: trzeba je odjąć.'],[100,'To tylko siła kotów. Porównaj ją z siłą Niui.']]},
+{id:'S3',sec:'s',title:'Książka na stole',type:'mc',ans:1,opts:['Równa ciężarowi książki, skierowana w dół','Równa zeru','Skierowana w górę','Zależy od grubości książki'],
+ fig:`<rect x="30" y="74" width="180" height="10" fill="#b98450"/><rect x="44" y="84" width="10" height="34" fill="#b98450"/><rect x="186" y="84" width="10" height="34" fill="#b98450"/><rect x="90" y="56" width="70" height="18" rx="2" fill="var(--waterd)"/><rect x="94" y="60" width="62" height="3" fill="#fff" opacity=".7"/>${arr(112,65,112,112,'ar',4)}${arr(138,65,138,18,'ay',4)}<text x="102" y="104" text-anchor="end">Q</text><text x="148" y="26">R</text>`,
+ q:'Książka leży nieruchomo na stole. Działają na nią ciężar Q i siła nacisku stołu R. Jaka jest wypadkowa tych sił?',
+ hint:'Książka się nie rusza. Co mówi o tym I zasada dynamiki?',
+ sol:'Ciężar i siła nacisku stołu mają równe wartości i przeciwne zwroty, więc <b>się równoważą: wypadkowa = 0</b>. Dlatego książka pozostaje w spoczynku.'},
+{id:'S4',sec:'s',title:'Niua na wadze',type:'num',ans:450,unit:'N',
+ fig:`<rect x="30" y="100" width="110" height="14" rx="4" fill="var(--metal)" stroke="var(--metald)"/><rect x="74" y="103" width="22" height="8" rx="2" fill="#fff"/>${put(dog({eyes:'happy',tilt:-6}),80,100,.19)}<text x="156" y="48">m = 45 kg</text><text x="156" y="76">Q = ?</text>`,
+ q:'Niua stanęła na wadze, która pokazała 45 kg. Jaki jest ciężar Niui, czyli z jaką siłą Ziemia ją przyciąga?',
+ hint:'Ciężar to Q = m · g, a g = 10 N/kg.',
+ sol:'Q = m · g = 45 kg · 10 N/kg = <b>450 N</b>. Waga pokazuje masę w kilogramach, a ciężar to siła, mierzona w niutonach.',
+ miss:[[45,'45 kg to masa. Ciężar to siła: pomnóż masę przez g.'],[4.5,'Masę trzeba pomnożyć przez g, a nie podzielić.']]},
+{id:'S5',sec:'s',title:'Siła jako wektor',type:'mc',ans:2,opts:['Tylko wartość','Wartość i jednostkę','Wartość, kierunek, zwrot i punkt przyłożenia','Tylko kierunek i zwrot'],
+ fig:`<path d="M0 104H240" stroke="var(--ink)" stroke-width="3"/><rect x="40" y="58" width="60" height="46" rx="4" fill="#c79a64" stroke="#8a6234" stroke-width="2.5"/><circle cx="100" cy="81" r="5" fill="var(--red)"/>${arr(100,81,200,81,'ar',4)}<text x="150" y="70" text-anchor="middle">F = 20 N</text>`,
+ q:'Tusia mówi: „Siła to nie tylko liczba!”. Co trzeba podać, żeby dokładnie opisać siłę?',
+ hint:'Strzałka siły ma długość, leży na jakiejś prostej, wskazuje jedną stronę i zaczyna się w jakimś punkcie.',
+ sol:'Siła jest wektorem. Opisują ją: <b>wartość</b> (długość strzałki), <b>kierunek</b> (prosta, na której leży), <b>zwrot</b> (w którą stronę wskazuje grot) i <b>punkt przyłożenia</b> (gdzie się zaczyna).'},
+{id:'S6',sec:'s',title:'Pchamy auto',type:'num',ans:400,unit:'N',
+ fig:`<path d="M0 108H240" stroke="var(--ink)" stroke-width="3"/>${carMini(150,108)}${arr(60,72,118,72,'ar',4)}<text x="6" y="66" class="s">300 N</text>${arr(70,94,118,94,'ar',4)}<text x="16" y="104" class="s">250 N</text>${arr(214,84,184,84,'ag',4)}<text x="236" y="70" class="s" text-anchor="end">opór 150 N</text>`,
+ q:'Dwie osoby pchają zepsute auto siłami 300 N i 250 N do przodu. Opory ruchu działają do tyłu siłą 150 N. Jaka jest wartość siły wypadkowej?',
+ hint:'Dodaj siły skierowane do przodu, a potem odejmij siłę skierowaną do tyłu.',
+ sol:'Do przodu: 300 N + 250 N = 550 N. Do tyłu: 150 N. F<sub>w</sub> = 550 N − 150 N = <b>400 N</b>, zwrot do przodu.',
+ miss:[[700,'Opór działa do tyłu, więc trzeba go odjąć.'],[550,'Nie zapomnij o oporze ruchu.']]},
+
+/* ===== Dynamika ===== */
+{id:'D1',sec:'d',title:'Wózek z zabawkami',type:'num',ans:5,unit:'m/s²',
+ fig:`<path d="M0 104H240" stroke="var(--ink)" stroke-width="3"/><rect x="80" y="62" width="70" height="30" rx="4" fill="var(--sun)" stroke="#b07800" stroke-width="2"/>${wheel(96,96)}${wheel(134,96)}<text x="115" y="82" text-anchor="middle" class="tk">4 kg</text>${arr(152,76,226,76,'ar',4)}<text x="190" y="64" text-anchor="middle">20 N</text><text x="40" y="40">a = ?</text>`,
+ q:'Na wózek o masie 4 kg działa wypadkowa siła 20 N. Jakie przyspieszenie uzyska wózek?',
+ hint:'II zasada dynamiki: a = F / m.',
+ sol:'a = F / m = 20 N : 4 kg = <b>5 m/s²</b>.',
+ miss:[[80,'Siłę trzeba podzielić przez masę, a nie pomnożyć.'],[0.2,'Odwrotnie: siła przez masę.']]},
+{id:'D2',sec:'d',title:'Wojtuś w koszyku',type:'num',ans:20,unit:'N',
+ fig:`<path d="M0 108H240" stroke="var(--ink)" stroke-width="3"/><g transform="translate(-40 0)">${put(cat(WOJ,{eyes:'sly',mouth:'smirk',brows:'up',paw:'up',acc:'scarf'}),110,70,.2)}<path d="M70 50H160L150 92H80Z" fill="none" stroke="var(--metald)" stroke-width="4"/><path d="M80 60H156M82 72H153M84 84H150" stroke="var(--metald)" stroke-width="2"/><path d="M160 50L176 40" stroke="var(--metald)" stroke-width="4"/>${wheel(90,100)}${wheel(142,100)}</g><text x="148" y="72">m = 50 kg</text><text x="148" y="92">a = 0,4 m/s²</text><text x="148" y="36">F = ?</text>`,
+ q:'Tusia pcha wózek z zakupami, w którym siedzi Wojtuś. Razem mają masę 50 kg. Jaka wypadkowa siła nada im przyspieszenie 0,4 m/s²?',
+ hint:'Przekształć II zasadę dynamiki: F = m · a.',
+ sol:'F = m · a = 50 kg · 0,4 m/s² = <b>20 N</b>.',
+ miss:[[125,'Masę trzeba pomnożyć przez przyspieszenie.']]},
+{id:'D3',sec:'d',title:'Hamujący autobus',type:'mc',ans:1,opts:['Bo autobus popycha ich do przodu','Z powodu bezwładności: ich ciała chcą dalej jechać z tą samą prędkością','Bo działa na nich siła ciężkości','Bo hamulce wytwarzają siłę ciągnącą pasażerów do przodu'],
+ fig:`<path d="M0 108H240" stroke="var(--ink)" stroke-width="3"/><rect x="20" y="30" width="190" height="66" rx="12" fill="var(--sun)"/>${[34,80,126].map(x=>`<rect x="${x}" y="40" width="38" height="26" rx="4" fill="#bfe4f7"/>`).join('')}<rect x="172" y="40" width="28" height="48" rx="4" fill="#bfe4f7"/>${wheel(56,98,10)}${wheel(176,98,10)}<g transform="rotate(18 60 66)"><circle cx="60" cy="50" r="7" fill="var(--ink)"/></g><g transform="rotate(18 106 66)"><circle cx="106" cy="50" r="7" fill="var(--ink)"/></g>${arr(150,18,80,18,'ag',3)}<text x="156" y="22" class="s">hamowanie</text>`,
+ q:'Autobus gwałtownie hamuje i pasażerowie pochylają się do przodu. Dlaczego?',
+ hint:'Pomyśl o I zasadzie dynamiki. Co robi ciało, na które nic go nie zatrzymuje?',
+ sol:'To <b>bezwładność</b>: ciała pasażerów dążą do zachowania swojej prędkości. Autobus zwalnia, a pasażerowie „chcą” jechać dalej, dopóki nie zatrzyma ich siła, np. od pasów lub uchwytu. Żadna siła nie pcha ich do przodu.'},
+{id:'D4',sec:'d',title:'Odpychanie na deskorolkach',type:'mc',ans:2,opts:['Niua działa na Wojtusia większą siłą','Wojtuś działa na Niuę większą siłą','Siły mają równe wartości i przeciwne zwroty','Siły się równoważą, więc nikt nie odjedzie'],
+ fig:`<path d="M0 108H240" stroke="var(--ink)" stroke-width="3"/>${put(cat(WOJ,{eyes:'sly',mouth:'smirk',paw:'up',acc:'scarf'}),70,92,.24)}<rect x="44" y="92" width="52" height="6" rx="3" fill="var(--red)"/>${wheel(54,102,5)}${wheel(86,102,5)}${put(dog({eyes:'happy',tilt:-6}),170,92,.17)}<rect x="136" y="92" width="70" height="6" rx="3" fill="var(--red)"/>${wheel(146,102,5)}${wheel(196,102,5)}<text x="70" y="14" text-anchor="middle" class="s">6 kg</text><text x="170" y="14" text-anchor="middle" class="s">48 kg</text>`,
+ q:'Wojtuś (6 kg) i Niua (48 kg) stoją na deskorolkach i odpychają się od siebie. Co można powiedzieć o siłach, którymi działają na siebie nawzajem?',
+ hint:'III zasada dynamiki: każde działanie wywołuje przeciwdziałanie. Czy zależy ono od masy?',
+ sol:'Zgodnie z III zasadą siły wzajemnego oddziaływania mają <b>równe wartości i przeciwne zwroty</b>. Nie równoważą się, bo działają na różne ciała. Wojtuś odjedzie szybciej, bo ma 8 razy mniejszą masę, więc dostaje 8 razy większe przyspieszenie.'},
+{id:'D5',sec:'d',title:'Sanki z tarciem',type:'num',ans:3,unit:'m/s²',
+ fig:`<path d="M0 104H240" stroke="var(--ink)" stroke-width="3"/><rect x="60" y="78" width="70" height="12" rx="4" fill="var(--red)"/><path d="M56 98H132Q142 98 140 86" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M60 90v8M126 90v8" stroke="var(--ink)" stroke-width="3"/><text x="95" y="70" text-anchor="middle">10 kg</text><path d="M132 84L190 60" stroke="#b07800" stroke-width="3"/>${arr(190,60,232,42,'ar',4)}<text x="200" y="30" class="s">50 N</text>${arr(60,98,14,98,'ag',4)}<text x="10" y="88" class="s">T = 20 N</text>`,
+ q:'Niua ciągnie sanki o masie 10 kg siłą 50 N (poziomo). Tarcie działa przeciwnie i ma wartość 20 N. Jakie przyspieszenie mają sanki?',
+ hint:'Najpierw policz siłę wypadkową: F<sub>w</sub> = F − T. Potem a = F<sub>w</sub> / m.',
+ sol:'F<sub>w</sub> = 50 N − 20 N = 30 N. a = F<sub>w</sub> / m = 30 N : 10 kg = <b>3 m/s²</b>.',
+ miss:[[5,'Zapomniałeś o tarciu. Do II zasady bierzemy siłę wypadkową.'],[7,'Tarcie działa przeciwnie do siły ciągu, więc trzeba je odjąć.']]},
+{id:'D6',sec:'d',title:'Spadochron',type:'mc',ans:1,opts:['Spada coraz szybciej','Spada ruchem jednostajnym, ze stałą prędkością','Zatrzymuje się w powietrzu','Zaczyna lecieć do góry'],
+ fig:`<path d="M70 40Q120 -8 170 40Q145 30 120 40Q95 30 70 40Z" fill="var(--red)"/><path d="M72 40L114 86M168 40L126 86M120 40V86" stroke="var(--ink)" stroke-width="1.5"/>${put(cat(WOJ,{eyes:'wide',mouth:'o',paw:'up',acc:'scarf'}),120,116,.15)}${arr(190,74,190,34,'ay',4)}<text x="198" y="46" class="s">opór</text>${arr(190,74,190,114,'ar',4)}<text x="198" y="108" class="s">Q</text>`,
+ q:'Wojtuś opada na spadochronie (oczywiście z zabawkowej wieży). Siła oporu powietrza zrównała się już z jego ciężarem. Jak się teraz porusza?',
+ hint:'Gdy siły się równoważą, wypadkowa jest zerowa. Co wtedy mówi I zasada dynamiki o poruszającym się ciele?',
+ sol:'Wypadkowa jest zerowa, więc zgodnie z I zasadą dynamiki Wojtuś <b>porusza się dalej ruchem jednostajnym</b>, z prędkością, jaką już ma. Siły równoważące się nie zatrzymują ciała, tylko nie zmieniają jego prędkości.'}
+];
+
+const K='swiat-fizyki-ruch-v1';
+let st={tasks:{}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const S=id=>st.tasks[id]||(st.tasks[id]={wrong:0,hint:false,done:false,stars:0,bad:[],fb:'',fbc:'',sol:false});
+const starStr=s=>s.done?'★'.repeat(s.stars)+`<s>${'★'.repeat(3-s.stars)}</s>`:'<s>★★★</s>';
+function card(t){const s=S(t.id);return `<article class="task${s.done?' done':''}" id="t-${t.id}" data-id="${t.id}">
+<header><span class="tag">${t.id}</span><h3>${t.title}</h3><span class="stars" aria-label="Gwiazdki: ${s.stars}">${starStr(s)}</span></header>
+<svg class="mini" viewBox="0 0 240 120" aria-hidden="true">${t.fig}</svg>
+<p class="q">${t.q}</p>
+${t.type==='num'?`<div class="ans"><label class="sr" for="in-${t.id}">Odpowiedź do ${t.id}</label><input id="in-${t.id}" inputmode="decimal" autocomplete="off" placeholder="?" ${s.done?`disabled value="${fmt(t.ans,2)}"`:''}><span class="unit">${t.unit}</span></div>`
+:`<div class="opts">${t.opts.map((o,i)=>`<button class="opt${s.bad.includes(i)?' bad':''}${s.done&&i===t.ans?' good':''}" data-i="${i}" ${s.done||s.bad.includes(i)?'disabled':''}>${o}</button>`).join('')}</div>`}
+${s.done?'':`<div class="acts">${t.type==='num'?'<button class="btn go">Sprawdź</button>':''}<button class="btn ghost hint" ${s.hint?'disabled':''}>Podpowiedź</button>${s.wrong>=2?'<button class="btn ghost show">Pokaż rozwiązanie</button>':''}</div>`}
+<p class="fb ${s.fbc}" aria-live="polite">${s.fbc==="ok"?MS.ok:s.fbc==="no"&&s.fb!=="Wpisz liczbę."?MS.no:""}<span>${s.fb}</span></p>
+${s.hint&&!s.done?`<div class="hintbox">${MS.hint}<div><b>Niua przynosi podpowiedź</b>${t.hint}</div></div>`:''}
+${s.done?`<div class="sol"><b>Rozwiązanie</b>${t.sol}</div>`:''}
+</article>`}
+const SECS={r:'#tR',p:'#tP',s:'#tS',d:'#tD'};
+const render=()=>{Object.entries(SECS).forEach(([k,sel])=>{$(sel).innerHTML=T.filter(t=>t.sec===k).map(card).join('')});score()};
+const re=id=>{const t=T.find(x=>x.id===id),el=$('#t-'+id);el.outerHTML=card(t);score()};
+function score(){const tot=T.reduce((a,t)=>a+S(t.id).stars,0);$('#sc').textContent=`★ ${tot} / ${T.length*3}`;$('#scb').style.width=(tot/(T.length*3)*100)+'%'}
+const PRAISE=['Brawo! Jestem z ciebie dumna.','Wspaniale, kochanie!','Dokładnie tak!','Świetna robota!'];
+function win(t,s){s.done=true;s.stars=Math.max(1,3-s.wrong-(s.hint?1:0));s.fb=PRAISE[Math.floor(Math.random()*PRAISE.length)]+' +'+s.stars+' ★';s.fbc='ok'}
+function lose(t,s,msg){s.wrong++;s.fbc='no';s.fb=msg||(s.wrong===1?'Ups! Coś popsułem. Spróbuj jeszcze raz.':'Znowu ups! Weź podpowiedź od Niui albo zobacz rozwiązanie.')}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('.task');if(!el)return;const id=el.dataset.id,t=T.find(x=>x.id===id),s=S(id);
+  if(e.target.closest('.hint')){s.hint=true;re(id);save();return}
+  if(e.target.closest('.show')){s.done=true;s.stars=0;s.fb='Przeanalizuj rozwiązanie i spróbuj podobnego zadania.';s.fbc='';re(id);save();return}
+  const o=e.target.closest('.opt');
+  if(o&&!s.done){const i=+o.dataset.i;if(i===t.ans)win(t,s);else{s.bad.push(i);lose(t,s)}re(id);save();const n=$('#t-'+id+' .opt:not(:disabled)')||$('#t-'+id+' .fb');n&&n.focus&&n.focus({preventScroll:true});return}
+  if(e.target.closest('.go'))check(id);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.ans input')){check(e.target.closest('.task').dataset.id)}});
+function check(id){
+  const t=T.find(x=>x.id===id),s=S(id),inp=$('#in-'+id),raw=inp.value.trim().replace(/\s/g,'').replace(',','.');
+  const v=parseFloat(raw);
+  if(raw===''||isNaN(v)){s.fb='Wpisz liczbę.';s.fbc='no';re(id);return}
+  if(Math.abs(v-t.ans)<=Math.abs(t.ans)*.02)win(t,s);
+  else{const m=(t.miss||[]).find(([x])=>Math.abs(v-x)<=Math.abs(x)*.02);lose(t,s,m&&m[1])}
+  re(id);save();
+  if(!s.done){const n=$('#in-'+id);n.value=inp.value;n.focus({preventScroll:true})}
+}
+$('#reset').addEventListener('click',()=>{st={tasks:{}};save();render();location.hash='ruch'});
+window.claude?.hot?.snapshot?.(()=>st);
+const boot=d=>{
+  if(d&&d.tasks)st=d;else{try{const x=JSON.parse(localStorage.getItem(K)||'null');if(x&&x.tasks)st=x}catch(e){}}
+  render();race();units();acc();tug();newton();third();
+};
+window.parent!==window?boot(null):window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
+}
+</script>
+<style>.dz-next{display:flex;flex-wrap:wrap;gap:10px;width:100%;padding-top:14px;border-top:1px solid rgba(255,255,255,.25)}.dz-next .btn{background:#fff;color:#0c2a43}.dz-next .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}</style>
+<script>
+{
+const ME='ruch',NX=["energia", "Praca, moc i energia"];
+if(window.parent!==window){
+  const up=m=>{try{parent.postMessage(Object.assign({fizyka:1},m),'*')}catch(e){}};
+  const bar=document.querySelector('.bar'),pad=()=>{bar&&(document.documentElement.style.scrollPaddingTop=bar.offsetHeight+8+'px')};
+  pad();addEventListener('resize',pad);
+  const b=document.querySelector('.bar .brand');
+  if(b){b.textContent='‹ Spis działów';b.setAttribute('href','#spis');b.addEventListener('click',e=>{e.preventDefault();up({go:'spis'})})}
+  const f=document.querySelector('footer .wrap');
+  if(f){const n=document.createElement('nav');n.className='dz-next';n.setAttribute('aria-label','Inne działy');
+    n.innerHTML='<button class="btn ghost" data-go="spis">‹ Spis działów</button>'+(NX?'<button class="btn" data-go="'+NX[0]+'">Następny dział: '+NX[1]+' ›</button>':'');
+    n.addEventListener('click',e=>{const t=e.target.closest('[data-go]');t&&up({go:t.dataset.go})});f.appendChild(n)}
+  const sc=document.getElementById('sc');
+  if(sc){const s=()=>up({score:ME,t:sc.textContent});new MutationObserver(s).observe(sc,{childList:true,characterData:true,subtree:true});s()}
+  addEventListener('message',e=>{
+    if(e.source!==parent||!e.data||!e.data.fizyka)return;const d=e.data,r=document.documentElement;
+    if('theme' in d){d.theme?r.setAttribute('data-theme',d.theme):r.removeAttribute('data-theme')}
+    if(d.sec){const el=document.getElementById(d.sec);pad();el&&el.scrollIntoView()}
+  });
+}
+}
+</script>
+</body>
+</html>
