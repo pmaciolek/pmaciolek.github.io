@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gnojnica Wola ok. 1960</title>
+<meta name="claude:search" content="Interaktywny spacer 3D po wiejskiej zagrodzie w Gnojnicy Woli u schyłku lata około 1956–1960, odtworzonej z obrazu olejnego i pomiarów terenu. Można chodzić po podwórzu i obok tartaku, rozglądać się, przeskakiwać między ujęciami i zmieniać porę dnia: zachód słońca, mgła w dolinie, drzewa na wietrze. Wirtualny spacer, walkthrough, rekonstrukcja historyczna.">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%;overflow:hidden;background:#1d1712;color:#fff6e6;font:16px/1.4 Vollkorn,Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #ffb84d;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@500;700&display=swap"></head><body>
+<style>
+#v{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:grab}
+#load{position:fixed;inset:0;background:#1d1712 url(obraz.jpg) center/cover;transition:opacity .8s}#load.off{opacity:0;pointer-events:none}
+#msg{position:absolute;left:0;right:0;bottom:0;padding:70px 20px 28px;background:linear-gradient(transparent,#1d1712ee)}#bar{height:4px;background:#fff3;margin-top:10px;max-width:420px}#bar i{display:block;height:100%;width:0;background:#ff9f45}
+h1{position:fixed;left:16px;top:10px;margin:0;font-size:clamp(22px,5vw,34px);line-height:1.05;font-weight:700;text-shadow:0 1px 8px #000a;pointer-events:none}
+</style>
+<canvas id="v" aria-label="Widok 3D zagrody"></canvas>
+<div id="load"><div id="msg"><span id="txt">Wczytuję zagrodę…</span><div id="bar"><i></i></div></div></div>
+<h1>Gnojnica Wola, ok. 1956–1960</h1>
+<style>
+#ui{position:fixed;left:0;right:0;bottom:0;padding:8px 12px 12px;background:linear-gradient(transparent,#1d1712d9 45%)}
+#cams{display:flex;gap:8px;overflow-x:auto;padding:4px}#cams button{flex:0 0 104px;height:70px;border:2px solid #fff6;border-radius:4px;background-size:cover;background-position:center;padding:0;display:flex;align-items:end}#cams button[aria-pressed=true]{border-color:#ffb84d}#cams span{width:100%;background:#1d1712b8;font-size:13px;padding:1px 4px;text-align:left}
+#sun{display:flex;gap:12px;align-items:center;max-width:440px;height:44px;padding:0 4px;font-size:15px}#wind{height:36px;border:1px solid #fff6;border-radius:4px;background:#1d171299;padding:0 10px;font-size:14px;white-space:nowrap}#wind[aria-pressed=true]{border-color:#ffb84d}#sun input{flex:1;accent-color:#ff9f45;height:44px}
+#joy{position:fixed;left:18px;bottom:158px;width:104px;height:104px;border-radius:50%;border:2px solid #fff8;background:#1d171266;touch-action:none}#joy i{position:absolute;left:32px;top:32px;width:36px;height:36px;border-radius:50%;background:#fff6e6d9}
+#joy::after{content:"idź";position:absolute;left:0;right:0;top:-22px;text-align:center;font-size:14px;text-shadow:0 1px 4px #000}
+</style>
+<div id="joy" role="application" aria-label="Chodzenie: przeciągnij albo użyj klawiszy W A S D"><i></i></div>
+<div id="ui"><div id="sun"><span id="hr">17:00</span><input id="h" type="range" min="5.6" max="19.1" step=".1" value="18.0" aria-label="Pora dnia"><button id="wind" type="button" aria-pressed="true">Wiatr: tak</button></div><div id="cams"></div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {Sky} from 'three/addons/objects/Sky.js';
+const $=i=>document.getElementById(i);
+try{window.createImageBitmap=undefined}catch(e){}
+const R=new T.WebGLRenderer({canvas:$('v'),antialias:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.toneMapping=T.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
+const S=new T.Scene(),C=new T.PerspectiveCamera(60,1,.1,9000);C.rotation.order='YXZ';
+const sun=new T.DirectionalLight(0xffffff,3),hemi=new T.HemisphereLight(0xc4d8f0,0x6b5a40,1.5);S.add(sun,sun.target,hemi);
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-34,right:34,top:34,bottom:-34,near:1,far:260});sun.shadow.normalBias=.06;sun.shadow.bias=-.0004;
+const sky=new Sky();sky.scale.setScalar(8000);S.add(sky);const U=sky.material.uniforms;U.turbidity.value=5;U.rayleigh.value=1.4;
+// wspolne dane dla mgly i wiatru
+const G={uT:{value:0},uW:{value:1},uSun:{value:new T.Vector3()},uFs:{value:new T.Color()},uFa:{value:new T.Color()},uFd:{value:.004},uLow:{value:1}};
+const NO='float hs(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.y);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}\n';
+const FU='uniform vec3 uSun,uFs,uFa;uniform float uFd,uT,uLow;varying vec3 vFW;\n'+NO+'vec3 fcol(vec3 d){float c=dot(d,uSun);return uFa+uFs*(.08+.48/pow(1.52-1.44*c,1.5)*.35);}\n';
+const FOG=`{vec3 fv=vFW-cameraPosition;float fl=length(fv);vec3 fd_=fv/max(fl,.001);float L=max(fl-2.,0.),q=fd_.y*L/5.;if(abs(q)<.001)q=.001;
+float av=(1.-exp(-clamp(q,-12.,40.)))/q,pl=.45+1.1*vn((cameraPosition.xz+fd_.xz*min(L,300.)*.7+vec2(uT*.6,uT*.25))/64.);
+float tau=min(uFd*exp(-(cameraPosition.y+3.)/5.)*av*L*pl+.00024*L,3.2);gl_FragColor.rgb=mix(fcol(fd_),gl_FragColor.rgb,exp(-tau));}
+#include <tonemapping_fragment>`;
+const WV={galaz:'float ph=dot(wP.xz,vec2(.21,.17));vec2 w2=vec2(sin(uT*.9+ph)+.5*sin(uT*2.1+ph*2.3),cos(uT*.7+ph*1.3))*.055;w2+=vec2(sin(uT*3.7+wP.x*2.1+wP.y*1.7+uv.x*3.),cos(uT*4.3+wP.z*2.3+uv.y*3.))*.028;wP.xz+=w2*uW;wP.y+=sin(uT*3.1+wP.x*1.9+wP.z*1.3+uv.x*2.)*.022*uW;',
+trawa:'float ph=dot(wP.xz,vec2(.35,.22)),g=1.-uv.y;wP.xz+=vec2(.8,.45)*(sin(uT*1.7+ph)+.45*sin(uT*3.9+ph*3.1))*.055*g*g*uW;',
+drzewo:'float ph=dot(wP.xz,vec2(.05,.04)),g=1.-uv.y;wP.xz+=vec2(.8,.5)*(sin(uT*.8+ph)+.4*sin(uT*1.9+ph*2.))*.16*g*g*uW;',malwa:''};
+function patch(m,kind,ff){m.customProgramCacheKey=()=>'gw-'+kind;m.onBeforeCompile=q=>{Object.assign(q.uniforms,G);
+ q.vertexShader='uniform float uT,uW;varying vec3 vFW;\n'+q.vertexShader.replace('#include <project_vertex>',`vec4 wP=modelMatrix*vec4(transformed,1.);${WV[kind]||''}vFW=wP.xyz;vec4 mvPosition=viewMatrix*wP;gl_Position=projectionMatrix*mvPosition;`);
+ q.fragmentShader=FU+q.fragmentShader.replace('#include <tonemapping_fragment>',FOG);if(ff)q.fragmentShader=ff(q.fragmentShader)}}
+// chmury i zamglony horyzont
+sky.material.onBeforeCompile=q=>{Object.assign(q.uniforms,G);q.fragmentShader=FU.replace('varying vec3 vFW;','')+q.fragmentShader.replace('#include <tonemapping_fragment>',`vec3 dd=normalize(vWorldPosition-cameraPosition);
+if(dd.y>0.){vec2 p=dd.xz/(dd.y+.16)*vec2(1.1,1.7)+uT*.004;float n=vn(p*1.3)*.5+vn(p*2.9+3.)*.27+vn(p*6.1+7.)*.15+vn(p*13.)*.08;float c=smoothstep(.50,.80,n)*smoothstep(.0,.16,dd.y)*.75;vec3 cc=fcol(dd)*1.25+uFa*.5+uFs*.10;gl_FragColor.rgb=mix(gl_FragColor.rgb,cc,c);}
+gl_FragColor.rgb*=mix(vec3(1.),vec3(1.12,.92,.76),uLow);
+gl_FragColor.rgb=mix(gl_FragColor.rgb,fcol(dd),exp(-max(dd.y,0.)*mix(26.,9.,uLow))*.85);
+#include <tonemapping_fragment>`)};
+U.mieCoefficient.value=.004;U.mieDirectionalG.value=.8;
+// uklad: x w prawo wzdluz drogi, y (Blender) w glab dzialki => three: (x, z, -y)
+const A=50*Math.PI/180,lat=50.034*Math.PI/180,dec=15*Math.PI/180;
+function setSun(h){const H=(h-12)*Math.PI/12,sa=Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(H),e=Math.asin(sa),E=-Math.cos(dec)*Math.sin(H),N=Math.sin(dec)*Math.cos(lat)-Math.cos(dec)*Math.sin(lat)*Math.cos(H);
+ const x=E*Math.cos(A)+N*Math.sin(A),y=-E*Math.sin(A)+N*Math.cos(A),d=new T.Vector3(x,Math.max(sa,.02),-y).normalize();sun.target.position.set(-7,0,-6);sun.position.copy(d).multiplyScalar(120).add(sun.target.position);
+ U.sunPosition.value.copy(d);const w=Math.min(1,Math.max(0,sa/.55)),lo=1-T.MathUtils.smoothstep(sa,.12,.5);sun.color.setRGB(1,.34+.62*Math.sqrt(w),.05+.85*w);sun.intensity=(.6+4*Math.min(1,Math.max(0,sa)*5))*(1+1.5*lo);hemi.color.setRGB(.77+.20*lo,.85-.09*lo,.94-.26*lo);hemi.intensity=1.05+.8*Math.min(1,Math.max(0,sa)*2.2)+.75*lo*Math.min(1,Math.max(0,sa)*6);R.toneMappingExposure=.62+.13*lo;
+ G.uSun.value.copy(d);G.uLow.value=lo;G.uFd.value=.0006+.0085*lo;const br=.35+.65*Math.min(1,Math.max(0,sa)*6);G.uFs.value.setRGB(1.5,.60+.75*(1-lo),.20+1.0*(1-lo)).multiplyScalar((.35+.6*lo)*br);G.uFa.value.setRGB(.42+.14*(1-lo),.33+.31*(1-lo),.32+.44*(1-lo)).multiplyScalar(br);R.shadowMap.needsUpdate=true;
+ const m=Math.round((h-.45)*6)*10;$('hr').textContent=Math.floor(m/60)%24+':'+String(m%60).padStart(2,'0')}
+const V=[['Jak na obrazie','obraz',[-8.55,-19,1.78],[-6.6,0,2.6],16.6],['Ogródek','ogrodek',[-6.4,-10.6,1.7],[.2,0,2.25],8],['Podwórze','podworze',[-17.2,3,1.7],[-4.4,5.6,2.7],15.4],['Tartak','tartak',[-9.2,11.2,1.7],[-18.2,22.6,2.3],6.9],['Ścieżka w dół','sciezka',[-6.5,1.2,1.85],[-7.3,17,.1],15.4],['Dom i balkon','balkon',[-12.4,9.6,1.75],[-3.9,6,3.05],14.6],['Żuraw','zuraw',[9.2,-17,1.7],[2.6,0,3.5],9.5],['Wiatrak i tartak','wiatrak',[-37.5,-19.5,1.7],[-25.6,3,4],15.6],['Sąsiednia chata','wies',[-67,-17.5,1.75],[-87.5,-2.2,.6],9.4],['Dolina z góry','dolina',[44,-58,40],[-22,38,-2],15.8]];
+let fly=false,yaw=0,pit=0;const keys={},mv={x:0,y:0};let ground=null;const ray=new T.Raycaster(),dn=new T.Vector3(0,-1,0);
+function gh(x,z){if(!ground)return 0;ray.set(new T.Vector3(x,200,z),dn);const h=ray.intersectObjects(ground,false);return h.length?h[0].point.y:0}
+function go(i){const [,,p,t]=V[i];fly=i==V.length-1;C.position.set(p[0],p[2],-p[1]);if(!fly&&i)C.position.y=gh(p[0],-p[1])+p[2];C.lookAt(t[0],t[2],-t[1]);yaw=C.rotation.y;pit=C.rotation.x;[...$('cams').children].forEach((b,k)=>b.setAttribute('aria-pressed',k==i));dirty=9}
+let dirty=9;setSun(18.0);
+V.forEach(([n,f],i)=>{const b=document.createElement('button');b.id='c-'+f;b.style.backgroundImage=`url(m_${f}.jpg)`;const s=document.createElement('span');s.textContent=n;b.append(s);b.onclick=()=>go(i);$('cams').append(b)});
+$('h').oninput=e=>{setSun(+e.target.value);dirty=9};
+let pt=null;const cv=$('v');cv.onpointerdown=e=>{if(!pt){pt={id:e.pointerId,x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)}};cv.onpointermove=e=>{if(pt&&e.pointerId==pt.id){yaw+=(e.clientX-pt.x)*.0042;pit=Math.max(-1.4,Math.min(1.4,pit+(e.clientY-pt.y)*.0042));pt.x=e.clientX;pt.y=e.clientY;dirty=3}};cv.onpointerup=cv.onpointercancel=()=>pt=null;
+const J=$('joy'),K=J.firstElementChild;function jm(e){const r=J.getBoundingClientRect();let x=(e.clientX-r.left-52)/40,y=(e.clientY-r.top-52)/40;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}mv.x=x;mv.y=y;K.style.transform=`translate(${x*34}px,${y*34}px)`}
+J.onpointerdown=e=>{J.setPointerCapture(e.pointerId);jm(e)};J.onpointermove=e=>{if(J.hasPointerCapture(e.pointerId))jm(e)};J.onpointerup=J.onpointercancel=()=>{mv.x=mv.y=0;K.style.transform=''};
+const KM={KeyW:1,KeyS:1,KeyA:1,KeyD:1,ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1};addEventListener('keydown',e=>{if(KM[e.code]&&e.target.id!='h'){keys[e.code]=1;e.preventDefault()}});addEventListener('keyup',e=>delete keys[e.code]);addEventListener('blur',()=>{for(const k in keys)delete keys[k]});
+// przeszkody: dom, tartak, spichlerz, lipa
+const solid=(x,y)=>(x>-4.6&&x<4.6&&y>-.4&&y<12.5)||(Math.abs(x+21.8)<5&&y>18.6&&y<32.6)||(x>-5.7&&x<3.7&&y>15&&y<21)||(Math.abs(x-3.1)<.9&&Math.abs(y+7.5)<.9)||Math.hypot(x+10,y+5.4)<1.2;
+function size(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.fov=C.aspect<1?72:52;C.updateProjectionMatrix();dirty=5}addEventListener('resize',size);size();
+let rotor=null,wind=!matchMedia('(prefers-reduced-motion:reduce)').matches,lr=0,wt=0,sl=0,nf=0;const WB=$('wind');function sw(){WB.setAttribute('aria-pressed',wind);WB.textContent=wind?'Wiatr: tak':'Wiatr: nie'}sw();WB.onclick=()=>{wind=!wind;sw();dirty=3};
+let last=0;function tick(t){requestAnimationFrame(tick);const raw=t-last;const dt=Math.min(.05,(t-last)/1000);last=t;const fx=mv.x+(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),fy=-mv.y+(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
+ if((fx||fy)&&ground){const v=(fly?18:3.2)*dt,s=Math.sin(yaw),c=Math.cos(yaw);let nx=C.position.x+(fx*c-fy*s)*v,nz=C.position.z+(-fx*s-fy*c)*v;if(fly){C.position.y=Math.max(gh(nx,nz)+2,C.position.y+fy*Math.sin(pit)*v)}else{if(solid(nx,-nz)){if(!solid(nx,-C.position.z))nz=C.position.z;else if(!solid(C.position.x,-nz))nx=C.position.x;else{nx=C.position.x;nz=C.position.z}}C.position.y+=(gh(nx,nz)+1.7-C.position.y)*Math.min(1,dt*10)}C.position.x=Math.max(-900,Math.min(900,nx));C.position.z=Math.max(-900,Math.min(900,nz));dirty=3}
+ if(!ground)return;const act=dirty>0;if(act||(wind&&t-lr>30)){if(wind){const d=Math.min(.1,(t-lr)/1000);wt+=d;G.uT.value=wt;if(rotor)rotor.rotation.z-=d*(.75+.25*Math.sin(wt*.23))}lr=t;if(act)dirty--;C.rotation.set(pit,yaw,0);R.render(S,C)
+ if(raw<400){sl+=raw;if(++nf>=45){if(sl/nf>48&&R.getPixelRatio()>.9){R.setPixelRatio(Math.max(.9,R.getPixelRatio()*.8));size()}sl=nf=0}}}}
+async function load(){try{const r=await fetch('swiat.glb');if(!r.ok)throw Error(r.status);const tot=25087164,rd=r.body.getReader(),ch=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;$('bar').firstElementChild.style.width=Math.min(100,n/tot*100)+'%';$('txt').textContent=`Wczytuję zagrodę… ${(n/1e6).toFixed(0)} z ${(tot/1e6).toFixed(0)} MB`}
+ const g=await new GLTFLoader().parseAsync(await new Blob(ch).arrayBuffer(),'');ground=[];g.scene.traverse(o=>{if(!o.isMesh)return;const m=o.material,k=m.name;o.receiveShadow=!/pola|zadrz|drzewo/.test(k);o.castShadow=!/pola|grunt|trawa|drzewo|chata|szyba/.test(k);if(/galaz|trawa|drzewo/.test(k)){if(!o.geometry.userData.u){const n=o.geometry.attributes.position.count,q=new Float32Array(n*3);for(let i=0;i<n;i++)q[i*3+1]=1;o.geometry.setAttribute('normal',new T.BufferAttribute(q,3));o.geometry.userData.u=1}if(!m.userData.u){m.userData.u=1;m.color.setRGB(1.55,1.45,1.25);patch(m,/galaz/.test(k)?'galaz':/trawa/.test(k)?'trawa':'drzewo',s=>s.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(vNormal);'))}m.side=T.DoubleSide;m.alphaTest=.45;m.transparent=false}else if(!/szyba/.test(k))m.side=T.DoubleSide;if(m.map)m.map.anisotropy=4;if(/grunt|pola/.test(k)){ground.push(o);if(!m.userData.n){m.userData.n=1;const s=/pola/.test(k)?'4000.':'140.';patch(m,'ziemia'+s,q=>q.replace('#include <map_fragment>','#include <map_fragment>\nvec2 gp=vMapUv*'+s+';float fd=exp(-length(vViewPosition)*.012);diffuseColor.rgb*=mix(1.,.62+.36*vn(gp*3.)+.40*vn(gp*vec2(17.,13.)),fd);'))}}else if(!m.userData.u&&!m.userData.n){m.userData.n=1;patch(m,'zwykly')}});
+ S.add(g.scene);g.scene.updateMatrixWorld(true);
+ const pv=new T.Group();pv.position.set(-27.951,7.629,6.807);pv.rotation.y=-14*Math.PI/180;S.add(pv);pv.updateMatrixWorld(true);rotor=new T.Group();pv.add(rotor);rotor.updateMatrixWorld(true);const rr=[];g.scene.traverse(o=>{if(/Wirnik/.test(o.name)&&!/Wirnik/.test(o.parent.name))rr.push(o)});rr.forEach(o=>{rotor.attach(o);o.traverse(c=>c.castShadow=false)});go(0);R.render(S,C);$('load').className='off';window.__ok=1}catch(e){$('txt').textContent='Nie udało się wczytać modelu. Odśwież stronę, a jeśli to nie pomoże, spróbuj na komputerze.';console.error(e)}}
+load();requestAnimationFrame(tick);window.__go=go;window.__sun=h=>{$('h').value=h;setSun(h);dirty=5};
+</script></body></html>
